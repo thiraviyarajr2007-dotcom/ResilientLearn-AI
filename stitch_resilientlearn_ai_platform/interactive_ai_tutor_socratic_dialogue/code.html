@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-background":"#dae2fd","background":"#0b1326","primary-container":"#635bff","inverse-primary":"#4c42e9","on-tertiary":"#002e6a","on-surface-variant":"#c7c4d8","tertiary-fixed-dim":"#adc6ff","inverse-on-surface":"#283044","secondary-fixed-dim":"#4edea3","secondary":"#4edea3","surface-dim":"#0b1326","surface-container":"#171f33","tertiary-fixed":"#d8e2ff","on-secondary":"#003824","on-tertiary-fixed":"#001a42","tertiary-container":"#1f70e3","secondary-fixed":"#6ffbbe","primary-fixed-dim":"#c3c0ff","on-error-container":"#ffdad6","surface-bright":"#31394d","surface-tint":"#c3c0ff","primary":"#c3c0ff","surface-container-lowest":"#060e20","secondary-container":"#00a572","error-container":"#93000a","on-secondary-fixed-variant":"#005236","outline-variant":"#464555","on-primary-fixed-variant":"#321ed2","on-primary-fixed":"#0f0069","on-tertiary-fixed-variant":"#004395","surface-container-low":"#131b2e","tertiary":"#adc6ff","on-tertiary-container":"#fdfbff","on-secondary-container":"#00311f","error":"#ffb4ab","inverse-surface":"#dae2fd","on-error":"#690005","surface-container-high":"#222a3d","on-surface":"#dae2fd","on-primary-container":"#fefaff","surface":"#0b1326","on-secondary-fixed":"#002113","surface-container-highest":"#2d3449","primary-fixed":"#e2dfff","outline":"#918fa1","on-primary":"#1d00a5","surface-variant":"#2d3449"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"gutter-desktop":"1.5rem","margin":"1rem","margin-desktop":"2rem","space-xs":"0.25rem","space-2xl":"3rem","gutter":"1rem","space-xl":"2rem","space-lg":"1.5rem","space-sm":"0.5rem","margin-tablet":"1.5rem","space-md":"1rem"},fontFamily:{"display-lg-mobile":["Plus Jakarta Sans"],"code-inline":["Inter"],"headline-sm":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"body-sm":["Inter"],"label-md":["Inter"],"headline-lg-mobile":["Plus Jakarta Sans"],"display-lg":["Plus Jakarta Sans"],"label-sm":["Inter"],"body-lg":["Inter"],"body-md":["Inter"],"headline-lg":["Plus Jakarta Sans"]},fontSize:{"display-lg-mobile":["32px",{"lineHeight":"40px","fontWeight":"700"}],"code-inline":["12px",{"lineHeight":"16px","fontWeight":"500"}],"headline-sm":["18px",{"lineHeight":"26px","fontWeight":"600"}],"headline-md":["24px",{"lineHeight":"32px","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"label-md":["13px",{"lineHeight":"18px","fontWeight":"500"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","fontWeight":"600"}],"display-lg":["48px",{"lineHeight":"56px","fontWeight":"700"}],"label-sm":["11px",{"lineHeight":"16px","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"26px","fontWeight":"400"}],"body-md":["14px",{"lineHeight":"22px","fontWeight":"400"}],"headline-lg":["32px",{"lineHeight":"40px","fontWeight":"600"}]}}}}</script></head><body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen selection:bg-primary-container selection:text-on-primary-container"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col"><div class="h-16 px-space-md flex items-center gap-space-sm bg-surface-container"><img alt="ResilientLearn AI Brand Mark" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCk1SfqNXogjy6SEwCw_RvIzm-OG4SkP3vjw-tCUVwcQI3rJeWZh46ClsatbJ1d6RzRP-QddxF6UZwIlicKsAtHwWQ4qh7f7lnuPYoOQ6we1bZyD3DLBGf3JBhuD-5w4hdAS574ugjkzhLCYqd7DK7Zsxuq3Tx6z7_eCINbKo03GAc--LNKsDWu3ubc64tPsqlGLOpvEPcJyUFnMDtkH4dwx2itUcCq4MGWNBw21DXD"/><div class="flex flex-col min-w-0"><span class="font-headline-sm text-headline-sm text-on-surface truncate">ResilientLearn</span><span class="font-label-sm text-label-sm text-secondary truncate">v2.4-enterprise (Offline-Ready)</span></div></div><div class="px-space-md py-space-sm"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline px-space-sm">Learning Workspace</span></div><nav class="flex flex-col gap-space-xs px-space-sm" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="learning-dashboard" href="#"><span class="material-symbols-outlined text-space-lg">dashboard</span><span class="font-body-md text-body-md">Learning Dashboard</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="source-library-notebooks" href="#"><span class="material-symbols-outlined text-space-lg">menu_book</span><span class="font-body-md text-body-md">Source Library &amp; Notebooks</span></a><a aria-current="page" class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg transition-all bg-primary-container text-on-primary-container font-headline-sm" data-path="interactive-ai-tutor" href="#"><span class="material-symbols-outlined text-space-lg">psychology</span><span class="font-body-md text-body-md">Interactive AI Tutor</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="knowledge-dna-mastery" href="#"><span class="material-symbols-outlined text-space-lg">hub</span><span class="font-body-md text-body-md">Knowledge DNA &amp; Mastery</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="active-recall-practice" href="#"><span class="material-symbols-outlined text-space-lg">cycle</span><span class="font-body-md text-body-md">Active Recall &amp; Practice</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="offline-learning-packs" href="#"><span class="material-symbols-outlined text-space-lg">offline_pin</span><span class="font-body-md text-body-md">Offline Learning Packs</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="ai-transparency-center" href="#"><span class="material-symbols-outlined text-space-lg">memory</span><span class="font-body-md text-body-md">AI Transparency Center</span></a></nav></div><div class="p-space-md m-space-sm rounded-xl bg-surface-container flex flex-col gap-space-xs"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-on-surface-variant">Local NPU Cache</span><span class="font-code-inline text-code-inline text-secondary">4.2 GB / 8 GB</span></div><div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden"><div class="h-full bg-secondary rounded-full w-[52%]"></div></div><div class="flex items-center gap-space-xs pt-space-xs"><span class="w-2 h-2 rounded-full bg-secondary"></span><span class="font-label-sm text-label-sm text-on-surface-variant">Zero-Egress Execution Active</span></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 z-40 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 w-full px-space-lg flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md flex-1 max-w-xl"><div class="flex items-center w-full gap-space-sm px-space-md py-space-xs rounded-lg bg-surface-container-low text-on-surface-variant focus-within:bg-surface-container"><span class="material-symbols-outlined text-space-md">search</span><span class="font-body-sm text-body-sm flex-1 truncate text-outline">Quick Jump Sources &amp; Concepts...</span><kbd class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-code-inline text-code-inline">⌘K</kbd></div></div><div class="flex items-center gap-space-md"><div class="hidden xl:flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container-low"><span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface-variant">Hybrid Mode: Online <span class="text-secondary font-code-inline">(Local AI: 18ms | Cloud Sync)</span></span></div><div class="flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container"><span class="material-symbols-outlined text-space-md text-secondary">shield</span><span class="font-label-sm text-label-sm text-on-surface">Device AI Locked</span></div><div class="flex items-center gap-space-sm pl-space-xs"><div class="flex flex-col text-right hidden lg:flex"><span class="font-label-md text-label-md text-on-surface font-semibold">Alex Rivera</span><span class="font-label-sm text-label-sm text-on-surface-variant">CS &amp; Machine Learning</span></div><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhtoiDh1prBteVugHhJ2xoueCwNJuIdFRAH1sL7jfDqyWbnPmq1j43ki5jTlhAEZDqZyvLj94JclQsVlN3RlzOmn1wlHTzvuTKx7VDUAamNQ0ga-2Nbjx9gydylWMjvLEc75t_xLSraf4a81tNpcUyOJZ-_JjTnIl9EAoZmVBNNDNW4w2TCzPVDa1LLnNCuSmKREa83fyKVmH7Dxo6wt1tfvkTImSdSlJqN7BMceY"/></div></div></div></header><main class="w-full pt-16 bg-surface min-h-screen px-space-lg"><div class="flex flex-col w-full pb-space-2xl">
+<!-- Contextual Session Sub-Header -->
+<div class="flex flex-col xl:flex-row xl:items-center justify-between gap-space-md py-space-md mb-space-lg">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs text-secondary mb-1">
+<span class="material-symbols-outlined text-space-md" style="font-variation-settings: 'FILL' 1;">psychology</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Socratic Synthesis Dialogue</span>
+<span class="text-outline text-label-sm">•</span>
+<span class="font-code-inline text-code-inline text-on-surface-variant">Session #408-ALG</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight truncate">
+        Advanced Algorithms <span class="text-outline font-normal">·</span> Graph Traversal &amp; Shortest Paths
+      </h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-space-xs mt-0.5">
+<span class="material-symbols-outlined text-space-sm text-outline">menu_book</span>
+        Grounded in <span class="text-on-surface font-medium underline decoration-surface-variant underline-offset-4">CLRS 4th Ed. Chapter 24 (Single-Source Shortest Paths)</span> &amp; <span class="text-on-surface font-medium underline decoration-surface-variant underline-offset-4">MIT 6.006 Lecture 7 Notes</span>
+</p>
+</div>
+<!-- Compute Execution State Pill & Controls -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<div class="flex items-center gap-space-xs bg-surface-container-high px-space-md py-space-xs rounded-full shadow-sm">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span>
+</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface font-semibold flex items-center gap-1">
+            Auto-Adaptive
+            <span class="material-symbols-outlined text-space-sm text-on-surface-variant">tune</span>
+</span>
+<span class="font-code-inline text-[10px] leading-3 text-secondary">Local WebGPU 8B · 14ms/tok</span>
+</div>
+</div>
+<div class="flex items-center bg-surface-container rounded-lg p-0.5 shadow-sm">
+<button class="flex items-center gap-space-xs px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors text-label-sm font-label-sm" title="Change baseline assumptions">
+<span class="material-symbols-outlined text-space-md">school</span>
+<span>Interview Prep</span>
+<span class="material-symbols-outlined text-space-sm">expand_more</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors text-label-sm font-label-sm" title="Synchronize insights">
+<span class="material-symbols-outlined text-space-md">bookmark_add</span>
+<span>Save Notes</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" title="Reset thread context">
+<span class="material-symbols-outlined text-space-md">restart_alt</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Socratic Workspace Main Layout: Stream + Visual Inspector -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg">
+<!-- Primary Conversation Stream (8 cols) -->
+<div class="xl:col-span-8 flex flex-col gap-space-lg">
+<!-- Hardware Privacy / Offline Verification Callout -->
+<div class="flex items-start sm:items-center justify-between gap-space-md bg-surface-container-low px-space-md py-space-sm rounded-xl">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-space-md">memory</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Local On-Device Inference Active</span>
+<span class="px-1.5 py-0.5 rounded text-[10px] bg-secondary/15 text-secondary font-code-inline">Zero-Egress</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Tutor running on native Metal/WebGPU fp16 weights. Session context cached locally.</p>
+</div>
+</div>
+<span class="font-code-inline text-code-inline text-outline hidden md:block">Shards: 4.1GB RAM</span>
+</div>
+<!-- Turn 1: Socratic AI Inquisitor -->
+<div class="flex gap-space-md items-start">
+<div class="w-9 h-9 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-center shrink-0 shadow-md">
+<span class="material-symbols-outlined text-space-lg" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+</div>
+<div class="flex flex-col gap-space-xs flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Socratic Inquisitor</span>
+<span class="text-outline font-label-sm text-label-sm">Step 3 of 7</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-space-sm text-secondary">verified</span>
+<span class="font-code-inline text-code-inline text-secondary">Local Llama-3-8B-Q4</span>
+</div>
+</div>
+<div class="bg-surface-container p-space-lg rounded-2xl shadow-sm text-on-surface flex flex-col gap-space-md">
+<p class="font-body-lg text-body-lg leading-relaxed">
+              Let us probe your foundational intuition around relaxation invariants. Consider Dijkstra's algorithm and the Bellman-Ford algorithm side by side.
+            </p>
+<div class="bg-surface-container-high p-space-md rounded-xl text-primary font-body-md text-body-md leading-relaxed">
+              "In Dijkstra's algorithm, why does having negative edge weights cause the greedy property to fail completely, whereas in Bellman-Ford it doesn't? Walk me through what fundamentally happens to the edge relaxation step."
+            </div>
+<div class="flex flex-wrap items-center gap-space-xs pt-space-xs">
+<span class="font-label-sm text-label-sm text-outline">Grounded Authorities:</span>
+<a class="inline-flex items-center gap-1 px-space-xs py-0.5 rounded bg-surface-container-highest text-tertiary font-code-inline text-code-inline hover:bg-surface-bright transition-colors" href="#">
+<span class="material-symbols-outlined text-xs">link</span>
+                CLRS §24.3 (Theorem 24.6: Correctness of Dijkstra)
+              </a>
+<a class="inline-flex items-center gap-1 px-space-xs py-0.5 rounded bg-surface-container-highest text-tertiary font-code-inline text-code-inline hover:bg-surface-bright transition-colors" href="#">
+<span class="material-symbols-outlined text-xs">link</span>
+                Notes §7.2: Greedy Choice Failure
+              </a>
+</div>
+</div>
+</div>
+</div>
+<!-- Turn 2: Student Response -->
+<div class="flex gap-space-md items-start justify-end">
+<div class="flex flex-col gap-space-xs items-end max-w-2xl min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm text-outline">Recorded 2 mins ago</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Alex Rivera (You)</span>
+</div>
+<div class="bg-surface-container-high text-on-surface p-space-md sm:p-space-lg rounded-2xl rounded-tr-none shadow-sm flex flex-col gap-space-xs">
+<p class="font-body-md text-body-md leading-relaxed">
+              Because once a vertex is marked visited (extracted from the priority queue) in Dijkstra, its distance is considered finalized and immutable. The greedy invariant assumes any path extended through unvisited nodes will strictly increase in cost. If a negative edge appears later in the graph, it could offer a shorter alternate path to an already "finalized" node, which Dijkstra refuses to re-examine or re-relax.
+            </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              In Bellman-Ford, we relax <span class="font-code-inline text-code-inline text-secondary font-semibold">|V| - 1</span> times across <span class="font-code-inline text-code-inline text-secondary font-semibold">all</span> edges globally, propagating distance decreases regardless of vertex visit order.
+            </p>
+</div>
+</div>
+<img class="w-9 h-9 rounded-xl object-cover shrink-0 shadow-sm mt-1" data-alt="Close up modern architectural portrait of a focused computer science student with glasses against dark modern studio background with cool blue neon reflections" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7AQBUOU-Wa1IZAeuMgV1NHtJr9smXGMePdjtoxbaThcwQ1WD4QdxH02DzW34sPJ8j_McO5g3sQJT_RVZg0N7mYsF9bnHW-WG9PhbW-m7tXc1ft2IrySqYaAdswHlUPjBROIVYuusbt29iFqxeVyKb6nmhloUwvdAwDNsj6YxvqvWcE7PWjH2TuFzL1eavtQA1MwILDi3V0CqW3PAl_Xnq-C2DSy-oYr3XhE3Xwfs"/>
+</div>
+<!-- Turn 3: Socratic Synthesis & Interactive Proof Simulation -->
+<div class="flex gap-space-md items-start">
+<div class="w-9 h-9 rounded-xl bg-surface-container-highest text-secondary flex items-center justify-center shrink-0 shadow-md">
+<span class="material-symbols-outlined text-space-lg" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div class="flex flex-col gap-space-xs flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-md text-label-md text-on-surface font-semibold">AI Tutor Synthesis</span>
+<span class="px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-secondary/10 text-secondary font-medium flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                Mastery Score: 96%
+              </span>
+</div>
+<span class="font-code-inline text-code-inline text-outline">Confidence: 0.982</span>
+</div>
+<div class="bg-surface-container p-space-lg rounded-2xl shadow-sm text-on-surface flex flex-col gap-space-md">
+<p class="font-body-md text-body-md leading-relaxed">
+<strong class="text-secondary font-headline-sm">Spot on!</strong> You accurately isolated the failure of the monotone subpath property. Dijkstra greedily relies on <span class="font-code-inline text-code-inline text-primary bg-surface-container-highest px-1 py-0.5 rounded">d[v] = δ(s, v)</span> holding upon priority queue extraction.
+            </p>
+<!-- Embedded Visual Counter-Example Interactive Board -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-space-md text-tertiary">schema</span>
+<span class="font-label-md text-label-md text-on-surface font-medium">Canonical Counter-Example Topology</span>
+</div>
+<span class="font-code-inline text-[11px] text-outline">Simulated Step: Extract B vs C</span>
+</div>
+<!-- Inline Diagram Visualizer -->
+<div class="relative w-full h-56 bg-surface-container-low rounded-lg p-space-sm flex items-center justify-center overflow-hidden">
+<svg class="w-full h-full max-w-lg" viewbox="0 0 540 180" xmlns="http://www.w3.org/2000/svg">
+<!-- Edges / Paths -->
+<!-- Path S -> A -->
+<path d="M 90 90 L 260 40" stroke="#464555" stroke-dasharray="4 2" stroke-width="2"></path>
+<path d="M 90 90 L 260 140" stroke="#635bff" stroke-width="3"></path>
+<!-- Path A -> B -->
+<path d="M 270 40 L 440 90" stroke="#464555" stroke-width="2"></path>
+<!-- Path B -> A (negative cycle check) or A -> B -->
+<path d="M 270 140 L 440 90" stroke="#4edea3" stroke-width="3"></path>
+<path d="M 270 140 L 270 50" marker-end="url(#arrow-red)" stroke="#ffb4ab" stroke-width="2"></path>
+<!-- Markers -->
+<defs>
+<lineargradient id="edgeGrad" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#635bff"></stop>
+<stop offset="100%" stop-color="#4edea3"></stop>
+</lineargradient>
+</defs>
+<!-- Node S (Source) -->
+<g transform="translate(80, 90)">
+<circle fill="#222a3d" r="22" stroke="#c3c0ff" stroke-width="2"></circle>
+<text dy="5" fill="#fefaff" font-family="Plus Jakarta Sans" font-size="14" font-weight="700" text-anchor="middle">S</text>
+<text dy="-28" fill="#c3c0ff" font-family="Inter" font-size="11" text-anchor="middle">dist=0</text>
+</g>
+<!-- Node A -->
+<g transform="translate(270, 36)">
+<circle fill="#2d3449" r="22" stroke="#918fa1" stroke-width="1.5"></circle>
+<text dy="5" fill="#dae2fd" font-family="Plus Jakarta Sans" font-size="14" font-weight="700" text-anchor="middle">A</text>
+<text dy="-28" fill="#adc6ff" font-family="Inter" font-size="11" text-anchor="middle">dist=2</text>
+</g>
+<!-- Node B (Prematurely Finalized) -->
+<g transform="translate(270, 144)">
+<circle fill="#171f33" r="22" stroke="#ffb4ab" stroke-width="2"></circle>
+<text dy="5" fill="#ffdad6" font-family="Plus Jakarta Sans" font-size="14" font-weight="700" text-anchor="middle">B</text>
+<text dy="34" fill="#ffb4ab" font-family="Inter" font-size="11" text-anchor="middle">Finalized: dist=5</text>
+</g>
+<!-- Node Target C -->
+<g transform="translate(450, 90)">
+<circle fill="#222a3d" r="22" stroke="#4edea3" stroke-width="2"></circle>
+<text dy="5" fill="#4edea3" font-family="Plus Jakarta Sans" font-size="14" font-weight="700" text-anchor="middle">C</text>
+<text dy="-28" fill="#4edea3" font-family="Inter" font-size="11" text-anchor="middle">Actual min= -1</text>
+</g>
+<!-- Edge Weights Text Badges -->
+<rect fill="#131b2e" height="18" rx="4" width="38" x="150" y="45"></rect>
+<text fill="#adc6ff" font-family="Inter" font-size="11" font-weight="600" text-anchor="middle" x="169" y="58">w=2</text>
+<rect fill="#131b2e" height="18" rx="4" width="38" x="150" y="120"></rect>
+<text fill="#adc6ff" font-family="Inter" font-size="11" font-weight="600" text-anchor="middle" x="169" y="133">w=5</text>
+<rect fill="#93000a" height="18" rx="4" width="46" x="248" y="85"></rect>
+<text fill="#ffdad6" font-family="Inter" font-size="11" font-weight="700" text-anchor="middle" x="271" y="98">w= -8</text>
+<rect fill="#131b2e" height="18" rx="4" width="38" x="360" y="52"></rect>
+<text fill="#adc6ff" font-family="Inter" font-size="11" font-weight="600" text-anchor="middle" x="379" y="65">w=1</text>
+<rect fill="#131b2e" height="18" rx="4" width="38" x="360" y="120"></rect>
+<text fill="#adc6ff" font-family="Inter" font-size="11" font-weight="600" text-anchor="middle" x="379" y="133">w=2</text>
+</svg>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm pt-1">
+<span>Dijkstra finalizes B at weight <span class="font-code-inline text-code-inline text-error">5</span>. Path <span class="font-code-inline text-code-inline text-secondary font-semibold">S → A → B</span> reduces weight to <span class="font-code-inline text-code-inline text-secondary font-semibold">-6</span>.</span>
+<button class="text-tertiary hover:text-on-tertiary-fixed text-label-sm font-label-sm font-semibold flex items-center gap-1">
+<span>Inspect Step-by-Step</span>
+<span class="material-symbols-outlined text-space-sm">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Follow-up Socratic Query -->
+<div class="bg-primary-container/10 p-space-md rounded-xl text-on-surface">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-semibold block mb-1">Deeper Probe</span>
+<p class="font-body-md text-body-md leading-relaxed">
+                "Superb. Now advance this one step further into real-world graph dynamics: What happens if there exists a <strong>negative-weight cycle reachable from S</strong>? Can Bellman-Ford still return a valid shortest path array, or how does its relaxation logic signal this catastrophe?"
+              </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Contextual Knowledge & DNA Sidebar (4 cols) -->
+<div class="xl:col-span-4 flex flex-col gap-space-lg">
+<!-- Active Concept DNA Graph Card -->
+<div class="bg-surface-container p-space-lg rounded-2xl shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-space-md text-secondary">hub</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Target Concept Node</span>
+</div>
+<span class="px-2 py-0.5 rounded text-[11px] bg-surface-container-high text-on-surface-variant font-code-inline">Level: Masters</span>
+</div>
+<!-- Concept Progress Pill Matrix -->
+<div class="flex flex-col gap-space-sm">
+<div>
+<div class="flex justify-between items-center text-label-sm font-label-sm mb-1">
+<span class="text-on-surface">Negative Edge Relaxation</span>
+<span class="text-secondary font-code-inline">88% Solidified</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-secondary rounded-full w-[88%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center text-label-sm font-label-sm mb-1">
+<span class="text-on-surface">Triangle Inequality Lemma</span>
+<span class="text-tertiary font-code-inline">94% Solidified</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-tertiary rounded-full w-[94%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center text-label-sm font-label-sm mb-1">
+<span class="text-on-surface">Negative Cycle Detection Logic</span>
+<span class="text-primary font-code-inline">Current Focus</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-primary-container rounded-full w-[42%] animate-pulse"></div>
+</div>
+</div>
+</div>
+<div class="p-space-sm rounded-xl bg-surface-container-low flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Prerequisite Chain</span>
+<div class="flex flex-wrap gap-1.5 mt-0.5">
+<span class="px-2 py-1 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-xs text-secondary">check</span> Greedy Choice Invariant
+            </span>
+<span class="px-2 py-1 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-xs text-secondary">check</span> Priority Queue Complexity
+            </span>
+<span class="px-2 py-1 rounded bg-surface-bright text-on-surface font-label-sm text-label-sm flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span> Dynamic Programming Subproblem
+            </span>
+</div>
+</div>
+</div>
+<!-- Live Source Citation Cards -->
+<div class="bg-surface-container p-space-lg rounded-2xl shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-space-md text-tertiary">library_books</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Extracted Theorems</span>
+</div>
+<span class="font-code-inline text-code-inline text-secondary">Local PDF Index</span>
+</div>
+<div class="flex flex-col gap-space-sm">
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col gap-1 hover:bg-surface-container-high transition-colors cursor-pointer">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-primary font-semibold">Theorem 24.6 (Dijkstra Correctness)</span>
+<span class="font-code-inline text-[11px] text-outline">Page 660</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-3">
+              "Dijkstra's algorithm, run on a weighted, directed graph G = (V, E) with non-negative weight function w, terminates with d[u] = δ(s, u) for all vertices u ∈ V."
+            </p>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col gap-1 hover:bg-surface-container-high transition-colors cursor-pointer">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-tertiary font-semibold">Theorem 24.4 (Bellman-Ford Detect)</span>
+<span class="font-code-inline text-[11px] text-outline">Page 652</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-3">
+              "If G contains no negative-weight cycles reachable from s, then for each vertex v, d[v] = δ(s, v). If G contains a negative-weight cycle, the algorithm returns FALSE."
+            </p>
+</div>
+</div>
+<div class="flex items-center gap-space-xs text-outline text-label-sm font-label-sm pt-space-xs">
+<span class="material-symbols-outlined text-space-sm">verified_user</span>
+<span>Zero cloud egress for text matching &amp; embeddings</span>
+</div>
+</div>
+<!-- Quick Session Context Summary Pill -->
+<div class="bg-gradient-to-br from-surface-container to-surface-container-high p-space-md rounded-2xl shadow-sm flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Current Cognitive Pace</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Rigorous Analytical</span>
+</div>
+<div class="text-right flex flex-col items-end">
+<span class="font-code-inline text-code-inline text-secondary">Token Budget</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Unlimited (On-Chip)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Smart Input Dock (Floating Sticky Bottom Component) -->
+<div class="sticky bottom-4 z-30 mt-space-xl flex flex-col gap-space-xs">
+<!-- Quick Action Prompt Exploration Chips -->
+<div class="flex items-center gap-space-xs overflow-x-auto pb-1 px-1">
+<span class="font-label-sm text-label-sm text-outline shrink-0 flex items-center gap-1">
+<span class="material-symbols-outlined text-space-sm">auto_fix_high</span> Suggested follow-ups:
+      </span>
+<button class="px-space-sm py-1 rounded-full bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-sm text-label-sm whitespace-nowrap transition-colors shadow-sm">
+        Explain Bellman-Ford's |V| - 1 iterations
+      </button>
+<button class="px-space-sm py-1 rounded-full bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-sm text-label-sm whitespace-nowrap transition-colors shadow-sm">
+        Provide Python simulation with cycle detection
+      </button>
+<button class="px-space-sm py-1 rounded-full bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-sm text-label-sm whitespace-nowrap transition-colors shadow-sm">
+        Give me a FAANG whiteboard edge-case problem
+      </button>
+<button class="px-space-sm py-1 rounded-full bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-sm text-label-sm whitespace-nowrap transition-colors shadow-sm">
+        Create memory mnemonic for relax invariant
+      </button>
+</div>
+<!-- Primary Input Container with Micro-Elevated Surface -->
+<div class="w-full bg-surface-container-high/95 backdrop-blur-xl p-space-md rounded-2xl shadow-xl flex flex-col gap-space-sm">
+<!-- Text Area -->
+<div class="relative w-full">
+<textarea class="w-full bg-surface-container text-on-surface placeholder:text-outline font-body-md text-body-md p-space-md rounded-xl resize-none outline-none focus:bg-surface-container-lowest transition-colors" placeholder="Respond to tutor query, write code snippet, or type LaTeX (e.g. \delta(s, v)...)" rows="2"></textarea>
+</div>
+<!-- Action Toolbar -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm">
+<!-- Left Accessory Actions: Code, Math, Voice -->
+<div class="flex items-center gap-space-xs">
+<button class="p-2 rounded-lg bg-surface-container hover:bg-surface-bright text-on-surface-variant hover:text-on-surface transition-colors" title="Insert LaTeX formula">
+<span class="material-symbols-outlined text-space-md">functions</span>
+</button>
+<button class="p-2 rounded-lg bg-surface-container hover:bg-surface-bright text-on-surface-variant hover:text-on-surface transition-colors" title="Add Python / C++ snippet">
+<span class="material-symbols-outlined text-space-md">code</span>
+</button>
+<button class="flex items-center gap-1.5 px-space-sm py-2 rounded-lg bg-surface-container hover:bg-surface-bright text-on-surface-variant hover:text-on-surface transition-colors" title="Local Whisper Speech-to-Text">
+<span class="material-symbols-outlined text-space-md text-secondary">mic</span>
+<span class="font-label-sm text-label-sm hidden sm:inline">Voice (Local Whisper)</span>
+</button>
+<button class="p-2 rounded-lg bg-surface-container hover:bg-surface-bright text-on-surface-variant hover:text-on-surface transition-colors" title="Attach graph definition JSON/DOT">
+<span class="material-symbols-outlined text-space-md">attach_file</span>
+</button>
+</div>
+<!-- Right Execution Controls -->
+<div class="flex items-center gap-space-sm">
+<button class="hidden md:flex items-center gap-space-xs px-space-md py-2 rounded-xl bg-surface-container hover:bg-surface-bright text-tertiary font-label-md text-label-md transition-colors shadow-sm" title="Invoke remote reasoning server for formal verification">
+<span class="material-symbols-outlined text-space-md">cloud_sync</span>
+<span>Cloud Formal Verifier</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-lg py-2 rounded-xl bg-primary-container text-on-primary-container font-headline-sm text-headline-sm hover:brightness-110 active:scale-95 transition-all shadow-md">
+<span>Send Thought</span>
+<span class="material-symbols-outlined text-space-md">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Inference Transparency Telemetry Bar -->
+<div class="flex items-center justify-between px-space-sm text-[11px] text-outline font-code-inline">
+<div class="flex items-center gap-space-md">
+<span class="flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+          Engine: WebLLM / Llama-3-8B-Instruct
+        </span>
+<span class="hidden sm:inline">Context Window: 4,120 / 8,192 tokens</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span>Latency: 14ms/tok</span>
+<span>•</span>
+<span>Zero Network Packets Sent</span>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

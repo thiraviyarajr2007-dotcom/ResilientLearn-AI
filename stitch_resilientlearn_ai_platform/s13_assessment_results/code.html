@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-background":"#dae2fd","background":"#0b1326","primary-container":"#635bff","inverse-primary":"#4c42e9","on-tertiary":"#002e6a","on-surface-variant":"#c7c4d8","tertiary-fixed-dim":"#adc6ff","inverse-on-surface":"#283044","secondary-fixed-dim":"#4edea3","secondary":"#4edea3","surface-dim":"#0b1326","surface-container":"#171f33","tertiary-fixed":"#d8e2ff","on-secondary":"#003824","on-tertiary-fixed":"#001a42","tertiary-container":"#1f70e3","secondary-fixed":"#6ffbbe","primary-fixed-dim":"#c3c0ff","on-error-container":"#ffdad6","surface-bright":"#31394d","surface-tint":"#c3c0ff","primary":"#c3c0ff","surface-container-lowest":"#060e20","secondary-container":"#00a572","error-container":"#93000a","on-secondary-fixed-variant":"#005236","outline-variant":"#464555","on-primary-fixed-variant":"#321ed2","on-primary-fixed":"#0f0069","on-tertiary-fixed-variant":"#004395","surface-container-low":"#131b2e","tertiary":"#adc6ff","on-tertiary-container":"#fdfbff","on-secondary-container":"#00311f","error":"#ffb4ab","inverse-surface":"#dae2fd","on-error":"#690005","surface-container-high":"#222a3d","on-surface":"#dae2fd","on-primary-container":"#fefaff","surface":"#0b1326","on-secondary-fixed":"#002113","surface-container-highest":"#2d3449","primary-fixed":"#e2dfff","outline":"#918fa1","on-primary":"#1d00a5","surface-variant":"#2d3449"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"gutter-desktop":"1.5rem","margin":"1rem","margin-desktop":"2rem","space-xs":"0.25rem","space-2xl":"3rem","gutter":"1rem","space-xl":"2rem","space-lg":"1.5rem","space-sm":"0.5rem","margin-tablet":"1.5rem","space-md":"1rem"},fontFamily:{"display-lg-mobile":["Plus Jakarta Sans"],"code-inline":["Inter"],"headline-sm":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"body-sm":["Inter"],"label-md":["Inter"],"headline-lg-mobile":["Plus Jakarta Sans"],"display-lg":["Plus Jakarta Sans"],"label-sm":["Inter"],"body-lg":["Inter"],"body-md":["Inter"],"headline-lg":["Plus Jakarta Sans"]},fontSize:{"display-lg-mobile":["32px",{"lineHeight":"40px","fontWeight":"700"}],"code-inline":["12px",{"lineHeight":"16px","fontWeight":"500"}],"headline-sm":["18px",{"lineHeight":"26px","fontWeight":"600"}],"headline-md":["24px",{"lineHeight":"32px","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"label-md":["13px",{"lineHeight":"18px","fontWeight":"500"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","fontWeight":"600"}],"display-lg":["48px",{"lineHeight":"56px","fontWeight":"700"}],"label-sm":["11px",{"lineHeight":"16px","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"26px","fontWeight":"400"}],"body-md":["14px",{"lineHeight":"22px","fontWeight":"400"}],"headline-lg":["32px",{"lineHeight":"40px","fontWeight":"600"}]}}}}</script></head><body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen selection:bg-primary-container selection:text-on-primary-container"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col"><div class="h-16 px-space-md flex items-center justify-between gap-space-sm bg-surface-container"><div class="flex items-center gap-space-sm min-w-0"><img alt="ResilientLearn AI Brand Mark" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCk1SfqNXogjy6SEwCw_RvIzm-OG4SkP3vjw-tCUVwcQI3rJeWZh46ClsatbJ1d6RzRP-QddxF6UZwIlicKsAtHwWQ4qh7f7lnuPYoOQ6we1bZyD3DLBGf3JBhuD-5w4hdAS574ugjkzhLCYqd7DK7Zsxuq3Tx6z7_eCINbKo03GAc--LNKsDWu3ubc64tPsqlGLOpvEPcJyUFnMDtkH4dwx2itUcCq4MGWNBw21DXD"/><div class="flex flex-col min-w-0"><span class="font-headline-sm text-headline-sm text-on-surface truncate">ResilientLearn</span><span class="font-label-sm text-label-sm text-secondary truncate">v2.4 Core • Local Neural OS</span></div></div><button aria-label="Collapse navigation" class="p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-space-md">keyboard_double_arrow_left</span></button></div><div class="px-space-md py-space-sm"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline px-space-sm">Learning Workspace</span></div><nav class="flex flex-col gap-space-xs px-space-sm" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm"><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="dashboard" href="#">Dashboard</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="subjects" href="#">Subjects</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="source-library" href="#">Source Library</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="smart-import" href="#">Smart Import</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="interactive-ai-tutor" href="#">Interactive AI Tutor</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="active-recall-practice" href="#">Active Recall &amp; Practice</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="device-local-ai" href="#">Device &amp; Local AI</a></nav></div><div class="p-space-md m-space-sm rounded-xl bg-surface-container flex flex-col gap-space-xs"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-on-surface-variant">Local NPU Cache</span><span class="font-code-inline text-code-inline text-secondary">4.2 GB / 8 GB</span></div><div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden"><div class="h-full bg-secondary rounded-full w-[52%]"></div></div><div class="flex items-center gap-space-xs pt-space-xs"><span class="w-2 h-2 rounded-full bg-secondary"></span><span class="font-label-sm text-label-sm text-on-surface-variant">Zero-Egress Execution Active</span></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 z-40 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 w-full px-space-lg flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md flex-1 max-w-xl"><div class="flex items-center w-full gap-space-sm px-space-md py-space-xs rounded-lg bg-surface-container-low text-on-surface-variant focus-within:bg-surface-container"><span class="material-symbols-outlined text-space-md">search</span><span class="font-body-sm text-body-sm flex-1 truncate text-outline">Search sources, concepts, commands... ⌘K</span><kbd class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-code-inline text-code-inline">⌘K</kbd></div></div><div class="flex items-center gap-space-md"><div class="hidden xl:flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container-low"><span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface-variant">Hybrid Mode: Online <span class="text-secondary font-code-inline">(Local AI: 14ms | Cloud Sync)</span></span></div><div class="flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container"><span class="material-symbols-outlined text-space-md text-secondary">shield</span><span class="font-label-sm text-label-sm text-on-surface">Device AI Locked</span></div><div class="flex items-center gap-space-sm pl-space-xs"><div class="flex flex-col text-right hidden lg:flex"><span class="font-label-md text-label-md text-on-surface font-semibold">Alex Rivera</span><span class="font-label-sm text-label-sm text-on-surface-variant">CS &amp; Machine Learning</span></div><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhtoiDh1prBteVugHhJ2xoueCwNJuIdFRAH1sL7jfDqyWbnPmq1j43ki5jTlhAEZDqZyvLj94JclQsVlN3RlzOmn1wlHTzvuTKx7VDUAamNQ0ga-2Nbjx9gydylWMjvLEc75t_xLSraf4a81tNpcUyOJZ-_JjTnIl9EAoZmVBNNDNW4w2TCzPVDa1LLnNCuSmKREa83fyKVmH7Dxo6wt1tfvkTImSdSlJqN7BMceY"/></div></div></div></header><main class="w-full pt-16 bg-surface min-h-screen px-space-lg"><div class="flex flex-col w-full">
+<!-- Sub-Header & Breadcrumb Bar -->
+<div class="flex flex-col gap-space-sm pb-space-lg">
+<!-- Breadcrumb & Metadata Badge -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-xs font-label-md text-label-md text-on-surface-variant">
+<span class="hover:text-on-surface cursor-pointer transition-colors">Learning Workspace</span>
+<span class="material-symbols-outlined text-[14px] text-outline">chevron_right</span>
+<span class="hover:text-on-surface cursor-pointer transition-colors">Subjects</span>
+<span class="material-symbols-outlined text-[14px] text-outline">chevron_right</span>
+<span class="hover:text-on-surface cursor-pointer transition-colors">Artificial Intelligence &amp; ML</span>
+<span class="material-symbols-outlined text-[14px] text-outline">chevron_right</span>
+<span class="text-primary font-semibold">Quiz #04 Results</span>
+</div>
+<!-- Execution Mode Tag -->
+<div class="flex items-center gap-space-xs px-space-sm py-0.5 rounded-full bg-surface-container-high text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="font-code-inline text-code-inline">Evaluated On-Device (WebGPU M3)</span>
+</div>
+</div>
+<!-- Title & Action Row -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md pt-space-xs">
+<div class="flex flex-col gap-1 max-w-3xl min-w-0">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight truncate">
+          Assessment Performance Report: Transformer Self-Attention &amp; Invariants
+        </h1>
+<div class="flex flex-wrap items-center gap-space-xs font-body-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-outline">event_available</span>
+<span>Completed today at 11:42 AM</span>
+<span class="text-outline">•</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">Practice Mode</span>
+<span class="text-outline">•</span>
+<span>Grounded in 3 Primary Sources</span>
+</div>
+</div>
+<!-- Header CTAs -->
+<div class="flex items-center gap-space-sm flex-shrink-0">
+<button class="flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-surface-container-high text-on-surface hover:bg-surface-bright transition-all font-label-md text-label-md shadow-sm">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Export PDF / Anki Deck</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-surface-container-highest text-on-surface hover:bg-surface-bright transition-all font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">replay</span>
+<span>Retake Quiz</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Top Performance Overview: 4 Metrics Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md pb-space-lg">
+<!-- Card 1: Overall Score -->
+<div class="flex flex-col justify-between p-space-md rounded-xl bg-surface-container-low shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Overall Score</span>
+<span class="material-symbols-outlined text-secondary text-[20px]">verified</span>
+</div>
+<div class="flex items-center justify-between gap-space-sm py-space-xs">
+<div class="flex flex-col">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-display-lg text-display-lg text-on-surface font-bold">8</span>
+<span class="font-headline-md text-headline-md text-outline">/ 10</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-secondary font-semibold">80% Accuracy</span>
+</div>
+<!-- Circular SVG Gauge -->
+<div class="relative w-14 h-14 flex items-center justify-center flex-shrink-0">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-container-highest" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.5"></path>
+<path class="text-secondary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="80, 100" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+<span class="absolute font-code-inline text-[11px] text-on-surface font-semibold">80%</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs pt-space-xs font-body-sm text-body-sm text-on-surface-variant">
+<span class="text-secondary font-semibold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>+12%
+        </span>
+<span>vs last attempt • Mastered</span>
+</div>
+</div>
+<!-- Card 2: Breakdown & Segments -->
+<div class="flex flex-col justify-between p-space-md rounded-xl bg-surface-container-low shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Question Tally</span>
+<span class="material-symbols-outlined text-primary text-[20px]">donut_small</span>
+</div>
+<div class="flex flex-col py-space-xs">
+<div class="font-headline-md text-headline-md text-on-surface font-bold">10 Total Prompts</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant pt-0.5">
+          8 Correct • 1 Incorrect • 1 Partial
+        </div>
+</div>
+<!-- Segmented Bar -->
+<div class="flex flex-col gap-1.5 pt-space-xs">
+<div class="w-full h-2 rounded-full overflow-hidden flex bg-surface-container-highest">
+<div class="bg-secondary h-full" style="width: 80%;" title="80% Correct"></div>
+<div class="bg-error h-full" style="width: 10%;" title="10% Incorrect"></div>
+<div class="bg-amber-400 h-full" style="width: 10%;" title="10% Partially Correct"></div>
+</div>
+<div class="flex justify-between font-label-sm text-label-sm text-outline">
+<span class="text-secondary">8 Correct</span>
+<span class="text-error">1 Incorrect</span>
+<span class="text-amber-300">1 Partial</span>
+</div>
+</div>
+</div>
+<!-- Card 3: Time & Pace Efficiency -->
+<div class="flex flex-col justify-between p-space-md rounded-xl bg-surface-container-low shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Pace Efficiency</span>
+<span class="material-symbols-outlined text-tertiary text-[20px]">speed</span>
+</div>
+<div class="flex flex-col py-space-xs">
+<div class="font-display-lg text-display-lg text-on-surface font-bold">12m 45s</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+          Avg <span class="text-on-surface font-semibold">1m 16s</span> per question
+        </div>
+</div>
+<div class="flex items-center gap-space-xs pt-space-xs font-body-sm text-body-sm text-secondary">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>Optimal Pace (Benchmark &lt; 1m 30s)</span>
+</div>
+</div>
+<!-- Card 4: Concept Mastery Movement -->
+<div class="flex flex-col justify-between p-space-md rounded-xl bg-surface-container-low shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Knowledge DNA Delta</span>
+<span class="material-symbols-outlined text-secondary text-[20px]">database</span>
+</div>
+<div class="flex flex-col py-space-xs">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-md text-headline-md text-on-surface-variant line-through">78%</span>
+<span class="material-symbols-outlined text-[16px] text-outline">trending_flat</span>
+<span class="font-headline-md text-headline-md text-secondary font-bold">84%</span>
+<span class="font-code-inline text-code-inline text-secondary">(+6%)</span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+          Domain: Transformer Invariants
+        </div>
+</div>
+<div class="flex items-center gap-space-xs pt-space-xs font-label-sm text-label-sm text-outline">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>Committed to OPFS Local SQLite-VSS</span>
+</div>
+</div>
+</div>
+<!-- Actionable Remediation Banner -->
+<div class="p-space-md rounded-xl bg-gradient-to-r from-surface-container-high via-surface-container to-surface-container-low shadow-md mb-space-lg flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-error-container text-on-error-container flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]">psychology_alt</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-error font-semibold">Immediate Pedagogical Focus</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">1 Misconception Detected in Softmax Temperature Scaling</h2>
+</div>
+</div>
+<span class="font-code-inline text-code-inline text-on-surface-variant px-space-sm py-1 rounded bg-surface-container-lowest">
+        Estimated Repair Time: ~8 mins
+      </span>
+</div>
+<!-- 4 Quick Actions -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-sm">
+<button class="flex items-center justify-center gap-space-xs px-space-md py-space-sm rounded-lg bg-primary-container text-on-primary-container hover:brightness-110 transition-all font-label-md text-label-md font-semibold shadow-sm">
+<span class="material-symbols-outlined text-[18px]">restart_alt</span>
+<span>Retry Weak Qs (2)</span>
+</button>
+<button class="flex items-center justify-center gap-space-xs px-space-md py-space-sm rounded-lg bg-surface-container-highest text-on-surface hover:bg-surface-bright transition-all font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px] text-tertiary">chat_bubble</span>
+<span>Launch Socratic Tutor</span>
+</button>
+<button class="flex items-center justify-center gap-space-xs px-space-md py-space-sm rounded-lg bg-surface-container-highest text-on-surface hover:bg-surface-bright transition-all font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px] text-secondary">style</span>
+<span>Create 6 Flashcards</span>
+</button>
+<button class="flex items-center justify-center gap-space-xs px-space-md py-space-sm rounded-lg bg-surface-container-highest text-on-surface hover:bg-surface-bright transition-all font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">save_as</span>
+<span>Update Study Plan</span>
+</button>
+</div>
+</div>
+<!-- Main Content Layout (65% Question Review vs 35% Topic DNA Delta) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg pb-space-2xl">
+<!-- Left Column: Detailed Question Review (65% -> col-span-8 approx or col-span-7/8) -->
+<div class="lg:col-span-8 flex flex-col gap-space-md">
+<!-- Filter Tabs Bar -->
+<div class="flex items-center justify-between p-space-xs rounded-xl bg-surface-container-low">
+<div class="flex items-center gap-space-xs overflow-x-auto w-full">
+<button class="px-space-md py-space-xs rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md font-semibold transition-all">
+            All Questions (10)
+          </button>
+<button class="px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label-md text-label-md transition-all flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+            Incorrect (1)
+          </button>
+<button class="px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label-md text-label-md transition-all flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            Flagged for Review (1)
+          </button>
+<button class="px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label-md text-label-md transition-all flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+            Correct (8)
+          </button>
+</div>
+</div>
+<!-- Question Card 1: Deep Dive on Incorrect Answer (Question 5) -->
+<div class="rounded-xl bg-surface-container-low overflow-hidden shadow-sm flex flex-col">
+<!-- Status Header Banner -->
+<div class="bg-error-container/40 px-space-md py-space-sm flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-error text-[18px]">cancel</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-error font-semibold">Question 05 • Multiple Choice</span>
+</div>
+<span class="px-space-xs py-0.5 rounded bg-error/20 text-error font-code-inline text-code-inline font-bold">-1 pt (0/1)</span>
+</div>
+<div class="p-space-md flex flex-col gap-space-md">
+<!-- Question Prompt -->
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-outline">Prompt</span>
+<p class="font-body-lg text-body-lg text-on-surface font-medium">
+              If the temperature parameter τ in <span class="font-code-inline text-code-inline bg-surface-container px-1 py-0.5 rounded text-primary">softmax(z / τ)</span> approaches 0, what is the asymptotic behavior of the attention distribution?
+            </p>
+</div>
+<!-- Answer Comparison Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-sm">
+<!-- User's Incorrect Answer -->
+<div class="p-space-sm rounded-lg bg-surface-container-high flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-error flex items-center gap-1 font-semibold">
+<span class="material-symbols-outlined text-[16px]">close</span> Your Submitted Answer
+                </span>
+<span class="font-code-inline text-[11px] text-outline">Time: 1m 42s</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface line-through opacity-85">
+                "The distribution becomes uniform over all tokens: p<sub>i</sub> = 1/n."
+              </p>
+</div>
+<!-- Verified Correct Answer -->
+<div class="p-space-sm rounded-lg bg-secondary-container/20 flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary flex items-center gap-1 font-semibold">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> Ground Truth Solution
+                </span>
+<span class="font-code-inline text-[11px] text-secondary">Verified</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface font-medium">
+                "The distribution degenerates into a one-hot indicator argmax selection for the maximum logit value."
+              </p>
+</div>
+</div>
+<!-- Pedagogical Diagnosis Box -->
+<div class="p-space-md rounded-lg bg-surface-container flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs text-primary">
+<span class="material-symbols-outlined text-[18px]">lightbulb</span>
+<span class="font-headline-sm text-headline-sm text-primary">Misconception Identified</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+              You inverted the temperature relationship. When <span class="font-code-inline text-code-inline text-on-surface">τ → ∞</span>, logits are scaled down toward zero, equalizing exponential weights and yielding a uniform distribution. Conversely, as <span class="font-code-inline text-code-inline text-on-surface">τ → 0<sup>+</sup></span>, differences between logits are amplified infinitely, so the maximum element receives probability mass 1.0 (pure argmax).
+            </p>
+</div>
+<!-- Grounded Citation Strip -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm p-space-sm rounded-lg bg-surface-container-lowest">
+<div class="flex items-center gap-space-xs text-on-surface-variant min-w-0">
+<span class="material-symbols-outlined text-[18px] text-outline">menu_book</span>
+<span class="font-body-sm text-body-sm truncate">
+                Ref: Vaswani et al. 2017 §3.2 (p. 3) &amp; Goodfellow Deep Learning §6.2.2
+              </span>
+</div>
+<button class="flex items-center gap-1 font-label-md text-label-md text-primary hover:text-primary-fixed transition-colors flex-shrink-0">
+<span>View in Source Library</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+<!-- Card Micro Actions -->
+<div class="flex flex-wrap items-center justify-end gap-space-sm pt-space-xs">
+<button class="px-space-sm py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md transition-all flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">bookmark_add</span>
+<span>Add to Spaced Flashcards</span>
+</button>
+<button class="px-space-sm py-1.5 rounded-lg bg-primary-container text-on-primary-container hover:brightness-110 font-label-md text-label-md transition-all flex items-center gap-1 font-semibold">
+<span class="material-symbols-outlined text-[16px]">support_agent</span>
+<span>Ask Tutor to Explain Step-by-Step</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Question Card 2: Correct Question with Rigorous Derivation (Question 4) -->
+<div class="rounded-xl bg-surface-container-low overflow-hidden shadow-sm flex flex-col">
+<!-- Status Header Banner -->
+<div class="bg-secondary-container/20 px-space-md py-space-sm flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-semibold">Question 04 • Single Choice</span>
+</div>
+<span class="px-space-xs py-0.5 rounded bg-secondary-container text-on-secondary-container font-code-inline text-code-inline font-bold">+1 pt (1/1)</span>
+</div>
+<div class="p-space-md flex flex-col gap-space-md">
+<!-- Question Prompt -->
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-outline">Prompt</span>
+<p class="font-body-lg text-body-lg text-on-surface font-medium">
+              Why does scaling query-key dot products by <span class="font-code-inline text-code-inline bg-surface-container px-1 py-0.5 rounded text-primary">1 / √d<sub>k</sub></span> preserve gradient magnitude during backpropagation?
+            </p>
+</div>
+<!-- Answer Box -->
+<div class="p-space-sm rounded-lg bg-surface-container-high flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary flex items-center gap-1 font-semibold">
+<span class="material-symbols-outlined text-[16px]">done_all</span> Your Validated Answer
+              </span>
+<span class="font-code-inline text-[11px] text-outline">Fast Response: 48s</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface">
+              "Maintains variance at 1, preventing the dot product from pushing softmax into vanishing gradient saturation regions."
+            </p>
+</div>
+<!-- Invariant Validation Stamp -->
+<div class="p-space-sm rounded-lg bg-surface-container flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[18px]">verified_user</span>
+<span class="font-body-sm text-body-sm text-on-surface">
+                Key Invariant Validated: <span class="text-secondary font-medium">Softmax Variance Scaling Invariant</span>
+</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline hidden sm:inline">Confidence: 99.4%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Topic-Level Breakdown & Knowledge DNA Delta (35%) -->
+<div class="lg:col-span-4 flex flex-col gap-space-md">
+<!-- Sub-Topic Mastery Matrix Card -->
+<div class="p-space-md rounded-xl bg-surface-container-low shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">account_tree</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Sub-Topic Mastery</h3>
+</div>
+<span class="font-code-inline text-[11px] text-outline">4 Subdomains</span>
+</div>
+<!-- Topics List -->
+<div class="flex flex-col gap-space-md">
+<!-- Item 1 -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-md text-label-md">
+<span class="text-on-surface font-medium truncate">Scaled Dot-Product Variance</span>
+<span class="text-secondary font-semibold">96%</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 96%;"></div>
+</div>
+<div class="flex justify-between font-label-sm text-label-sm text-outline">
+<span>2/2 Correct</span>
+<span class="text-secondary">Solidified</span>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-md text-label-md">
+<span class="text-on-surface font-medium truncate">Multi-Head Linear Projections</span>
+<span class="text-secondary font-semibold">92%</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 92%;"></div>
+</div>
+<div class="flex justify-between font-label-sm text-label-sm text-outline">
+<span>3/3 Correct</span>
+<span class="text-secondary">Advanced</span>
+</div>
+</div>
+<!-- Item 3: Weakness Alert -->
+<div class="flex flex-col gap-1.5 p-2 rounded-lg bg-surface-container">
+<div class="flex items-center justify-between font-label-md text-label-md">
+<span class="text-error font-medium truncate">Softmax Temperature Invariant</span>
+<span class="text-error font-semibold">48%</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="bg-error h-full rounded-full" style="width: 48%;"></div>
+</div>
+<div class="flex justify-between font-label-sm text-label-sm text-error">
+<span>1/3 Correct</span>
+<span class="flex items-center gap-0.5 font-bold">
+<span class="material-symbols-outlined text-[12px]">warning</span> Alert
+              </span>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-md text-label-md">
+<span class="text-on-surface font-medium truncate">Positional Encodings (Sinusoidal)</span>
+<span class="text-primary font-semibold">88%</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 88%;"></div>
+</div>
+<div class="flex justify-between font-label-sm text-label-sm text-outline">
+<span>2/2 Correct</span>
+<span class="text-primary">Good</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Ebbinghaus Memory Retention Projection Card -->
+<div class="p-space-md rounded-xl bg-surface-container-low shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-tertiary text-[20px]">timelapse</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Retention Projection</h3>
+</div>
+<span class="font-label-sm text-label-sm text-outline">Ebbinghaus Curve</span>
+</div>
+<div class="flex flex-col gap-space-sm">
+<!-- Critical Interval -->
+<div class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Softmax Temperature</span>
+<span class="font-label-sm text-label-sm text-error">High decay risk (&lt; 50% retained)</span>
+</div>
+<span class="px-space-xs py-1 rounded bg-error-container text-on-error-container font-code-inline text-code-inline font-bold">
+              In 4 Hours
+            </span>
+</div>
+<!-- Stable Interval -->
+<div class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Scaled Dot-Product Variance</span>
+<span class="font-label-sm text-label-sm text-secondary">Solid memory retention</span>
+</div>
+<span class="px-space-xs py-1 rounded bg-surface-container-high text-on-surface-variant font-code-inline text-code-inline">
+              In 3 Days
+            </span>
+</div>
+</div>
+<!-- Inline Visual Decay Sparkline -->
+<div class="flex flex-col gap-1 pt-space-xs">
+<div class="flex justify-between font-label-sm text-label-sm text-outline">
+<span>Projected Cognitive Retention</span>
+<span>Target: &gt;85%</span>
+</div>
+<div class="h-10 w-full flex items-end">
+<svg class="w-full h-full text-secondary" preserveaspectratio="none" viewbox="0 0 100 30">
+<path d="M0,5 Q30,12 50,18 T100,24" fill="none" stroke="currentColor" stroke-width="2"></path>
+<path d="M0,5 Q30,12 50,18 T100,24 L100,30 L0,30 Z" fill="currentColor" opacity="0.1"></path>
+</svg>
+</div>
+</div>
+</div>
+<!-- Zero-Egress Storage & Audit -->
+<div class="p-space-md rounded-xl bg-surface-container-low shadow-sm flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs text-secondary">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold">Zero-Egress Audit</span>
+</div>
+<span class="font-code-inline text-code-inline text-secondary">0 B Egress</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant pt-1">
+          Assessment telemetry compiled strictly via local <span class="font-code-inline text-code-inline text-on-surface">SQLite-VSS</span> within browser sandboxed OPFS. No telemetry sent to remote servers.
+        </p>
+</div>
+<!-- Empty State Representation Sub-Card (Informational) -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest/60 flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs text-outline">
+<span class="material-symbols-outlined text-[16px]">info</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Unattempted Assessments</span>
+</div>
+<p class="font-body-sm text-body-sm text-outline leading-normal">
+          No assessments completed yet? Once you finish a quiz, your verified score breakdown, concept mastery deltas, and targeted AI interventions will materialize here.
+        </p>
+</div>
+</div>
+</div>
+<!-- Bottom Disclaimer Footer -->
+<div class="pt-space-md pb-space-lg flex items-center justify-between flex-wrap gap-space-sm text-on-surface-variant">
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-outline">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span>ResilientLearn AI Assessment Reporting Engine • Local Model: Phi-3-Mini-4K-Instruct (Quantized INT4)</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">
+      All scores and mastery indices are illustrative design data.
+    </span>
+</div>
+</div></main></div></body></html>

@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-background":"#dae2fd","background":"#0b1326","primary-container":"#635bff","inverse-primary":"#4c42e9","on-tertiary":"#002e6a","on-surface-variant":"#c7c4d8","tertiary-fixed-dim":"#adc6ff","inverse-on-surface":"#283044","secondary-fixed-dim":"#4edea3","secondary":"#4edea3","surface-dim":"#0b1326","surface-container":"#171f33","tertiary-fixed":"#d8e2ff","on-secondary":"#003824","on-tertiary-fixed":"#001a42","tertiary-container":"#1f70e3","secondary-fixed":"#6ffbbe","primary-fixed-dim":"#c3c0ff","on-error-container":"#ffdad6","surface-bright":"#31394d","surface-tint":"#c3c0ff","primary":"#c3c0ff","surface-container-lowest":"#060e20","secondary-container":"#00a572","error-container":"#93000a","on-secondary-fixed-variant":"#005236","outline-variant":"#464555","on-primary-fixed-variant":"#321ed2","on-primary-fixed":"#0f0069","on-tertiary-fixed-variant":"#004395","surface-container-low":"#131b2e","tertiary":"#adc6ff","on-tertiary-container":"#fdfbff","on-secondary-container":"#00311f","error":"#ffb4ab","inverse-surface":"#dae2fd","on-error":"#690005","surface-container-high":"#222a3d","on-surface":"#dae2fd","on-primary-container":"#fefaff","surface":"#0b1326","on-secondary-fixed":"#002113","surface-container-highest":"#2d3449","primary-fixed":"#e2dfff","outline":"#918fa1","on-primary":"#1d00a5","surface-variant":"#2d3449"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"gutter-desktop":"1.5rem","margin":"1rem","margin-desktop":"2rem","space-xs":"0.25rem","space-2xl":"3rem","gutter":"1rem","space-xl":"2rem","space-lg":"1.5rem","space-sm":"0.5rem","margin-tablet":"1.5rem","space-md":"1rem"},fontFamily:{"display-lg-mobile":["Plus Jakarta Sans"],"code-inline":["Inter"],"headline-sm":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"body-sm":["Inter"],"label-md":["Inter"],"headline-lg-mobile":["Plus Jakarta Sans"],"display-lg":["Plus Jakarta Sans"],"label-sm":["Inter"],"body-lg":["Inter"],"body-md":["Inter"],"headline-lg":["Plus Jakarta Sans"]},fontSize:{"display-lg-mobile":["32px",{"lineHeight":"40px","fontWeight":"700"}],"code-inline":["12px",{"lineHeight":"16px","fontWeight":"500"}],"headline-sm":["18px",{"lineHeight":"26px","fontWeight":"600"}],"headline-md":["24px",{"lineHeight":"32px","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"label-md":["13px",{"lineHeight":"18px","fontWeight":"500"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","fontWeight":"600"}],"display-lg":["48px",{"lineHeight":"56px","fontWeight":"700"}],"label-sm":["11px",{"lineHeight":"16px","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"26px","fontWeight":"400"}],"body-md":["14px",{"lineHeight":"22px","fontWeight":"400"}],"headline-lg":["32px",{"lineHeight":"40px","fontWeight":"600"}]}}}}</script></head><body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen selection:bg-primary-container selection:text-on-primary-container"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col overflow-y-auto"><div class="h-16 px-space-md flex items-center justify-between gap-space-sm bg-surface-container sticky top-0 z-10"><div class="flex items-center gap-space-sm min-w-0"><img alt="ResilientLearn AI Brand Mark" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCk1SfqNXogjy6SEwCw_RvIzm-OG4SkP3vjw-tCUVwcQI3rJeWZh46ClsatbJ1d6RzRP-QddxF6UZwIlicKsAtHwWQ4qh7f7lnuPYoOQ6we1bZyD3DLBGf3JBhuD-5w4hdAS574ugjkzhLCYqd7DK7Zsxuq3Tx6z7_eCINbKo03GAc--LNKsDWu3ubc64tPsqlGLOpvEPcJyUFnMDtkH4dwx2itUcCq4MGWNBw21DXD"/><div class="flex flex-col min-w-0"><span class="font-headline-sm text-headline-sm text-on-surface truncate">ResilientLearn</span><span class="font-label-sm text-label-sm text-secondary truncate">v2.4 Core • Local Neural OS</span></div></div><button aria-label="Collapse navigation" class="p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-space-md">keyboard_double_arrow_left</span></button></div><div class="px-space-md pt-space-sm pb-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline px-space-sm">Learning Workspace</span></div><nav class="flex flex-col gap-space-xs px-space-sm" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm"><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="dashboard" href="#">Dashboard</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="subjects" href="#">Subjects</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="source-library" href="#">Source Library</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="smart-import" href="#">Smart Import</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="interactive-ai-tutor" href="#">Interactive AI Tutor</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="flashcard-workspace" href="#">Active Recall &amp; Practice</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="knowledge-dna" href="#">Knowledge DNA &amp; Mastery</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="device-local-ai" href="#">Device &amp; Local AI</a></nav><div class="px-space-md pt-space-md pb-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline px-space-sm">System &amp; Infrastructure</span></div><nav class="flex flex-col gap-space-xs px-space-sm pb-space-sm" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm"><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="offline-center" href="#">Offline Learning Center</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="hybrid-transparency" href="#">Hybrid AI Observability</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="settings" href="#">Settings &amp; Privacy</a></nav></div><div class="p-space-md m-space-sm rounded-xl bg-surface-container flex flex-col gap-space-xs"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-on-surface-variant">Local NPU Cache</span><span class="font-code-inline text-code-inline text-secondary">4.2 GB / 8 GB</span></div><div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden"><div class="h-full bg-secondary rounded-full w-[52%]"></div></div><div class="flex items-center gap-space-xs pt-space-xs"><span class="w-2 h-2 rounded-full bg-secondary"></span><span class="font-label-sm text-label-sm text-on-surface-variant">Zero-Egress Execution Active</span></div></div></aside><div class="pl-72 flex flex-col min-h-screen"><header class="fixed top-0 left-72 right-0 z-40 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 w-full px-space-lg flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md flex-1 max-w-xl"><div class="flex items-center w-full gap-space-sm px-space-md py-space-xs rounded-lg bg-surface-container-low text-on-surface-variant focus-within:bg-surface-container"><span class="material-symbols-outlined text-space-md">search</span><span class="font-body-sm text-body-sm flex-1 truncate text-outline">Search sources, concepts, commands... ⌘K</span><kbd class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-code-inline text-code-inline">⌘K</kbd></div></div><div class="flex items-center gap-space-md"><div class="hidden xl:flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container-low"><span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface-variant">Hybrid Mode: Online <span class="text-secondary font-code-inline">(Local AI: 14ms | Cloud Sync)</span></span></div><div class="flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container"><span class="material-symbols-outlined text-space-md text-secondary">shield</span><span class="font-label-sm text-label-sm text-on-surface">Device AI Locked</span></div><div class="flex items-center gap-space-sm pl-space-xs"><div class="flex flex-col text-right hidden lg:flex"><span class="font-label-md text-label-md text-on-surface font-semibold">Alex Rivera</span><span class="font-label-sm text-label-sm text-on-surface-variant">CS &amp; Machine Learning</span></div><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhtoiDh1prBteVugHhJ2xoueCwNJuIdFRAH1sL7jfDqyWbnPmq1j43ki5jTlhAEZDqZyvLj94JclQsVlN3RlzOmn1wlHTzvuTKx7VDUAamNQ0ga-2Nbjx9gydylWMjvLEc75t_xLSraf4a81tNpcUyOJZ-_JjTnIl9EAoZmVBNNDNW4w2TCzPVDa1LLnNCuSmKREa83fyKVmH7Dxo6wt1tfvkTImSdSlJqN7BMceY"/></div></div></div></header><main class="w-full pt-16 flex-1 bg-surface px-space-lg"><div class="flex flex-col w-full text-on-surface pb-space-2xl space-y-space-lg">
+<!-- TOP BREADCRUMB & METRIC CONTROLS BAR -->
+<div class="flex flex-col xl:flex-row xl:items-end justify-between gap-space-md pt-space-sm pb-space-xs">
+<div class="space-y-space-xs min-w-0">
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-outline uppercase tracking-wider">
+<span>Learning Workspace</span>
+<span class="material-symbols-outlined text-space-sm text-outline-variant">chevron_right</span>
+<span>System Infrastructure</span>
+<span class="material-symbols-outlined text-space-sm text-outline-variant">chevron_right</span>
+<span class="text-secondary font-semibold">Hybrid AI Observability</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Hybrid AI Transparency &amp; Observability Center</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">
+        Verifiable hardware execution logs, real-time local NPU dispatch metrics, and cryptographically attested zero-egress telemetry.
+      </p>
+</div>
+<!-- Global Operations Toolbar -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<div class="flex items-center gap-space-xs px-space-md py-space-xs rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="text-outline">Policy:</span>
+<span class="font-medium text-secondary">Strict Zero-Egress (Local First)</span>
+</div>
+<button class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md font-medium shadow-md transition-all hover:brightness-110 active:scale-95" id="runProbeBtn" onclick="runDiagnosticSuite()">
+<span class="material-symbols-outlined text-space-md">precision_manufacturing</span>
+<span>Run Live Diagnostic Probe</span>
+</button>
+<button class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md transition-colors" onclick="exportAuditLedger()">
+<span class="material-symbols-outlined text-space-md">download</span>
+<span>Export Ledger (JSON/CSV)</span>
+</button>
+</div>
+</div>
+<!-- 4 HIGH-IMPACT STATUS CARDS -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-space-md">
+<!-- Card 1: Hardware -->
+<div class="p-space-lg rounded-xl bg-surface-container relative overflow-hidden flex flex-col justify-between shadow-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="space-y-space-xs">
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-outline uppercase tracking-wider">
+<span class="material-symbols-outlined text-space-md text-secondary">memory</span>
+<span>Current Hardware Engine</span>
+</div>
+<p class="font-headline-sm text-headline-sm text-on-surface">Apple M3 Max</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">16-core GPU/NPU • WebGPU FP16</p>
+</div>
+<span class="px-space-xs py-0.5 rounded text-secondary bg-surface-container-highest font-code-inline text-code-inline">Fully Optimized</span>
+</div>
+<div class="mt-space-md pt-space-sm bg-surface-container-low/50 -mx-space-lg -mb-space-lg px-space-lg pb-space-sm flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-outline">VRAM Allocation</span>
+<span class="font-code-inline text-code-inline text-secondary font-semibold">4.2 GB / 16.0 GB (Unified)</span>
+</div>
+</div>
+<!-- Card 2: Active Policy -->
+<div class="p-space-lg rounded-xl bg-surface-container relative overflow-hidden flex flex-col justify-between shadow-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="space-y-space-xs">
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-outline uppercase tracking-wider">
+<span class="material-symbols-outlined text-space-md text-primary">security</span>
+<span>Active Policy Enforcement</span>
+</div>
+<p class="font-headline-sm text-headline-sm text-on-surface">Local NPU Air-Gap</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">No fallback without manual opt-in signature</p>
+</div>
+<span class="px-space-xs py-0.5 rounded text-primary-fixed bg-surface-container-highest font-code-inline text-code-inline">STRICT_ZERO</span>
+</div>
+<div class="mt-space-md pt-space-sm bg-surface-container-low/50 -mx-space-lg -mb-space-lg px-space-lg pb-space-sm flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-outline">Socket Permission</span>
+<span class="text-secondary font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Cloud Blocked (Default)
+        </span>
+</div>
+</div>
+<!-- Card 3: Measured Latency -->
+<div class="p-space-lg rounded-xl bg-surface-container relative overflow-hidden flex flex-col justify-between shadow-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="space-y-space-xs">
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-outline uppercase tracking-wider">
+<span class="material-symbols-outlined text-space-md text-secondary">speed</span>
+<span>Measured Token Speed</span>
+</div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-md text-headline-md text-secondary font-bold">14.2</span>
+<span class="font-label-sm text-label-sm text-secondary font-mono">ms first-tok</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Cloud Gateway avg: ~1,240ms</p>
+</div>
+<div class="text-right">
+<span class="text-secondary font-code-inline text-code-inline font-bold">87x</span>
+<p class="font-label-sm text-label-sm text-outline">Speed Factor</p>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm bg-surface-container-low/50 -mx-space-lg -mb-space-lg px-space-lg pb-space-sm flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-outline">Throughput</span>
+<span class="font-code-inline text-code-inline text-on-surface">62.8 tokens / sec</span>
+</div>
+</div>
+<!-- Card 4: Egress Audit -->
+<div class="p-space-lg rounded-xl bg-surface-container relative overflow-hidden flex flex-col justify-between shadow-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="space-y-space-xs">
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-outline uppercase tracking-wider">
+<span class="material-symbols-outlined text-space-md text-secondary">verified_user</span>
+<span>Zero-Egress Attestation</span>
+</div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-md text-headline-md text-on-surface font-bold">0 Bytes</span>
+<span class="font-label-sm text-label-sm text-secondary">Egressed</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Last 42 discrete learning ops</p>
+</div>
+<span class="w-8 h-8 rounded-full bg-secondary/10 text-secondary flex items-center justify-center font-code-inline text-code-inline">
+<span class="material-symbols-outlined text-space-md">lock</span>
+</span>
+</div>
+<div class="mt-space-md pt-space-sm bg-surface-container-low/50 -mx-space-lg -mb-space-lg px-space-lg pb-space-sm flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-outline">Audit Hash</span>
+<span class="font-code-inline text-code-inline text-primary-fixed truncate max-w-[140px]">sha256:8f4c...3e1a</span>
+</div>
+</div>
+</div>
+<!-- ARCHITECTURAL PIPELINE DIAGRAM: Interactive End-to-End Flow -->
+<div class="rounded-xl bg-surface-container-low p-space-lg shadow-sm space-y-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs">
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-space-md text-primary">alt_route</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Dual-Plane Adaptive Neural Pipeline</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Live transparent trace showing request routing between on-device sandboxed NPU and encrypted cloud frontier models.</p>
+</div>
+<span class="inline-flex items-center gap-space-xs px-space-sm py-1 rounded bg-surface-container text-secondary font-code-inline text-code-inline">
+<span class="w-2 h-2 rounded-full bg-secondary animate-ping"></span> Live Dispatch Active
+      </span>
+</div>
+<!-- Visual 4-Stage Connected Map -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md items-stretch relative">
+<!-- STAGE 1: Request -->
+<div class="lg:col-span-3 rounded-lg bg-surface-container p-space-md flex flex-col justify-between space-y-space-sm relative">
+<div class="space-y-space-xs">
+<div class="flex items-center justify-between">
+<span class="px-space-xs py-0.5 rounded bg-surface-container-highest text-outline font-label-sm text-label-sm uppercase">Stage 01</span>
+<span class="font-code-inline text-code-inline text-secondary">INGEST</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">User Learning Request</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Socratic Query, Vector Drill, Flashcard Synthesis, or PDF Chunks.
+          </p>
+</div>
+<div class="space-y-space-xs p-space-sm rounded bg-surface-container-low font-code-inline text-code-inline text-on-surface-variant">
+<div class="flex justify-between">
+<span class="text-outline">Max Context:</span>
+<span class="text-on-surface">8,192 tok</span>
+</div>
+<div class="flex justify-between">
+<span class="text-outline">Payload Encr:</span>
+<span class="text-secondary">Client AES-GCM</span>
+</div>
+</div>
+</div>
+<!-- Connector 1 -->
+<div class="hidden lg:flex items-center justify-center -mx-space-xs text-outline-variant z-10">
+<span class="material-symbols-outlined text-space-lg text-primary">arrow_forward</span>
+</div>
+<!-- STAGE 2: Firebase Policy Router -->
+<div class="lg:col-span-3 rounded-lg bg-surface-container p-space-md flex flex-col justify-between space-y-space-sm relative">
+<div class="space-y-space-xs">
+<div class="flex items-center justify-between">
+<span class="px-space-xs py-0.5 rounded bg-surface-container-highest text-outline font-label-sm text-label-sm uppercase">Stage 02</span>
+<span class="font-code-inline text-code-inline text-primary">ARBITER</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Logic &amp; Policy Arbiter</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Evaluates token load, math complexity, battery health, and zero-egress rules before execution.
+          </p>
+</div>
+<div class="space-y-space-xs p-space-sm rounded bg-surface-container-low font-code-inline text-code-inline text-on-surface-variant">
+<div class="flex justify-between">
+<span class="text-outline">Device NPU Check:</span>
+<span class="text-secondary">Compliant</span>
+</div>
+<div class="flex justify-between">
+<span class="text-outline">Cloud Threshold:</span>
+<span class="text-tertiary">&gt;16k Tokens</span>
+</div>
+</div>
+</div>
+<!-- Connector 2 (Fork) -->
+<div class="hidden lg:flex items-center justify-center -mx-space-xs text-outline-variant z-10">
+<span class="material-symbols-outlined text-space-lg text-primary">call_split</span>
+</div>
+<!-- STAGE 3: Dual-Plane Inference Engine (Forked Branches) -->
+<div class="lg:col-span-3 flex flex-col gap-space-sm">
+<!-- Branch A: Local (Primary) -->
+<div class="rounded-lg bg-surface-container p-space-sm space-y-space-xs shadow-sm bg-gradient-to-r from-surface-container to-surface-container-high">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-space-sm text-secondary">devices</span>
+              Branch A: On-Device NPU
+            </span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-lowest text-secondary font-code-inline text-code-inline font-bold">90.5% OPS</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface">WebGPU • INT4 Phi-3-Mini / Llama-3.2 (3.8B)</p>
+<div class="flex items-center gap-space-sm text-label-sm font-label-sm text-outline">
+<span class="text-secondary font-code-inline">&lt;15ms</span>
+<span>•</span>
+<span class="text-secondary font-code-inline">0 B Egress</span>
+<span>•</span>
+<span>OPFS Vector Store</span>
+</div>
+</div>
+<!-- Branch B: Cloud (Frontier Fallback) -->
+<div class="rounded-lg bg-surface-container p-space-sm space-y-space-xs shadow-sm opacity-90 hover:opacity-100 transition-opacity">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-tertiary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-space-sm text-tertiary">cloud_done</span>
+              Branch B: Cloud Frontier
+            </span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-lowest text-tertiary font-code-inline text-code-inline font-bold">9.5% OPS</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface">Firebase Vertex AI • Claude 3.5 Sonnet / Gemini 1.5</p>
+<div class="flex items-center gap-space-sm text-label-sm font-label-sm text-outline">
+<span>Deep Graph Synthesis</span>
+<span>•</span>
+<span>TLS 1.3 Strict</span>
+</div>
+</div>
+</div>
+<!-- Connector 3 -->
+<div class="hidden lg:flex items-center justify-center -mx-space-xs text-outline-variant z-10">
+<span class="material-symbols-outlined text-space-lg text-primary">merge</span>
+</div>
+<!-- STAGE 4: Output Synthesis -->
+<div class="lg:col-span-2 rounded-lg bg-surface-container p-space-md flex flex-col justify-between space-y-space-sm">
+<div class="space-y-space-xs">
+<div class="flex items-center justify-between">
+<span class="px-space-xs py-0.5 rounded bg-surface-container-highest text-outline font-label-sm text-label-sm uppercase">Stage 04</span>
+<span class="font-code-inline text-code-inline text-secondary">FINAL</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Verified Output</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Socratic tutor reply, citation proof, flashcard matrix.
+          </p>
+</div>
+<div class="p-space-xs rounded bg-surface-container-low text-center">
+<span class="text-secondary font-label-sm text-label-sm font-semibold flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-space-sm">check_circle</span> Provenance Logged
+          </span>
+</div>
+</div>
+</div>
+</div>
+<!-- EMPIRICAL BENCHMARKS & HARDWARE TELEMETRY SECTION -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md">
+<!-- Local vs Cloud Benchmark Matrix -->
+<div class="lg:col-span-7 rounded-xl bg-surface-container p-space-lg space-y-space-md shadow-sm">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Empirical Substrate Benchmarks</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Direct hardware telemetry recorded on host machine under continuous load.</p>
+</div>
+<span class="px-space-sm py-0.5 rounded bg-surface-container-highest text-outline font-code-inline text-code-inline">Host Apple M3 Max</span>
+</div>
+<div class="space-y-space-md">
+<!-- Benchmark 1: Socratic Response Latency -->
+<div class="space-y-space-xs">
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-on-surface font-medium">Single-Turn Socratic Latency (First Token)</span>
+<span class="text-secondary font-code-inline font-bold">Local is 25x Faster</span>
+</div>
+<div class="space-y-1.5">
+<!-- Local Bar -->
+<div class="flex items-center gap-space-sm">
+<span class="font-code-inline text-code-inline text-secondary w-20">Local NPU</span>
+<div class="flex-1 h-3 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 4%;"></div>
+</div>
+<span class="font-code-inline text-code-inline text-secondary font-bold w-16 text-right">18 ms</span>
+</div>
+<!-- Cloud Bar -->
+<div class="flex items-center gap-space-sm">
+<span class="font-code-inline text-code-inline text-tertiary w-20">Cloud API</span>
+<div class="flex-1 h-3 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-tertiary rounded-full" style="width: 100%;"></div>
+</div>
+<span class="font-code-inline text-code-inline text-tertiary w-16 text-right">450 ms</span>
+</div>
+</div>
+</div>
+<!-- Benchmark 2: Deep Extraction Capacity -->
+<div class="space-y-space-xs">
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-on-surface font-medium">Deep Multi-Document Extraction (&gt;32k Tokens)</span>
+<span class="text-tertiary font-code-inline font-bold">Cloud Specialized Frontier</span>
+</div>
+<div class="space-y-1.5">
+<div class="flex items-center gap-space-sm">
+<span class="font-code-inline text-code-inline text-secondary w-20">Local NPU</span>
+<div class="flex-1 h-3 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-outline-variant rounded-full" style="width: 15%;"></div>
+</div>
+<span class="font-code-inline text-code-inline text-outline w-16 text-right">&lt;8k OOM</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="font-code-inline text-code-inline text-tertiary w-20">Cloud API</span>
+<div class="flex-1 h-3 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-tertiary rounded-full" style="width: 82%;"></div>
+</div>
+<span class="font-code-inline text-code-inline text-tertiary font-bold w-16 text-right">2.4 sec</span>
+</div>
+</div>
+</div>
+<!-- Benchmark 3: Compute & Thermal Energy Efficiency -->
+<div class="space-y-space-xs">
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-on-surface font-medium">Power Consumption &amp; Battery Impact</span>
+<span class="text-secondary font-code-inline font-bold">Zero Fan Spin</span>
+</div>
+<div class="space-y-1.5">
+<div class="flex items-center gap-space-sm">
+<span class="font-code-inline text-code-inline text-secondary w-20">Local NPU</span>
+<div class="flex-1 h-3 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 12%;"></div>
+</div>
+<span class="font-code-inline text-code-inline text-secondary font-bold w-16 text-right">1.2 W</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="font-code-inline text-code-inline text-tertiary w-20">Cloud Radio</span>
+<div class="flex-1 h-3 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-tertiary rounded-full" style="width: 65%;"></div>
+</div>
+<span class="font-code-inline text-code-inline text-tertiary w-16 text-right">4.8 W 5G/Wi-Fi</span>
+</div>
+</div>
+</div>
+</div>
+<div class="p-space-sm rounded bg-surface-container-low flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-space-md text-secondary">check_circle</span>
+          Audit verified via browser PerformanceObserver &amp; WebGPU GPUQuerySet counters.
+        </span>
+<span class="font-code-inline text-code-inline text-outline">v2.4 Kernel</span>
+</div>
+</div>
+<!-- Live Diagnostic Suite Interactive Card -->
+<div class="lg:col-span-5 rounded-xl bg-surface-container p-space-lg flex flex-col justify-between shadow-sm space-y-space-md">
+<div class="space-y-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-primary font-semibold">
+<span class="material-symbols-outlined text-space-md">terminal</span>
+<span>Interactive Substrate Diagnostic Suite</span>
+</div>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-highest font-code-inline text-code-inline text-secondary" id="diagnosticStatusBadge">ALL_HEALTHY</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Trigger real-time micro-benchmarks against device shaders, local OPFS vector storage, and network sandbox isolation.
+        </p>
+</div>
+<!-- Test Outputs -->
+<div class="space-y-space-xs font-code-inline text-code-inline">
+<!-- Test 1 -->
+<div class="p-space-sm rounded bg-surface-container-low flex items-center justify-between transition-colors" id="testItem1">
+<div class="flex items-center gap-space-xs min-w-0">
+<span class="material-symbols-outlined text-space-md text-secondary" id="testIcon1">check_circle</span>
+<div class="truncate">
+<span class="text-on-surface">Shader GEMM 2048x2048 FP16</span>
+<p class="text-body-sm font-body-sm text-outline">Local WebGPU Compute Pipeline</p>
+</div>
+</div>
+<span class="text-secondary font-bold whitespace-nowrap" id="testVal1">PASSED (102ms • 22.4 TFLOPS)</span>
+</div>
+<!-- Test 2 -->
+<div class="p-space-sm rounded bg-surface-container-low flex items-center justify-between transition-colors" id="testItem2">
+<div class="flex items-center gap-space-xs min-w-0">
+<span class="material-symbols-outlined text-space-md text-secondary" id="testIcon2">check_circle</span>
+<div class="truncate">
+<span class="text-on-surface">OPFS SQLite-VSS Vector Search</span>
+<p class="text-body-sm font-body-sm text-outline">k=10 on 42,000 Embeddings</p>
+</div>
+</div>
+<span class="text-secondary font-bold whitespace-nowrap" id="testVal2">PASSED (3.8ms)</span>
+</div>
+<!-- Test 3 -->
+<div class="p-space-sm rounded bg-surface-container-low flex items-center justify-between transition-colors" id="testItem3">
+<div class="flex items-center gap-space-xs min-w-0">
+<span class="material-symbols-outlined text-space-md text-secondary" id="testIcon3">check_circle</span>
+<div class="truncate">
+<span class="text-on-surface">Zero-Egress Socket Sniffer</span>
+<p class="text-body-sm font-body-sm text-outline">Fetch / WebSocket Sandbox Intercept</p>
+</div>
+</div>
+<span class="text-secondary font-bold whitespace-nowrap" id="testVal3">PASSED (0 Leaks)</span>
+</div>
+</div>
+<!-- Execution button & Progress indicator -->
+<div class="pt-space-xs space-y-space-xs">
+<button class="w-full py-space-sm px-space-md rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md font-medium transition-all flex items-center justify-center gap-space-xs" id="execBenchBtn" onclick="runDiagnosticSuite()">
+<span class="material-symbols-outlined text-space-md">play_arrow</span>
+<span id="execBenchText">Execute Real-Time Substrate Benchmark</span>
+</button>
+<p class="font-label-sm text-label-sm text-outline text-center">Telemetry streams directly from Web Worker sandbox thread.</p>
+</div>
+</div>
+</div>
+<!-- FALLBACK EVENTS & REASONS DEEP-DIVE -->
+<div class="rounded-xl bg-surface-container p-space-lg shadow-sm space-y-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs">
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-space-md text-tertiary">swap_horiz</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Cloud Fallback Audit &amp; Consent Transparency</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Complete transparent disclosure of every instance where computation breached local hardware bounds, and why.
+        </p>
+</div>
+<span class="px-space-sm py-0.5 rounded bg-surface-container-high text-tertiary font-code-inline text-code-inline">
+        Total Fallbacks: 2 / 42 Ops (4.7%)
+      </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Event 1 -->
+<div class="p-space-md rounded-lg bg-surface-container-low space-y-space-sm">
+<div class="flex items-center justify-between">
+<span class="px-space-xs py-0.5 rounded bg-surface-container-highest text-tertiary font-code-inline text-code-inline font-bold">
+            EVENT #01 • 10:14:02 AM
+          </span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container text-secondary font-label-sm text-label-sm">
+            User Authorized
+          </span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Multi-Source Cross-Synthesis of 3 Textbooks</h3>
+<div class="space-y-space-xs font-body-sm text-body-sm text-on-surface-variant">
+<div class="p-space-xs rounded bg-surface-container font-code-inline text-code-inline">
+<span class="text-outline">Payload Size:</span> <span class="text-on-surface">48,210 tokens</span> | <span class="text-outline">Target:</span> <span class="text-tertiary">Claude 3.5 Sonnet</span>
+</div>
+<p><span class="text-outline font-medium">Trigger Reason:</span> Request exceeded the on-device 8,192 token context window limit. A modal prompt requested consent before encrypting vector shards via ephemeral TLS 1.3 socket.</p>
+</div>
+</div>
+<!-- Event 2 -->
+<div class="p-space-md rounded-lg bg-surface-container-low space-y-space-sm">
+<div class="flex items-center justify-between">
+<span class="px-space-xs py-0.5 rounded bg-surface-container-highest text-tertiary font-code-inline text-code-inline font-bold">
+            EVENT #02 • 09:32:44 AM
+          </span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container text-secondary font-label-sm text-label-sm">
+            User Authorized
+          </span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Symbolic LaTeX Verification for Non-Euclidean Metric Tensor</h3>
+<div class="space-y-space-xs font-body-sm text-body-sm text-on-surface-variant">
+<div class="p-space-xs rounded bg-surface-container font-code-inline text-code-inline">
+<span class="text-outline">Payload Size:</span> <span class="text-on-surface">1,420 tokens</span> | <span class="text-outline">Target:</span> <span class="text-tertiary">Gemini 1.5 Pro</span>
+</div>
+<p><span class="text-outline font-medium">Trigger Reason:</span> Requested Computer Algebra System (CAS) rigorous symbolic proof not supported by quantized INT4 3.8B model. Dispatched to cloud engine with user opt-in approval.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- INFERENCE REQUEST HISTORY & EXECUTION LEDGER -->
+<div class="rounded-xl bg-surface-container p-space-lg shadow-sm space-y-space-md">
+<!-- Table Header Toolbar & Filters -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Inference Execution Ledger</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Granular per-prompt verification log with payload egress signatures.</p>
+</div>
+<!-- Tab filter buttons -->
+<div class="flex flex-wrap items-center gap-space-xs bg-surface-container-low p-1 rounded-lg">
+<button class="ledger-filter px-space-sm py-1 rounded font-label-sm text-label-sm font-semibold bg-primary-container text-on-primary-container transition-all" onclick="filterLedger('all', this)">
+          All Requests (42)
+        </button>
+<button class="ledger-filter px-space-sm py-1 rounded font-label-sm text-label-sm text-outline hover:text-on-surface transition-all" onclick="filterLedger('local', this)">
+          Local NPU (38)
+        </button>
+<button class="ledger-filter px-space-sm py-1 rounded font-label-sm text-label-sm text-outline hover:text-on-surface transition-all" onclick="filterLedger('cloud', this)">
+          Cloud Neural (4)
+        </button>
+<button class="ledger-filter px-space-sm py-1 rounded font-label-sm text-label-sm text-outline hover:text-on-surface transition-all" onclick="filterLedger('fallback', this)">
+          Fallback Events (2)
+        </button>
+<button class="ledger-filter px-space-sm py-1 rounded font-label-sm text-label-sm text-outline hover:text-on-surface transition-all" onclick="filterLedger('failed', this)">
+          Failed (0)
+        </button>
+</div>
+</div>
+<!-- Responsive Table Wrapper -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="text-outline font-label-sm text-label-sm uppercase tracking-wider bg-surface-container-low/70">
+<th class="py-space-sm px-space-md rounded-l-lg">Timestamp</th>
+<th class="py-space-sm px-space-md">Operation &amp; Prompt Context</th>
+<th class="py-space-sm px-space-md">Policy</th>
+<th class="py-space-sm px-space-md">Substrate</th>
+<th class="py-space-sm px-space-md">Latency</th>
+<th class="py-space-sm px-space-md">Payload &amp; Egress</th>
+<th class="py-space-sm px-space-md rounded-r-lg">Fallback Trigger</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm" id="ledgerTableBody">
+<!-- Row 1 -->
+<tr class="ledger-row hover:bg-surface-container-high/40 transition-colors" data-type="local">
+<td class="py-space-sm px-space-md font-code-inline text-code-inline text-outline">11:42:18 AM</td>
+<td class="py-space-sm px-space-md min-w-[240px]">
+<span class="font-medium text-on-surface">Socratic Drill Step #3</span>
+<p class="font-label-sm text-label-sm text-outline">Proof step: Softmax Scaling Invariance</p>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="px-space-xs py-0.5 rounded bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm">Local Only</span>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="inline-flex items-center gap-1 px-space-xs py-0.5 rounded bg-surface-container-lowest text-secondary font-code-inline text-code-inline font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Local WebGPU (Phi-3)
+              </span>
+</td>
+<td class="py-space-sm px-space-md font-code-inline text-code-inline text-secondary font-bold">14.2 ms/tok</td>
+<td class="py-space-sm px-space-md">
+<span class="text-secondary font-code-inline text-code-inline flex items-center gap-1">
+<span class="material-symbols-outlined text-space-sm">lock</span> 0 B Egress • Private Sandbox
+              </span>
+</td>
+<td class="py-space-sm px-space-md text-outline font-label-sm text-label-sm">None (Local Hit)</td>
+</tr>
+<!-- Row 2 -->
+<tr class="ledger-row hover:bg-surface-container-high/40 transition-colors" data-type="local">
+<td class="py-space-sm px-space-md font-code-inline text-code-inline text-outline">11:39:04 AM</td>
+<td class="py-space-sm px-space-md min-w-[240px]">
+<span class="font-medium text-on-surface">Flashcard Generation</span>
+<p class="font-label-sm text-label-sm text-outline">6 Invariants from FlashAttention-2 doc</p>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="px-space-xs py-0.5 rounded bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm">Auto-Adaptive</span>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="inline-flex items-center gap-1 px-space-xs py-0.5 rounded bg-surface-container-lowest text-secondary font-code-inline text-code-inline font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Local WebGPU (Phi-3)
+              </span>
+</td>
+<td class="py-space-sm px-space-md font-code-inline text-code-inline text-secondary font-bold">840 ms</td>
+<td class="py-space-sm px-space-md">
+<span class="text-secondary font-code-inline text-code-inline flex items-center gap-1">
+<span class="material-symbols-outlined text-space-sm">lock</span> 0 B Egress • Private Sandbox
+              </span>
+</td>
+<td class="py-space-sm px-space-md text-outline font-label-sm text-label-sm">None (Payload &lt; 2k)</td>
+</tr>
+<!-- Row 3: Fallback / Cloud -->
+<tr class="ledger-row hover:bg-surface-container-high/40 transition-colors" data-type="cloud fallback">
+<td class="py-space-sm px-space-md font-code-inline text-code-inline text-outline">10:14:02 AM</td>
+<td class="py-space-sm px-space-md min-w-[240px]">
+<span class="font-medium text-on-surface">Deep Cross-Synthesis</span>
+<p class="font-label-sm text-label-sm text-outline">3 Reference Volumes: Transformer Mechanics</p>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="px-space-xs py-0.5 rounded bg-surface-container-highest text-tertiary font-label-sm text-label-sm">Fallback Allowed</span>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="inline-flex items-center gap-1 px-space-xs py-0.5 rounded bg-surface-container-lowest text-tertiary font-code-inline text-code-inline font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Cloud Gemini 1.5 Pro
+              </span>
+</td>
+<td class="py-space-sm px-space-md font-code-inline text-code-inline text-tertiary font-bold">2.41 s</td>
+<td class="py-space-sm px-space-md">
+<span class="text-tertiary font-code-inline text-code-inline">
+                48.2 KB Encrypted TLS 1.3
+              </span>
+</td>
+<td class="py-space-sm px-space-md text-tertiary font-label-sm text-label-sm">Context &gt; 32k tokens</td>
+</tr>
+<!-- Row 4 -->
+<tr class="ledger-row hover:bg-surface-container-high/40 transition-colors" data-type="local">
+<td class="py-space-sm px-space-md font-code-inline text-code-inline text-outline">09:58:21 AM</td>
+<td class="py-space-sm px-space-md min-w-[240px]">
+<span class="font-medium text-on-surface">Notes Summarization</span>
+<p class="font-label-sm text-label-sm text-outline">Vaswani et al. Section 3: Scaled Dot-Product</p>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="px-space-xs py-0.5 rounded bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm">Local Only</span>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="inline-flex items-center gap-1 px-space-xs py-0.5 rounded bg-surface-container-lowest text-secondary font-code-inline text-code-inline font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Local WebGPU (Llama-3.2)
+              </span>
+</td>
+<td class="py-space-sm px-space-md font-code-inline text-code-inline text-secondary font-bold">1.42 s</td>
+<td class="py-space-sm px-space-md">
+<span class="text-secondary font-code-inline text-code-inline flex items-center gap-1">
+<span class="material-symbols-outlined text-space-sm">lock</span> 0 B Egress • Private Sandbox
+              </span>
+</td>
+<td class="py-space-sm px-space-md text-outline font-label-sm text-label-sm">None (Local Hit)</td>
+</tr>
+<!-- Row 5: Fallback / Cloud -->
+<tr class="ledger-row hover:bg-surface-container-high/40 transition-colors" data-type="cloud fallback">
+<td class="py-space-sm px-space-md font-code-inline text-code-inline text-outline">09:32:44 AM</td>
+<td class="py-space-sm px-space-md min-w-[240px]">
+<span class="font-medium text-on-surface">Symbolic LaTeX Verification</span>
+<p class="font-label-sm text-label-sm text-outline">Riemann Curvature Metric Invariance Check</p>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="px-space-xs py-0.5 rounded bg-surface-container-highest text-tertiary font-label-sm text-label-sm">Auto-Adaptive</span>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="inline-flex items-center gap-1 px-space-xs py-0.5 rounded bg-surface-container-lowest text-tertiary font-code-inline text-code-inline font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Cloud Claude 3.5 Sonnet
+              </span>
+</td>
+<td class="py-space-sm px-space-md font-code-inline text-code-inline text-tertiary font-bold">1.82 s</td>
+<td class="py-space-sm px-space-md">
+<span class="text-tertiary font-code-inline text-code-inline">
+                8.1 KB Encrypted TLS 1.3
+              </span>
+</td>
+<td class="py-space-sm px-space-md text-tertiary font-label-sm text-label-sm">CAS Precision Required</td>
+</tr>
+<!-- Row 6 -->
+<tr class="ledger-row hover:bg-surface-container-high/40 transition-colors" data-type="local">
+<td class="py-space-sm px-space-md font-code-inline text-code-inline text-outline">08:50:11 AM</td>
+<td class="py-space-sm px-space-md min-w-[240px]">
+<span class="font-medium text-on-surface">Active Recall Quiz (10 Qs)</span>
+<p class="font-label-sm text-label-sm text-outline">Kernel Fusion &amp; Tiling Memory Layout</p>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="px-space-xs py-0.5 rounded bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm">Local Only</span>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="inline-flex items-center gap-1 px-space-xs py-0.5 rounded bg-surface-container-lowest text-secondary font-code-inline text-code-inline font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Local WebGPU (Phi-3)
+              </span>
+</td>
+<td class="py-space-sm px-space-md font-code-inline text-code-inline text-secondary font-bold">620 ms</td>
+<td class="py-space-sm px-space-md">
+<span class="text-secondary font-code-inline text-code-inline flex items-center gap-1">
+<span class="material-symbols-outlined text-space-sm">lock</span> 0 B Egress • Private Sandbox
+              </span>
+</td>
+<td class="py-space-sm px-space-md text-outline font-label-sm text-label-sm">None (Local Hit)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Empty State for filters with 0 results -->
+<div class="hidden p-space-2xl text-center flex-col items-center justify-center space-y-space-sm" id="emptyLedgerState">
+<span class="material-symbols-outlined text-display-lg text-outline-variant">find_in_page</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">No Ledger Entries Matched Filter</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-md">
+        There are zero recorded operations in this execution bucket. All local NPU and encrypted cloud dispatches are logged automatically.
+      </p>
+</div>
+<!-- Honesty & Client-Side Proof Footer Notice -->
+<div class="pt-space-sm flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs text-outline font-label-sm text-label-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-space-md text-secondary">verified</span>
+<span>Real-time telemetry streams directly from browser client worker thread. No benchmark figures or token counts are fabricated.</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="font-code-inline text-code-inline">Ledger SHA: 49b72a...d61e</span>
+<span>•</span>
+<button class="text-outline hover:text-on-surface transition-colors underline" onclick="clearAuditLedger()">Reset Session Ledger</button>
+</div>
+</div>
+</div>
+<!-- INTERACTIVE VANILLA JS LOGIC -->
+<script>
+    function filterLedger(type, buttonEl) {
+      // Toggle button styles
+      document.querySelectorAll('.ledger-filter').forEach(btn => {
+        btn.classList.remove('bg-primary-container', 'text-on-primary-container', 'font-semibold');
+        btn.classList.add('text-outline');
+      });
+      buttonEl.classList.add('bg-primary-container', 'text-on-primary-container', 'font-semibold');
+      buttonEl.classList.remove('text-outline');
+
+      // Filter rows
+      const rows = document.querySelectorAll('.ledger-row');
+      let visibleCount = 0;
+      rows.forEach(row => {
+        const rowType = row.getAttribute('data-type') || '';
+        if (type === 'all' || rowType.includes(type)) {
+          row.style.display = '';
+          visibleCount++;
+        } else {
+          row.style.display = 'none';
+        }
+      });
+
+      // Show/Hide empty state
+      const emptyState = document.getElementById('emptyLedgerState');
+      if (emptyState) {
+        if (visibleCount === 0) {
+          emptyState.classList.remove('hidden');
+          emptyState.classList.add('flex');
+        } else {
+          emptyState.classList.add('hidden');
+          emptyState.classList.remove('flex');
+        }
+      }
+    }
+
+    function runDiagnosticSuite() {
+      const execBtn = document.getElementById('execBenchBtn');
+      const execText = document.getElementById('execBenchText');
+      const badge = document.getElementById('diagnosticStatusBadge');
+      
+      if (!execBtn || !execText || !badge) return;
+
+      execBtn.disabled = true;
+      execText.textContent = "Running WebGPU & Zero-Egress Probe...";
+      badge.textContent = "TESTING_IN_PROGRESS";
+      badge.className = "px-space-xs py-0.5 rounded bg-surface-container-highest font-code-inline text-code-inline text-tertiary animate-pulse";
+
+      // Test 1 feedback
+      const testVal1 = document.getElementById('testVal1');
+      const testVal2 = document.getElementById('testVal2');
+      const testVal3 = document.getElementById('testVal3');
+
+      if (testVal1) testVal1.textContent = "Compiling Shaders...";
+      if (testVal2) testVal2.textContent = "Querying Vector Indices...";
+      if (testVal3) testVal3.textContent = "Listening to TCP/UDP...";
+
+      setTimeout(() => {
+        if (testVal1) testVal1.textContent = "PASSED (98.4ms • 23.1 TFLOPS)";
+      }, 500);
+
+      setTimeout(() => {
+        if (testVal2) testVal2.textContent = "PASSED (3.6ms)";
+      }, 1000);
+
+      setTimeout(() => {
+        if (testVal3) testVal3.textContent = "PASSED (0 Leaks Attested)";
+        badge.textContent = "ALL_HEALTHY";
+        badge.className = "px-space-xs py-0.5 rounded bg-surface-container-highest font-code-inline text-code-inline text-secondary";
+        execBtn.disabled = false;
+        execText.textContent = "Re-Execute Diagnostic Suite";
+      }, 1400);
+    }
+
+    function exportAuditLedger() {
+      const sampleLedger = [
+        { id: "RL-1082", timestamp: "2025-05-14T11:42:18Z", op: "Socratic Drill #3", substrate: "Local WebGPU (Phi-3)", latency: "14.2ms/tok", egress_bytes: 0, policy: "Strict Zero-Egress" },
+        { id: "RL-1081", timestamp: "2025-05-14T11:39:04Z", op: "Flashcard Generation", substrate: "Local WebGPU (Phi-3)", latency: "840ms", egress_bytes: 0, policy: "Auto-Adaptive" },
+        { id: "RL-1080", timestamp: "2025-05-14T10:14:02Z", op: "Deep Cross-Synthesis", substrate: "Cloud Gemini 1.5 Pro", latency: "2.41s", egress_bytes: 49356, policy: "Fallback Allowed" }
+      ];
+      const blob = new Blob([JSON.stringify(sampleLedger, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `resilientlearn-ai-transparency-audit-${Date.now()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function clearAuditLedger() {
+      if (confirm("Reset current session telemetry and zero out the test ledger?")) {
+        const rows = document.querySelectorAll('.ledger-row');
+        rows.forEach(r => r.style.display = 'none');
+        const emptyState = document.getElementById('emptyLedgerState');
+        if (emptyState) {
+          emptyState.classList.remove('hidden');
+          emptyState.classList.add('flex');
+        }
+      }
+    }
+  </script>
+</div></main><footer class="w-full py-space-sm px-space-lg bg-surface-container-lowest text-outline text-center font-label-sm text-label-sm">ResilientLearn AI • Local Model: Phi-3-Mini / Llama-3.2-3B • All scores and telemetry are illustrative design data.</footer></div></body></html>

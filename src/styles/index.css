@@ -1,0 +1,113 @@
+@import "tailwindcss";
+@import "@fontsource/plus-jakarta-sans/500.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "@fontsource/jetbrains-mono/600.css";
+@import "katex/dist/katex.min.css";
+@import "./tokens.css";
+
+@layer base {
+  html {
+    font-family: var(--rl-font-sans);
+    background-color: var(--rl-canvas);
+    color: var(--rl-text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--rl-canvas);
+    color: var(--rl-text-primary);
+    font-size: 0.875rem;
+    line-height: 1.57;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--rl-font-display);
+  }
+
+  code, pre, kbd, .font-mono {
+    font-family: var(--rl-font-mono);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--rl-focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Native <dialog> modal scroll containment (MWG best practice) */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100dvh - 2rem);
+}
+
+dialog::backdrop {
+  background: rgba(6, 14, 32, 0.72);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* 3D Flashcard perspective utilities */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Scrollbar polish */
+.rl-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--rl-border-strong) transparent;
+}
+
+/* Reduced motion preference (OS + in-app toggle) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+[data-reduced-motion='true'] *,
+[data-reduced-motion='true'] *::before,
+[data-reduced-motion='true'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* High ambient contrast mode */
+[data-high-contrast='true'] {
+  --rl-border-default: var(--rl-border-strong);
+}

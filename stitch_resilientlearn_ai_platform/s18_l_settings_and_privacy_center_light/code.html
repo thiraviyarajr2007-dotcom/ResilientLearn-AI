@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"surface-variant":"#dae2fd","on-secondary-container":"#fefcff","surface-container-low":"#f2f3ff","tertiary":"#006847","on-secondary":"#ffffff","on-error":"#ffffff","tertiary-fixed-dim":"#4edea3","on-surface-variant":"#464555","outline-variant":"#c7c4d8","on-surface":"#131b2e","on-tertiary-fixed":"#002113","secondary":"#0058be","inverse-surface":"#283044","primary-fixed":"#e2dfff","on-secondary-fixed-variant":"#004395","primary":"#493ee5","background":"#faf8ff","on-tertiary":"#ffffff","on-tertiary-container":"#eefff3","on-error-container":"#93000a","surface":"#faf8ff","on-tertiary-fixed-variant":"#005236","tertiary-fixed":"#6ffbbe","on-secondary-fixed":"#001a42","error-container":"#ffdad6","secondary-fixed-dim":"#adc6ff","on-background":"#131b2e","secondary-fixed":"#d8e2ff","primary-container":"#635bff","inverse-primary":"#c3c0ff","tertiary-container":"#00845a","surface-tint":"#4c42e9","on-primary":"#ffffff","error":"#ba1a1a","secondary-container":"#2170e4","surface-container-lowest":"#ffffff","on-primary-fixed":"#0f0069","surface-container":"#eaedff","primary-fixed-dim":"#c3c0ff","surface-container-highest":"#dae2fd","outline":"#777587","surface-dim":"#d2d9f4","surface-bright":"#faf8ff","on-primary-fixed-variant":"#321ed2","on-primary-container":"#fefaff","surface-container-high":"#e2e7ff","inverse-on-surface":"#eef0ff"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-lg":"1.5rem","space-sm":"0.5rem","space-md":"1rem","space-2xl":"3rem","space-xl":"2rem","gutter-mobile":"1rem","margin-mobile":"1rem","margin":"2rem","space-xs":"0.25rem","gutter":"1.5rem"},"fontFamily":{"label-md":["Inter"],"body-lg":["Inter"],"body-sm":["Inter"],"headline-lg":["Plus Jakarta Sans"],"code-md":["JetBrains Mono"],"headline-xl-mobile":["Plus Jakarta Sans"],"display-lg":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"code-sm":["JetBrains Mono"],"headline-sm":["Plus Jakarta Sans"],"label-sm":["Inter"],"display-lg-mobile":["Plus Jakarta Sans"],"headline-xl":["Plus Jakarta Sans"],"title-md":["Plus Jakarta Sans"],"body-md":["Inter"]},"fontSize":{"label-md":["14px",{"lineHeight":"20px","fontWeight":"500"}],"body-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}],"body-sm":["13px",{"lineHeight":"20px","fontWeight":"400"}],"headline-lg":["30px",{"lineHeight":"38px","letterSpacing":"-0.01em","fontWeight":"600"}],"code-md":["14px",{"lineHeight":"22px","fontWeight":"400"}],"headline-xl-mobile":["28px",{"lineHeight":"36px","letterSpacing":"-0.01em","fontWeight":"700"}],"display-lg":["48px",{"lineHeight":"56px","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"600"}],"code-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"headline-sm":["20px",{"lineHeight":"28px","letterSpacing":"-0.005em","fontWeight":"600"}],"label-sm":["12px",{"lineHeight":"16px","fontWeight":"500"}],"display-lg-mobile":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-xl":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"700"}],"title-md":["16px",{"lineHeight":"24px","fontWeight":"600"}],"body-md":["15px",{"lineHeight":"24px","fontWeight":"400"}]}}}};</script></head><body class="bg-surface font-body-md text-body-md text-on-surface"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest border-r border-outline-variant/30 z-50 flex flex-col justify-between overflow-y-auto"><div class="flex flex-col"><div class="h-16 px-space-md flex items-center gap-space-sm border-b border-outline-variant/20"><div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container shadow-sm"><span class="material-symbols-outlined text-[20px]">neurology</span></div><div class="flex flex-col"><span class="font-title-md text-title-md text-on-surface leading-none">ResilientLearn</span><span class="font-label-sm text-label-sm text-on-surface-variant font-code-sm">AI Platform</span></div><span class="ml-auto font-label-sm text-[10px] px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant">v2.4</span></div><nav class="px-space-sm py-space-md flex flex-col gap-space-lg" data-active-classes="bg-primary-container text-on-primary-container font-label-md"><div class="flex flex-col gap-1"><div class="px-space-sm py-1 font-label-sm text-label-sm text-on-surface-variant/70 tracking-wider uppercase font-semibold">Learning Workspace</div><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-label-md text-label-md" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[18px]">dashboard</span><span>Dashboard</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-label-md text-label-md" data-path="subjects" href="#"><span class="material-symbols-outlined text-[18px]">auto_stories</span><span>Subjects</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-label-md text-label-md" data-path="library" href="#"><span class="material-symbols-outlined text-[18px]">folder_open</span><span>Document Library</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-label-md text-label-md" data-path="smart-import" href="#"><span class="material-symbols-outlined text-[18px]">upload_file</span><span>Smart Import</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-label-md text-label-md" data-path="ai-notes-summarizer" href="#"><span class="material-symbols-outlined text-[18px]">summarize</span><span>AI Notes Summarizer</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-label-md text-label-md" data-path="source-grounded-ai-tutor" href="#"><span class="material-symbols-outlined text-[18px]">psychology_alt</span><span>Source-Grounded AI Tutor</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-label-md text-label-md" data-path="quiz-workspace" href="#"><span class="material-symbols-outlined text-[18px]">quiz</span><span>Quiz Workspace</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-label-md text-label-md" data-path="active-recall-and-flashcards" href="#"><span class="material-symbols-outlined text-[18px]">style</span><span>Active Recall &amp; Flashcards</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-label-md text-label-md" data-path="knowledge-dna" href="#"><span class="material-symbols-outlined text-[18px]">account_tree</span><span>Knowledge DNA</span></a></div><div class="flex flex-col gap-1"><div class="px-space-sm py-1 font-label-sm text-label-sm text-on-surface-variant/70 tracking-wider uppercase font-semibold">System &amp; Infrastructure</div><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-label-md text-label-md" data-path="offline-learning-center" href="#"><span class="material-symbols-outlined text-[18px]">cloud_off</span><span>Offline Learning Center</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-label-md text-label-md" data-path="hybrid-ai-observability" href="#"><span class="material-symbols-outlined text-[18px]">monitoring</span><span>Hybrid AI Observability</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-label-md text-label-md" data-path="settings-and-privacy" href="#"><span class="material-symbols-outlined text-[18px]">settings</span><span>Settings &amp; Privacy</span></a></div></nav></div><div class="p-space-sm border-t border-outline-variant/20 bg-surface-container-low/50"><div class="bg-surface-container-lowest rounded-lg p-space-sm border border-outline-variant/30 flex flex-col gap-2 shadow-sm"><div class="flex items-center justify-between"><span class="font-label-sm text-[11px] font-semibold text-on-surface uppercase tracking-wider">On-Device Storage</span><span class="font-code-sm text-code-sm text-tertiary flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>4.2/8 GB</span></div><div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden"><div class="h-full bg-tertiary rounded-full w-[52.5%]"></div></div><div class="flex items-center justify-between text-[11px] font-label-sm text-on-surface-variant"><span class="flex items-center gap-1"><span class="material-symbols-outlined text-[13px] text-tertiary">offline_bolt</span>Local AI Ready</span><span class="font-code-sm text-[10px] text-tertiary font-medium bg-tertiary-fixed/40 px-1 rounded">Zero-Egress</span></div></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface-container-lowest border-b border-outline-variant/20 z-40 px-space-md flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-sm min-w-0 flex-1 max-w-xl"><div class="relative w-full"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span><input class="w-full h-9 pl-9 pr-10 rounded-lg bg-surface-container-low/60 border border-outline-variant/40 font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary-container focus:bg-surface-container-lowest transition-all" placeholder="Search sources, concepts, commands... ⌘K" type="text"/><span class="absolute right-2.5 top-1/2 -translate-y-1/2 font-code-sm text-[10px] bg-surface-container px-1.5 py-0.5 rounded text-on-surface-variant border border-outline-variant/30">⌘K</span></div></div><div class="flex items-center gap-space-sm shrink-0"><div class="hidden xl:flex items-center gap-2 px-2.5 py-1 rounded-full bg-tertiary-fixed/30 border border-tertiary/20 text-on-tertiary-fixed font-label-sm text-label-sm"><span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span><span>Hybrid Mode: Online</span><span class="font-code-sm text-[11px] text-on-surface-variant pl-1 border-l border-tertiary/20">14ms Local | Cloud Sync</span></div><div class="hidden md:flex items-center gap-1 px-2 py-1 rounded-lg bg-surface-container border border-outline-variant/30 text-on-surface font-label-sm text-label-sm"><span class="material-symbols-outlined text-tertiary text-[16px]">shield</span><span>Device AI Locked</span></div><button class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-label-sm text-label-sm border border-outline-variant/30 transition-colors" type="button"><span class="material-symbols-outlined text-[16px] text-on-surface-variant">light_mode</span><span class="hidden lg:inline">Clean Alabaster (Light)</span></button><div class="flex items-center gap-2 pl-space-xs border-l border-outline-variant/30"><div class="relative"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary shadow-sm"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-tertiary border-2 border-surface-container-lowest"></span></div><div class="hidden 2xl:flex flex-col text-left leading-tight"><span class="font-label-sm text-label-sm font-semibold text-on-surface">Alex Rivera</span><span class="font-label-sm text-[11px] text-on-surface-variant">CS &amp; Machine Learning</span></div></div></div></header><main class="w-full pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- Top Meta / Breadcrumb & Header Unit -->
+<div class="px-margin py-space-xl flex flex-col gap-space-lg max-w-[1440px] w-full mx-auto">
+<!-- Top Breadcrumb & Live Audit Chip -->
+<div class="flex flex-wrap items-center justify-between gap-space-md">
+<div class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant">
+<span>Learning Workspace</span>
+<span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
+<span class="text-on-surface font-semibold">Settings &amp; Privacy</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm shadow-sm">
+<span class="material-symbols-outlined text-[15px] text-tertiary">verified_user</span>
+<span>Cryptographic Sandbox: Sealed</span>
+<span class="font-code-sm text-[11px] text-on-surface-variant pl-1.5 ml-1 border-l border-outline-variant/40">SHA-256 Validated</span>
+</div>
+</div>
+<!-- Title & Action Cluster -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-lg pb-space-md">
+<div class="flex flex-col gap-2 max-w-3xl">
+<div class="flex items-center gap-3">
+<span class="font-code-sm text-code-sm font-semibold uppercase tracking-wider text-primary px-2 py-0.5 rounded bg-primary-fixed">S18-L Governance</span>
+<span class="font-label-sm text-[11px] px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed font-medium">Local-Only Enforcement</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight">S18-L — Settings &amp; Privacy Governance</h1>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+          Control your local neural runtime, sovereign data storage, privacy fences, and study preferences. Data never leaves browser sandbox without cryptographically signed consent.
+        </p>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center gap-3 shrink-0">
+<button class="h-10 px-4 rounded-lg bg-surface-container-lowest text-on-surface font-label-md text-label-md shadow-sm hover:bg-surface-container transition-all flex items-center gap-2" id="reset-defaults-btn" type="button">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">restart_alt</span>
+<span>Reset Defaults</span>
+</button>
+<button class="h-10 px-4 rounded-lg bg-tertiary text-on-tertiary font-label-md text-label-md shadow-sm hover:bg-tertiary-container transition-all flex items-center gap-2" id="export-dump-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">download_for_offline</span>
+<span>Export All Data (.RL-DUMP)</span>
+</button>
+</div>
+</div>
+<!-- Security Notification Banner -->
+<div class="relative overflow-hidden rounded-lg bg-surface-container-lowest p-space-md shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-start md:items-center gap-3.5">
+<div class="w-10 h-10 rounded-lg bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed shrink-0">
+<span class="material-symbols-outlined text-[22px]">gavel</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-title-md text-title-md text-on-surface">Local Runtime Enclave Active</span>
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Zero tokens sent to third-party endpoints. WebGPU neural weights cached in browser Origin Private File System.</p>
+</div>
+</div>
+<div class="flex items-center gap-2 font-code-sm text-[12px] bg-surface-container px-3 py-1.5 rounded text-on-surface">
+<span class="text-tertiary font-semibold">ENCLAVE_STATE:</span>
+<span>ISOLATED_SECURE_V2</span>
+</div>
+</div>
+<!-- Main Settings Canvas: Vertical Flow with Clean Panels -->
+<div class="flex flex-col gap-space-xl">
+<!-- SECTION 01: Profile & Academic Identity -->
+<section class="flex flex-col gap-space-md">
+<div class="flex items-center gap-3 pb-2">
+<span class="font-code-sm text-code-sm text-primary font-semibold">SECTION 01</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Profile &amp; Academic Identity</h2>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-space-lg shadow-sm flex flex-col gap-space-lg">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- User Identity Badge Card -->
+<div class="lg:col-span-4 bg-surface-container-low rounded-lg p-space-md flex flex-col gap-4">
+<div class="flex items-center gap-space-md">
+<div class="relative shrink-0">
+<img class="w-16 h-16 rounded-xl object-cover shadow-sm" data-alt="Portrait photo of Alex Rivera, a computer science academic with focused friendly demeanor in modern university studio lighting, muted navy and cool alabaster backdrop" src="https://lh3.googleusercontent.com/aida-public/AB6AXuARI27PZ3cNWzQF_DHx-o_KDaWP1iZBJ_8u94lCy9ukVOpN6DnATOaL9mN2zOy5N8-1Aca6wSRnpdovB-763J5JzqCQW6owjwTH_BYlnoKk4wZDyG8fTRzYH5bgEyv_qQqVMQfxC7bU8-K9XdaFF5WqAAJHzaVgK61RWPNVdjWmkSNBn3IseoMchSn_AWRtytMGwjF14DG-Dtjk0xsBc5IEso5RUM0NRBG9JACDPI4"/>
+<span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center text-[12px]">
+<span class="material-symbols-outlined text-[13px]">check</span>
+</span>
+</div>
+<div class="flex flex-col min-w-0">
+<h3 class="font-title-md text-title-md text-on-surface truncate">Alex Rivera</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant">CS &amp; Machine Learning</span>
+<div class="mt-1 flex items-center gap-1.5 text-tertiary font-label-sm text-[11px] font-semibold">
+<span class="material-symbols-outlined text-[14px]">school</span>
+<span>Verified Institutional Seat</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded p-3 flex flex-col gap-1">
+<span class="font-label-sm text-[11px] text-on-surface-variant uppercase tracking-wider font-semibold">Seat ID Token</span>
+<span class="font-code-sm text-code-sm text-on-surface truncate">RES-ACAD-7892-MIT-V4</span>
+</div>
+</div>
+<!-- Form Fields Grid -->
+<div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Academic Email -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface font-semibold">Institutional Email</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">mail</span>
+<input class="w-full h-10 pl-9 pr-3 rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm focus:outline-none cursor-not-allowed" readonly="" type="email" value="alex.rivera@university.edu"/>
+</div>
+<span class="font-label-sm text-[11px] text-on-surface-variant">Managed via Harvard MIT Federated SSO Auth.</span>
+</div>
+<!-- Academic Role -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface font-semibold">Research Track &amp; Cohort</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">badge</span>
+<input class="w-full h-10 pl-9 pr-3 rounded-lg bg-surface-container-lowest text-on-surface font-body-sm text-body-sm shadow-sm focus:bg-surface-container-lowest focus:outline-none transition-all" type="text" value="Graduate Researcher (Ph.D. Cand.)"/>
+</div>
+<span class="font-label-sm text-[11px] text-on-surface-variant">Used to customize active recall heuristics.</span>
+</div>
+<!-- Pedagogical Discourse Language -->
+<div class="md:col-span-2 flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface font-semibold">Pedagogical Discourse Language</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">language</span>
+<select class="w-full h-10 pl-9 pr-10 rounded-lg bg-surface-container-lowest text-on-surface font-body-sm text-body-sm shadow-sm focus:outline-none appearance-none cursor-pointer">
+<option selected="">English (United States) — Complete Offline Cache Available</option>
+<option>German (Deutsch) — Offline Synthesizer (940 MB)</option>
+<option>French (Français) — Offline Synthesizer (920 MB)</option>
+<option>Spanish (Español) — Offline Synthesizer (890 MB)</option>
+<option>Japanese (日本語) — Offline Synthesizer (1.1 GB)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant text-[18px]">unfold_more</span>
+</div>
+<div class="flex items-center gap-2 mt-1">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="font-label-sm text-[11px] text-tertiary font-medium">Lexicon models loaded in local VRAM cache (EN-US v4.8)</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 02: Appearance & Theme Selector -->
+<section class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between pb-2">
+<div class="flex items-center gap-3">
+<span class="font-code-sm text-code-sm text-primary font-semibold">SECTION 02</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Appearance &amp; Theme Selector</h2>
+</div>
+<span class="font-label-sm text-[11px] px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-semibold uppercase">Dual Engine UI</span>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-space-lg shadow-sm flex flex-col gap-space-lg">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="font-title-md text-title-md text-on-surface">Workspace Theme Mode</span>
+<span class="font-label-sm text-label-sm text-tertiary font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> Active: Clean Alabaster
+              </span>
+</div>
+<!-- Theme Mode Cards (3 Cards) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Card A: Dark Slate -->
+<div class="theme-card relative rounded-lg p-4 bg-surface-container-low cursor-pointer transition-all hover:bg-surface-container flex flex-col gap-3 group" onclick="switchThemeOption('dark')">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">dark_mode</span>
+<span class="font-title-md text-title-md text-on-surface">Dark Slate</span>
+</div>
+<div class="w-4 h-4 rounded-full bg-surface-container-highest flex items-center justify-center">
+<div class="w-2 h-2 rounded-full bg-transparent theme-radio-dark"></div>
+</div>
+</div>
+<!-- Preview Thumbnail: Dark -->
+<div class="w-full h-24 rounded bg-inverse-surface p-2.5 flex flex-col justify-between shadow-inner">
+<div class="flex items-center justify-between">
+<div class="w-12 h-2 rounded bg-surface-variant/30"></div>
+<div class="w-4 h-4 rounded bg-primary-container/60"></div>
+</div>
+<div class="grid grid-cols-3 gap-1.5">
+<div class="h-10 rounded bg-on-surface-variant/20"></div>
+<div class="h-10 rounded bg-on-surface-variant/20"></div>
+<div class="h-10 rounded bg-primary-container/40"></div>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Default high-immersion developer environment.</span>
+</div>
+<!-- Card B: Clean Alabaster (ACTIVE) -->
+<div class="theme-card relative rounded-lg p-4 bg-primary-fixed/20 shadow-sm cursor-pointer transition-all flex flex-col gap-3 group" onclick="switchThemeOption('light')">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">light_mode</span>
+<span class="font-title-md text-title-md text-primary">Clean Alabaster</span>
+</div>
+<div class="w-4 h-4 rounded-full bg-primary flex items-center justify-center">
+<div class="w-1.5 h-1.5 rounded-full bg-white"></div>
+</div>
+</div>
+<!-- Preview Thumbnail: Pristine Light -->
+<div class="w-full h-24 rounded bg-surface-container-lowest p-2.5 flex flex-col justify-between shadow-inner">
+<div class="flex items-center justify-between">
+<div class="w-12 h-2 rounded bg-surface-container-high"></div>
+<div class="w-4 h-4 rounded bg-primary-container"></div>
+</div>
+<div class="grid grid-cols-3 gap-1.5">
+<div class="h-10 rounded bg-surface-container"></div>
+<div class="h-10 rounded bg-surface-container"></div>
+<div class="h-10 rounded bg-primary-fixed"></div>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-primary font-medium">Active Theme Selection</span>
+<span class="font-code-sm text-[10px] text-tertiary bg-tertiary-fixed/60 px-1.5 py-0.5 rounded font-semibold">WCAG AAA</span>
+</div>
+</div>
+<!-- Card C: OS Synchronized -->
+<div class="theme-card relative rounded-lg p-4 bg-surface-container-low cursor-pointer transition-all hover:bg-surface-container flex flex-col gap-3 group" onclick="switchThemeOption('os')">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">brightness_auto</span>
+<span class="font-title-md text-title-md text-on-surface">OS Synchronized</span>
+</div>
+<div class="w-4 h-4 rounded-full bg-surface-container-highest flex items-center justify-center">
+<div class="w-2 h-2 rounded-full bg-transparent theme-radio-os"></div>
+</div>
+</div>
+<!-- Preview Thumbnail: Split Half Light / Half Dark -->
+<div class="w-full h-24 rounded overflow-hidden flex shadow-inner">
+<div class="w-1/2 h-full bg-surface-container-lowest p-2 flex flex-col justify-between">
+<div class="w-6 h-1.5 bg-surface-container-high rounded"></div>
+<div class="w-full h-8 bg-surface-container rounded"></div>
+</div>
+<div class="w-1/2 h-full bg-inverse-surface p-2 flex flex-col justify-between">
+<div class="w-6 h-1.5 bg-surface-variant/30 rounded ml-auto"></div>
+<div class="w-full h-8 bg-on-surface-variant/20 rounded"></div>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Aligns automatically with system appearance clock.</span>
+</div>
+</div>
+</div>
+<!-- Sub-toggles: High Ambient Contrast & Math Engine -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg pt-space-md bg-surface-container-low p-space-md rounded-lg">
+<!-- High Ambient Contrast Toggle -->
+<div class="flex items-center justify-between gap-4">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">High Ambient Contrast</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Increases text weight and ink density for sunny reading environments.</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input class="sr-only peer" id="toggle-high-contrast" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<!-- LaTeX / Math Engine Option -->
+<div class="flex items-center justify-between gap-4">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">LaTeX / Math Engine</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Rendering pipeline for tensor equations and proofs.</span>
+</div>
+<div class="inline-flex rounded-lg p-1 bg-surface-container-lowest shadow-sm shrink-0">
+<button class="px-3 py-1 text-label-sm font-label-md rounded bg-primary text-on-primary" type="button">KaTeX (GPU)</button>
+<button class="px-3 py-1 text-label-sm font-label-md text-on-surface-variant hover:text-on-surface" type="button">MathJax v3</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 03: AI Execution Policy & Hardware Privacy Fence -->
+<section class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between pb-2">
+<div class="flex items-center gap-3">
+<span class="font-code-sm text-code-sm text-primary font-semibold">SECTION 03</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">AI Execution Policy &amp; Hardware Privacy Fence</h2>
+</div>
+<span class="font-code-sm text-code-sm text-tertiary flex items-center gap-1 font-semibold">
+<span class="material-symbols-outlined text-[16px]">lock</span> Zero-Egress Air-Gap Locked
+          </span>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-space-lg shadow-sm flex flex-col gap-space-lg">
+<div class="flex flex-col gap-2">
+<span class="font-title-md text-title-md text-on-surface">Inference Routing Governance</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Select how machine learning workloads are allocated across your hardware and auxiliary compute planes.</p>
+</div>
+<!-- 3 Policy Cards -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-space-md">
+<!-- Card 1: Strict Zero-Egress Air-Gap [SELECTED] -->
+<div class="relative rounded-lg p-space-md bg-tertiary-fixed/20 shadow-sm flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-tertiary text-on-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+</div>
+<span class="font-title-md text-title-md text-on-surface">Zero-Egress Air-Gap</span>
+</div>
+<span class="font-label-sm text-[11px] px-2 py-0.5 rounded bg-tertiary text-on-tertiary font-semibold uppercase">Active Policy</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                  All models run directly on your browser via WebGPU/On-Device AI. Outbound network sockets to cloud AI endpoints are strictly blocked at sandbox layer. Zero remote fallback.
+                </p>
+</div>
+<div class="pt-2 flex flex-col gap-2">
+<div class="flex items-center justify-between text-[11px] font-label-sm text-tertiary font-semibold">
+<span>Network Egress: 0 KB/s</span>
+<span>WebGPU 14ms Latency</span>
+</div>
+<div class="w-full h-1.5 bg-tertiary-fixed rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-full"></div>
+</div>
+</div>
+</div>
+<!-- Card 2: Smart Hybrid (Local First) -->
+<div class="relative rounded-lg p-space-md bg-surface-container-low hover:bg-surface-container transition-all flex flex-col justify-between gap-space-md cursor-pointer group">
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">sync_alt</span>
+</div>
+<span class="font-title-md text-title-md text-on-surface">Smart Hybrid</span>
+</div>
+<span class="font-label-sm text-[11px] px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-medium">Opt-In</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                  Executes 90% queries on on-device AI. Asks for explicit 1-click confirmation before dispatching complex multi-paper syntheses to private cloud cluster.
+                </p>
+</div>
+<div class="pt-2 flex flex-col gap-2">
+<div class="flex items-center justify-between text-[11px] font-label-sm text-on-surface-variant">
+<span>Local First Guarantee</span>
+<span>Confirmation Modal</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-3/4"></div>
+</div>
+</div>
+</div>
+<!-- Card 3: Cloud Accelerated -->
+<div class="relative rounded-lg p-space-md bg-surface-container-low hover:bg-surface-container transition-all flex flex-col justify-between gap-space-md cursor-pointer group">
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+</div>
+<span class="font-title-md text-title-md text-on-surface">Cloud Accelerated</span>
+</div>
+<span class="font-label-sm text-[11px] px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-medium">High Compute</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                  Dispatches high-parameter reasoning to 70B+ frontier models. Requires active internet connection and cryptographically signed session handshake.
+                </p>
+</div>
+<div class="pt-2 flex flex-col gap-2">
+<div class="flex items-center justify-between text-[11px] font-label-sm text-on-surface-variant">
+<span>Frontier Reasoning</span>
+<span>TLS 1.3 Pinning</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-1/3"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Cloud Consent & Telemetry Auditing Panel -->
+<div class="bg-surface-container-low rounded-lg p-space-md flex flex-col gap-space-md">
+<span class="font-title-md text-title-md text-on-surface">Telemetry &amp; Transmission Auditing</span>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Locked Remote Inference Dispatch Toggle -->
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-lowest shadow-sm">
+<div class="flex flex-col pr-4">
+<span class="font-label-md text-label-md text-on-surface font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-tertiary">lock</span>
+                    Remote Cloud Model Inference Dispatch
+                  </span>
+<span class="font-label-sm text-[12px] text-on-surface-variant">Locked disabled by active Zero-Egress policy.</span>
+</div>
+<div class="relative inline-flex items-center shrink-0 opacity-60 cursor-not-allowed">
+<div class="w-11 h-6 bg-surface-container-highest rounded-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5"></div>
+</div>
+</div>
+<!-- Anonymous Performance Diagnostics Toggle -->
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-lowest shadow-sm">
+<div class="flex flex-col pr-4">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Anonymous Performance Diagnostics</span>
+<span class="font-label-sm text-[12px] text-on-surface-variant">Collect only client render frame drops and GPU thermal states.</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 04: Local Storage & Origin Private FS (OPFS) -->
+<section class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between pb-2">
+<div class="flex items-center gap-3">
+<span class="font-code-sm text-code-sm text-primary font-semibold">SECTION 04</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Local Storage &amp; Origin Private FS (OPFS)</h2>
+</div>
+<span class="font-code-sm text-code-sm text-on-surface-variant">Driver: Chromium OPFS v2</span>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-space-lg shadow-sm flex flex-col gap-space-lg">
+<!-- Quota Metric Overview -->
+<div class="flex flex-col gap-3">
+<div class="flex flex-wrap items-baseline justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-headline-md text-on-surface">5.40 GB</span>
+<span class="font-body-md text-body-md text-on-surface-variant">/ 16.00 GB Available</span>
+</div>
+<span class="font-label-md text-label-md font-semibold text-tertiary">33.7% Quota Utilized</span>
+</div>
+<!-- Segmented Storage Bar -->
+<div class="w-full h-3 bg-surface-container-high rounded-full overflow-hidden flex">
+<div class="h-full bg-primary" style="width: 44.4%;" title="Model Weights (2.4 GB)"></div>
+<div class="h-full bg-secondary-container" style="width: 33.3%;" title="Vectors Index (1.8 GB)"></div>
+<div class="h-full bg-tertiary-container" style="width: 22.3%;" title="Source Documents (1.2 GB)"></div>
+</div>
+<!-- Legend Pills -->
+<div class="flex flex-wrap items-center gap-4 text-label-sm font-label-sm text-on-surface">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+<span>Neural Model Weights (2.4 GB)</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-container"></span>
+<span>Vector Index / HNSW (1.8 GB)</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary-container"></span>
+<span>Source Text &amp; Annotations (1.2 GB)</span>
+</div>
+<div class="flex items-center gap-1.5 ml-auto text-on-surface-variant">
+<span class="w-2.5 h-2.5 rounded-full bg-surface-container-high"></span>
+<span>Unallocated Sandbox (10.6 GB)</span>
+</div>
+</div>
+</div>
+<!-- Storage Breakdown & Action Table Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- OPFS Partition 1 -->
+<div class="bg-surface-container-low rounded-lg p-4 flex flex-col justify-between gap-4">
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-title-md text-on-surface">Model Weights</span>
+<span class="font-code-sm text-code-sm text-primary font-semibold">2.4 GB</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Quantized 4-bit transformer layers for on-device reasoning.</p>
+</div>
+<button class="h-9 px-3 rounded-lg bg-surface-container-lowest text-on-surface font-label-sm text-label-sm shadow-sm hover:bg-surface-container transition-all flex items-center justify-center gap-2" id="verify-checksum-btn" type="button">
+<span class="material-symbols-outlined text-[16px] text-tertiary">fingerprint</span>
+<span>Verify Checksum</span>
+</button>
+</div>
+<!-- OPFS Partition 2 -->
+<div class="bg-surface-container-low rounded-lg p-4 flex flex-col justify-between gap-4">
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-title-md text-on-surface">Vector Index (VSS)</span>
+<span class="font-code-sm text-code-sm text-secondary font-semibold">1.8 GB</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Locally partitioned hierarchical navigable small world graphs.</p>
+</div>
+<button class="h-9 px-3 rounded-lg bg-surface-container-lowest text-on-surface font-label-sm text-label-sm shadow-sm hover:bg-surface-container transition-all flex items-center justify-center gap-2" id="defrag-index-btn" type="button">
+<span class="material-symbols-outlined text-[16px] text-secondary">tune</span>
+<span>Defragment Index</span>
+</button>
+</div>
+<!-- OPFS Partition 3 -->
+<div class="bg-surface-container-low rounded-lg p-4 flex flex-col justify-between gap-4">
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-title-md text-on-surface">Transient Audio Cache</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant font-semibold">420 MB</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Cached lecture spectrograms and speech synthesizer frames.</p>
+</div>
+<button class="h-9 px-3 rounded-lg bg-surface-container-lowest text-on-surface font-label-sm text-label-sm shadow-sm hover:bg-surface-container transition-all flex items-center justify-center gap-2" id="clear-audio-btn" type="button">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">cleaning_services</span>
+<span>Clear Audio Cache (420 MB)</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 05: Data Sovereignty & Danger Zone -->
+<section class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between pb-2">
+<div class="flex items-center gap-3">
+<span class="font-code-sm text-code-sm text-error font-semibold">SECTION 05</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Data Sovereignty &amp; Danger Zone</h2>
+</div>
+<span class="font-label-sm text-[11px] px-2 py-0.5 rounded bg-error-container text-on-error-container font-semibold uppercase">Irreversible Actions</span>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-space-lg shadow-sm flex flex-col gap-space-lg">
+<div class="flex flex-col divide-y divide-outline-variant/30">
+<!-- Export Sovereign Learning Archive -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-4 first:pt-0">
+<div class="flex flex-col max-w-2xl">
+<span class="font-title-md text-title-md text-on-surface">Export Sovereign Learning Archive (.RL-DUMP)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Bundles all your flashcards, notes, annotated PDFs, and embedding weights into a cryptographically portable JSON-LD package.</span>
+</div>
+<button class="h-10 px-4 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-label-md hover:bg-tertiary hover:text-on-tertiary transition-all shrink-0 flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">archive</span>
+<span>Generate Snapshot</span>
+</button>
+</div>
+<!-- Purge Local Storage Sandbox -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-4">
+<div class="flex flex-col max-w-2xl">
+<span class="font-title-md text-title-md text-on-surface">Purge Local Storage Sandbox (OPFS)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Wipes all cached vector weights and synthesized lecture transcripts from browser sandbox. Keeps course enrollment intact.</span>
+</div>
+<button class="h-10 px-4 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md hover:bg-surface-container-highest transition-all shrink-0 flex items-center gap-2" id="purge-sandbox-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">delete_sweep</span>
+<span>Purge Sandbox (5.4 GB)</span>
+</button>
+</div>
+<!-- Permanently Delete Account & Sovereign Data -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pt-4">
+<div class="flex flex-col max-w-2xl">
+<div class="flex items-center gap-2">
+<span class="font-title-md text-title-md text-error">Permanently Delete Account &amp; All Sovereign Data</span>
+<span class="material-symbols-outlined text-error text-[18px]">warning</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Instantly revokes university tokens, clears local cryptographic keys, and permanently deletes all research logs. This action cannot be reversed.</span>
+</div>
+<button class="h-10 px-4 rounded-lg bg-error text-on-error font-label-md text-label-md hover:bg-on-error-container transition-all shrink-0 flex items-center gap-2 shadow-sm" id="delete-account-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">delete_forever</span>
+<span>Destroy Account &amp; Keys</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer Compliance & Accessibility Seal -->
+<div class="py-space-md flex flex-wrap items-center justify-between gap-4 text-on-surface-variant border-t border-outline-variant/20 pt-6">
+<div class="flex items-center gap-2 font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span>
+<span>Clean Alabaster Light Theme • Fully verified against WCAG 2.2 AA contrast standards.</span>
+</div>
+<div class="flex items-center gap-4 font-code-sm text-[11px]">
+<span>BUILD: 2025.04-RL-ALABASTER</span>
+<span>SANDBOX_ID: #493EE5-LOCAL</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive Feedback Toast Container -->
+<div class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none" id="toast-notify">
+<div class="bg-inverse-surface text-inverse-on-surface px-4 py-3 rounded-lg shadow-xl flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary-fixed text-[20px]" id="toast-icon">check</span>
+<span class="font-label-md text-label-md" id="toast-msg">Settings saved successfully.</span>
+</div>
+</div>
+<script>
+    function triggerNotification(message, icon = 'check') {
+      const toast = document.getElementById('toast-notify');
+      const msgElem = document.getElementById('toast-msg');
+      const iconElem = document.getElementById('toast-icon');
+      
+      if (!toast || !msgElem) return;
+      
+      msgElem.textContent = message;
+      iconElem.textContent = icon;
+      toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 3500);
+    }
+
+    function switchThemeOption(mode) {
+      if (mode === 'light') {
+        triggerNotification('Clean Alabaster light theme active & synchronized with WCAG 2.2 AA palette.');
+      } else if (mode === 'dark') {
+        triggerNotification('Dark Slate theme requested. Note: S18-L is calibrated for Clean Alabaster.');
+      } else {
+        triggerNotification('OS Synchronized theme mode enabled.');
+      }
+    }
+
+    document.getElementById('export-dump-btn')?.addEventListener('click', function() {
+      triggerNotification('Generating signed .RL-DUMP archive with OPFS weights (5.40 GB)...', 'downloading');
+    });
+
+    document.getElementById('reset-defaults-btn')?.addEventListener('click', function() {
+      triggerNotification('All settings reverted to verified local sandbox defaults.', 'restart_alt');
+    });
+
+    document.getElementById('verify-checksum-btn')?.addEventListener('click', function() {
+      triggerNotification('Model weights validated: SHA-256 matches upstream manifest perfectly.', 'verified');
+    });
+
+    document.getElementById('defrag-index-btn')?.addEventListener('click', function() {
+      triggerNotification('Vector index defragmented: 1.8 GB reclaimed 114 MB slack space.', 'tune');
+    });
+
+    document.getElementById('clear-audio-btn')?.addEventListener('click', function() {
+      triggerNotification('Audio cache cleared: Reclaimed 420 MB of local memory.', 'cleaning_services');
+    });
+
+    document.getElementById('purge-sandbox-btn')?.addEventListener('click', function() {
+      if (confirm('Are you sure you want to purge the local OPFS storage sandbox (5.4 GB)?')) {
+        triggerNotification('Local sandbox purged. Reloading blank neural enclave.', 'delete_sweep');
+      }
+    });
+
+    document.getElementById('delete-account-btn')?.addEventListener('click', function() {
+      if (confirm('CRITICAL SAFEGUARD: Permanently delete account and destroy sovereign cryptographic keys?')) {
+        triggerNotification('Account self-destruction sequence aborted for demonstration.', 'warning');
+      }
+    });
+  </script>
+</div></main></div></body></html>

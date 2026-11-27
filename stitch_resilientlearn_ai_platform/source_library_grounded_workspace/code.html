@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-background":"#dae2fd","background":"#0b1326","primary-container":"#635bff","inverse-primary":"#4c42e9","on-tertiary":"#002e6a","on-surface-variant":"#c7c4d8","tertiary-fixed-dim":"#adc6ff","inverse-on-surface":"#283044","secondary-fixed-dim":"#4edea3","secondary":"#4edea3","surface-dim":"#0b1326","surface-container":"#171f33","tertiary-fixed":"#d8e2ff","on-secondary":"#003824","on-tertiary-fixed":"#001a42","tertiary-container":"#1f70e3","secondary-fixed":"#6ffbbe","primary-fixed-dim":"#c3c0ff","on-error-container":"#ffdad6","surface-bright":"#31394d","surface-tint":"#c3c0ff","primary":"#c3c0ff","surface-container-lowest":"#060e20","secondary-container":"#00a572","error-container":"#93000a","on-secondary-fixed-variant":"#005236","outline-variant":"#464555","on-primary-fixed-variant":"#321ed2","on-primary-fixed":"#0f0069","on-tertiary-fixed-variant":"#004395","surface-container-low":"#131b2e","tertiary":"#adc6ff","on-tertiary-container":"#fdfbff","on-secondary-container":"#00311f","error":"#ffb4ab","inverse-surface":"#dae2fd","on-error":"#690005","surface-container-high":"#222a3d","on-surface":"#dae2fd","on-primary-container":"#fefaff","surface":"#0b1326","on-secondary-fixed":"#002113","surface-container-highest":"#2d3449","primary-fixed":"#e2dfff","outline":"#918fa1","on-primary":"#1d00a5","surface-variant":"#2d3449"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"gutter-desktop":"1.5rem","margin":"1rem","margin-desktop":"2rem","space-xs":"0.25rem","space-2xl":"3rem","gutter":"1rem","space-xl":"2rem","space-lg":"1.5rem","space-sm":"0.5rem","margin-tablet":"1.5rem","space-md":"1rem"},fontFamily:{"display-lg-mobile":["Plus Jakarta Sans"],"code-inline":["Inter"],"headline-sm":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"body-sm":["Inter"],"label-md":["Inter"],"headline-lg-mobile":["Plus Jakarta Sans"],"display-lg":["Plus Jakarta Sans"],"label-sm":["Inter"],"body-lg":["Inter"],"body-md":["Inter"],"headline-lg":["Plus Jakarta Sans"]},fontSize:{"display-lg-mobile":["32px",{"lineHeight":"40px","fontWeight":"700"}],"code-inline":["12px",{"lineHeight":"16px","fontWeight":"500"}],"headline-sm":["18px",{"lineHeight":"26px","fontWeight":"600"}],"headline-md":["24px",{"lineHeight":"32px","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"label-md":["13px",{"lineHeight":"18px","fontWeight":"500"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","fontWeight":"600"}],"display-lg":["48px",{"lineHeight":"56px","fontWeight":"700"}],"label-sm":["11px",{"lineHeight":"16px","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"26px","fontWeight":"400"}],"body-md":["14px",{"lineHeight":"22px","fontWeight":"400"}],"headline-lg":["32px",{"lineHeight":"40px","fontWeight":"600"}]}}}}</script></head><body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen selection:bg-primary-container selection:text-on-primary-container"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col"><div class="h-16 px-space-md flex items-center gap-space-sm bg-surface-container"><img alt="ResilientLearn AI Brand Mark" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCk1SfqNXogjy6SEwCw_RvIzm-OG4SkP3vjw-tCUVwcQI3rJeWZh46ClsatbJ1d6RzRP-QddxF6UZwIlicKsAtHwWQ4qh7f7lnuPYoOQ6we1bZyD3DLBGf3JBhuD-5w4hdAS574ugjkzhLCYqd7DK7Zsxuq3Tx6z7_eCINbKo03GAc--LNKsDWu3ubc64tPsqlGLOpvEPcJyUFnMDtkH4dwx2itUcCq4MGWNBw21DXD"/><div class="flex flex-col min-w-0"><span class="font-headline-sm text-headline-sm text-on-surface truncate">ResilientLearn</span><span class="font-label-sm text-label-sm text-secondary truncate">v2.4-enterprise (Offline-Ready)</span></div></div><div class="px-space-md py-space-sm"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline px-space-sm">Learning Workspace</span></div><nav class="flex flex-col gap-space-xs px-space-sm" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="learning-dashboard" href="#"><span class="material-symbols-outlined text-space-lg">dashboard</span><span class="font-body-md text-body-md">Learning Dashboard</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="source-library-notebooks" href="#"><span class="material-symbols-outlined text-space-lg">menu_book</span><span class="font-body-md text-body-md">Source Library &amp; Notebooks</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="interactive-ai-tutor" href="#"><span class="material-symbols-outlined text-space-lg">psychology</span><span class="font-body-md text-body-md">Interactive AI Tutor</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="knowledge-dna-mastery" href="#"><span class="material-symbols-outlined text-space-lg">hub</span><span class="font-body-md text-body-md">Knowledge DNA &amp; Mastery</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="active-recall-practice" href="#"><span class="material-symbols-outlined text-space-lg">cycle</span><span class="font-body-md text-body-md">Active Recall &amp; Practice</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="offline-learning-packs" href="#"><span class="material-symbols-outlined text-space-lg">offline_pin</span><span class="font-body-md text-body-md">Offline Learning Packs</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="ai-transparency-center" href="#"><span class="material-symbols-outlined text-space-lg">memory</span><span class="font-body-md text-body-md">AI Transparency Center</span></a></nav></div><div class="p-space-md m-space-sm rounded-xl bg-surface-container flex flex-col gap-space-xs"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-on-surface-variant">Local NPU Cache</span><span class="font-code-inline text-code-inline text-secondary">4.2 GB / 8 GB</span></div><div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden"><div class="h-full bg-secondary rounded-full w-[52%]"></div></div><div class="flex items-center gap-space-xs pt-space-xs"><span class="w-2 h-2 rounded-full bg-secondary"></span><span class="font-label-sm text-label-sm text-on-surface-variant">Zero-Egress Execution Active</span></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 z-40 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 w-full px-space-lg flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md flex-1 max-w-xl"><div class="flex items-center w-full gap-space-sm px-space-md py-space-xs rounded-lg bg-surface-container-low text-on-surface-variant focus-within:bg-surface-container"><span class="material-symbols-outlined text-space-md">search</span><span class="font-body-sm text-body-sm flex-1 truncate text-outline">Quick Jump Sources &amp; Concepts...</span><kbd class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-code-inline text-code-inline">⌘K</kbd></div></div><div class="flex items-center gap-space-md"><div class="hidden xl:flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container-low"><span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface-variant">Hybrid Mode: Online <span class="text-secondary font-code-inline">(Local AI: 18ms | Cloud Sync)</span></span></div><div class="flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container"><span class="material-symbols-outlined text-space-md text-secondary">shield</span><span class="font-label-sm text-label-sm text-on-surface">Device AI Locked</span></div><div class="flex items-center gap-space-sm pl-space-xs"><div class="flex flex-col text-right hidden lg:flex"><span class="font-label-md text-label-md text-on-surface font-semibold">Alex Rivera</span><span class="font-label-sm text-label-sm text-on-surface-variant">CS &amp; Machine Learning</span></div><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhtoiDh1prBteVugHhJ2xoueCwNJuIdFRAH1sL7jfDqyWbnPmq1j43ki5jTlhAEZDqZyvLj94JclQsVlN3RlzOmn1wlHTzvuTKx7VDUAamNQ0ga-2Nbjx9gydylWMjvLEc75t_xLSraf4a81tNpcUyOJZ-_JjTnIl9EAoZmVBNNDNW4w2TCzPVDa1LLnNCuSmKREa83fyKVmH7Dxo6wt1tfvkTImSdSlJqN7BMceY"/></div></div></div></header><main class="w-full pt-16 bg-surface min-h-screen px-space-lg"><div class="flex flex-col w-full pb-space-2xl gap-space-lg">
+<!-- Top Context Header & Operational Pill Bar -->
+<section class="flex flex-col gap-space-md pt-space-sm">
+<div class="flex flex-wrap items-center justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs max-w-2xl min-w-0">
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary flex items-center gap-1.5 px-space-sm py-0.5 rounded-full bg-surface-container-high">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Grounded Knowledge Base
+          </span>
+<span class="font-code-inline text-code-inline text-on-surface-variant flex items-center gap-1 bg-surface-container-low px-space-sm py-0.5 rounded-md">
+<span class="material-symbols-outlined text-sm text-secondary">verified_user</span> Local Vector Store v4.2
+          </span>
+<span class="font-label-sm text-label-sm text-outline">Modified 14m ago</span>
+</div>
+<div class="group flex items-center gap-space-sm">
+<h1 class="font-display-lg text-display-lg text-on-surface tracking-tight truncate hover:text-primary transition-colors cursor-text">
+            Distributed Systems &amp; Database Engineering
+          </h1>
+<button class="p-space-xs rounded-lg text-outline hover:text-on-surface hover:bg-surface-container transition-all" title="Rename Notebook">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+</div>
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-code-inline text-code-inline px-space-sm py-0.5 rounded bg-surface-container-highest text-primary-fixed-dim font-medium hover:bg-primary-container hover:text-on-primary-container cursor-pointer transition-colors">#ComputerScience</span>
+<span class="font-code-inline text-code-inline px-space-sm py-0.5 rounded bg-surface-container-highest text-primary-fixed-dim font-medium hover:bg-primary-container hover:text-on-primary-container cursor-pointer transition-colors">#DBMS</span>
+<span class="font-code-inline text-code-inline px-space-sm py-0.5 rounded bg-surface-container-highest text-primary-fixed-dim font-medium hover:bg-primary-container hover:text-on-primary-container cursor-pointer transition-colors">#MastersPrep</span>
+<span class="font-code-inline text-code-inline px-space-sm py-0.5 rounded bg-surface-container-highest text-primary-fixed-dim font-medium hover:bg-primary-container hover:text-on-primary-container cursor-pointer transition-colors">#ConsensusProtocols</span>
+</div>
+</div>
+<!-- Quick Action Controls & Sync Status -->
+<div class="flex flex-col items-end gap-space-sm">
+<div class="flex items-center gap-space-sm bg-surface-container-low p-1.5 rounded-xl shadow-sm">
+<div class="flex items-center gap-space-xs px-space-sm py-1 rounded-lg bg-surface-container-high text-on-surface">
+<span class="material-symbols-outlined text-sm text-secondary">cloud_done</span>
+<span class="font-label-sm text-label-sm font-semibold">Full Offline Pack Synced</span>
+<span class="font-code-inline text-code-inline text-outline">(382 MB)</span>
+</div>
+<button class="px-space-md py-1.5 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md font-semibold hover:brightness-110 active:scale-95 transition-all flex items-center gap-1.5 shadow-md">
+<span class="material-symbols-outlined text-base">add_circle</span> Add Source
+          </button>
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container-highest text-on-surface font-label-md text-label-md font-medium hover:bg-surface-bright active:scale-95 transition-all flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base text-primary">auto_fix_high</span> Synthesize Guide
+          </button>
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container-highest text-on-surface font-label-md text-label-md font-medium hover:bg-surface-bright active:scale-95 transition-all flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base text-secondary">style</span> Export Flashcards
+          </button>
+</div>
+<div class="flex items-center gap-space-xs text-outline font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>Zero-Egress Isolation: All vector lookups processed via on-device NPU</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Three-Pane Split Workspace Layout -->
+<div class="grid grid-cols-12 gap-space-md items-start w-full">
+<!-- LEFT PANE: Grounded Sources Manager (3 Cols) -->
+<aside class="col-span-12 lg:col-span-3 flex flex-col gap-space-md bg-surface-container-low p-space-md rounded-xl shadow-md sticky top-20">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-xl">folder_special</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Verified Sources</h2>
+</div>
+<span class="font-code-inline text-code-inline px-2 py-0.5 rounded-full bg-surface-container-high text-secondary font-medium">4 Active</span>
+</div>
+<!-- Filter Segmented Tabs -->
+<div class="flex items-center gap-1 p-1 bg-surface-container rounded-lg font-label-sm text-label-sm">
+<button class="flex-1 py-1 px-2 rounded-md bg-surface-container-high text-on-surface font-semibold text-center shadow-sm">All (4)</button>
+<button class="flex-1 py-1 px-2 rounded-md text-on-surface-variant hover:text-on-surface text-center transition-colors">Local (4)</button>
+<button class="flex-1 py-1 px-2 rounded-md text-on-surface-variant hover:text-on-surface text-center transition-colors">Synced (4)</button>
+</div>
+<div class="flex items-center justify-between text-outline px-1">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Grounding Context</span>
+<button class="font-label-sm text-label-sm text-primary hover:underline">Select All</button>
+</div>
+<!-- Sources List -->
+<div class="flex flex-col gap-space-sm max-h-[calc(100vh-280px)] overflow-y-auto pr-1">
+<!-- Source 1 -->
+<label class="group relative flex flex-col gap-space-xs p-space-sm rounded-xl bg-surface-container hover:bg-surface-container-high cursor-pointer transition-all shadow-sm">
+<div class="flex items-start gap-space-sm">
+<input checked="" class="mt-1 h-4 w-4 rounded accent-primary-container cursor-pointer" type="checkbox"/>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate group-hover:text-primary transition-colors">
+                Silberschatz_Database_Concepts_Ch14.pdf
+              </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">142 pages · 1.4k chunks</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs px-1 text-on-surface-variant font-code-inline text-code-inline">
+<span class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-sm">memory</span> Indexed Locally
+            </span>
+<span class="text-outline">PDF · 34 MB</span>
+</div>
+</label>
+<!-- Source 2 -->
+<label class="group relative flex flex-col gap-space-xs p-space-sm rounded-xl bg-surface-container hover:bg-surface-container-high cursor-pointer transition-all shadow-sm">
+<div class="flex items-start gap-space-sm">
+<input checked="" class="mt-1 h-4 w-4 rounded accent-primary-container cursor-pointer" type="checkbox"/>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate group-hover:text-primary transition-colors">
+                MIT_6.824_Distributed_Systems_Lecture_08_Raft.mp4
+              </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Transcript extracted · 45 mins</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs px-1 text-on-surface-variant font-code-inline text-code-inline">
+<span class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-sm">subtitles</span> Whisper On-Device
+            </span>
+<span class="text-outline">AV · 118 MB</span>
+</div>
+</label>
+<!-- Source 3 -->
+<label class="group relative flex flex-col gap-space-xs p-space-sm rounded-xl bg-surface-container hover:bg-surface-container-high cursor-pointer transition-all shadow-sm">
+<div class="flex items-start gap-space-sm">
+<input checked="" class="mt-1 h-4 w-4 rounded accent-primary-container cursor-pointer" type="checkbox"/>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate group-hover:text-primary transition-colors">
+                Paper_Google_Spanner_TrueTime_OSDI.pdf
+              </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">18 pages · Deep embeddings</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs px-1 text-on-surface-variant font-code-inline text-code-inline">
+<span class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-sm">hub</span> bge-small Local
+            </span>
+<span class="text-outline">PDF · 4.8 MB</span>
+</div>
+</label>
+<!-- Source 4 -->
+<label class="group relative flex flex-col gap-space-xs p-space-sm rounded-xl bg-surface-container hover:bg-surface-container-high cursor-pointer transition-all shadow-sm">
+<div class="flex items-start gap-space-sm">
+<input checked="" class="mt-1 h-4 w-4 rounded accent-primary-container cursor-pointer" type="checkbox"/>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate group-hover:text-primary transition-colors">
+                Professor_Notes_ACID_vs_BASE.markdown
+              </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Handwritten OCR converted</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs px-1 text-on-surface-variant font-code-inline text-code-inline">
+<span class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-sm">document_scanner</span> TrOCR Engine
+            </span>
+<span class="text-outline">MD · 84 KB</span>
+</div>
+</label>
+</div>
+<!-- Grounding Status Footer Card -->
+<div class="p-space-sm rounded-xl bg-surface-container-highest flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs text-secondary font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-base">check_circle</span>
+<span>100% Corpus Coverage</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          All 4 sources selected for active synthesis. Inquiries will cite verified passages only.
+        </p>
+</div>
+<!-- Drop Target Area -->
+<div class="flex flex-col items-center justify-center p-space-md rounded-xl bg-surface-container hover:bg-surface-container-high cursor-pointer transition-all gap-space-xs text-center">
+<span class="material-symbols-outlined text-2xl text-outline">upload_file</span>
+<span class="font-label-md text-label-md text-on-surface font-medium">Drop PDFs, Audio, or Notes</span>
+<span class="font-body-sm text-body-sm text-outline">Instant local indexing (Zero-cloud)</span>
+</div>
+</aside>
+<!-- MIDDLE PANE: Live Grounded Document & AI Synthesis (6 Cols) -->
+<main class="col-span-12 lg:col-span-6 flex flex-col gap-space-md">
+<!-- Synthesis Toolbar -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm p-space-sm rounded-xl bg-surface-container shadow-sm">
+<div class="flex items-center gap-1">
+<button class="px-space-sm py-1 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center gap-1.5 hover:bg-surface-bright transition-colors">
+<span class="material-symbols-outlined text-base text-primary">chat_bubble</span> Ask AI about selection
+          </button>
+<button class="px-space-sm py-1 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center gap-1.5 hover:bg-surface-bright transition-colors">
+<span class="material-symbols-outlined text-base text-secondary">flash_on</span> Convert to Cards
+          </button>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-sm py-1 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center gap-1.5 hover:bg-surface-bright transition-colors text-tertiary">
+<span class="material-symbols-outlined text-base">volume_up</span> On-Device Audio Overview
+          </button>
+</div>
+</div>
+<!-- Main Document Canvas -->
+<article class="p-space-xl bg-surface-container-low rounded-xl shadow-lg flex flex-col gap-space-lg relative overflow-hidden">
+<!-- Document Meta Badge -->
+<div class="flex items-center justify-between pb-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary px-space-sm py-0.5 rounded-full bg-surface-container-high font-semibold">
+              Comprehensive Study Guide
+            </span>
+<span class="font-code-inline text-code-inline text-outline">Deterministic Pass · Seed #88219</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Grounded strictly in 4 sources
+          </span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+            Strict Serializability vs. Snapshot Isolation in Distributed Stores
+          </h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            A synthesis comparing transaction correctness criteria, multi-version concurrency controls (MVCC), and physical clock synchronization overheads across modern distributed consensus clusters.
+          </p>
+</div>
+<!-- Section: Fundamental Definitions -->
+<div class="flex flex-col gap-space-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface">1. Core Transaction Guarantees</h3>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+            In modern distributed database architectures, understanding isolation levels requires untangling time, replica consensus, and concurrency primitives. <strong class="text-primary font-semibold">Strict Serializability</strong> (also referred to as External Consistency) demands that if transaction <em class="font-serif italic text-primary-fixed-dim">T₂</em> begins execution in real-time strictly after transaction <em class="font-serif italic text-primary-fixed-dim">T₁</em> commits, then <em class="font-serif italic text-primary-fixed-dim">T₂</em> must observe the state of the database after <em class="font-serif italic text-primary-fixed-dim">T₁</em> committed.
+            <button class="inline-flex items-center gap-1 mx-1 px-2 py-0.5 rounded-full bg-primary-container/20 text-primary font-code-inline text-code-inline font-semibold hover:bg-primary-container/40 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-xs">pin_drop</span> [Source 1: p.412]
+            </button>
+            This prevents stale reads across geo-replicated partitions without incurring read locks when coupled with monotonic timeline consensus.
+          </p>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+            Conversely, <strong class="text-secondary font-semibold">Snapshot Isolation (SI)</strong> enables readers to avoid blocking writers by evaluating predicates against an older immutable multi-version snapshot (MVCC). However, it remains vulnerable to write skew anomalies, which violates true serializable invariants under concurrently interleaved condition checks.
+            <button class="inline-flex items-center gap-1 mx-1 px-2 py-0.5 rounded-full bg-secondary/15 text-secondary font-code-inline text-code-inline font-semibold hover:bg-secondary/30 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-xs">pin_drop</span> [Source 4: OCR Notes]
+            </button>
+</p>
+</div>
+<!-- Callout Banner: Key Insight -->
+<div class="p-space-md rounded-xl bg-surface-container flex items-start gap-space-md">
+<span class="material-symbols-outlined text-secondary text-2xl mt-0.5">lightbulb</span>
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-md text-label-md text-secondary font-bold uppercase tracking-wider">Crucial Synthesis Invariant</span>
+<p class="font-body-md text-body-md text-on-surface">
+              Serializability governs <em class="text-primary-fixed-dim">ordering constraints without real-time bounds</em>, while Linearizability imposes <em class="text-primary-fixed-dim">real-time constraints on single-object operations</em>. Strict Serializability is precisely the composition of Serializability and Linearizability across multi-partition atomic transactions.
+            </p>
+</div>
+</div>
+<!-- Section: Spanner & Consensus Integration -->
+<div class="flex flex-col gap-space-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface">2. Synchronizing Real Time: Google Spanner vs. Raft State Machines</h3>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+            Google Spanner accomplishes strict serializability globally without distributed cross-datacenter read locking by utilizing the <strong class="text-primary">TrueTime API</strong>. TrueTime explicitly represents uncertainty in wall-clock time as a bounded interval <span class="font-code-inline text-code-inline bg-surface-container px-1 py-0.5 rounded">[earliest, latest]</span> where the bounded error <em class="font-serif italic">ε</em> typically ranges from 1ms to 7ms.
+            <button class="inline-flex items-center gap-1 mx-1 px-2 py-0.5 rounded-full bg-primary-container/20 text-primary font-code-inline text-code-inline font-semibold hover:bg-primary-container/40 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-xs">pin_drop</span> [Source 3: Spanner §3.2]
+            </button>
+            Spanner transactions ensure external consistency via the commit wait protocol:
+          </p>
+<!-- Code / Formal Algorithm Block -->
+<div class="flex flex-col rounded-xl bg-surface-container-highest overflow-hidden shadow-inner font-code-inline text-code-inline">
+<div class="flex items-center justify-between px-space-md py-space-xs bg-surface-container">
+<span class="text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">terminal</span> Spanner Commit Wait Protocol Simulation
+              </span>
+<span class="text-secondary">Strict Serializability Rule</span>
+</div>
+<pre class="p-space-md text-on-surface overflow-x-auto leading-relaxed"><code>-- Transaction Coordinator assigns commit timestamp s
+s = TrueTime.now().latest;
+coordinator.prepare_all_participants(s);
+
+-- Commit Wait: guarantees s has passed in absolute time before client release
+wait_until(TrueTime.now().earliest &gt; s);
+
+-- Release locks and respond to client
+coordinator.commit_and_release_locks();
+-- Subsequent transaction T2 assigned s2 &gt; s guaranteed to see T1's writes</code></pre>
+</div>
+</div>
+<!-- Section: Raft Leader Leases & Linearizable Reads -->
+<div class="flex flex-col gap-space-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface">3. Raft Consensus and Leader Leases</h3>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+            In standard Raft implementations without atomic synchronized hardware clocks, ensuring linearizable reads without appending each read query to the distributed log requires leader heartbeats to a majority quorum before serving queries.
+            <button class="inline-flex items-center gap-1 mx-1 px-2 py-0.5 rounded-full bg-tertiary-container/30 text-tertiary font-code-inline text-code-inline font-semibold hover:bg-tertiary-container/50 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-xs">pin_drop</span> [Source 2: MIT 6.824 28:14]
+            </button>
+            Leader leases can optimize this by relying on bounded clock drift, though split-brain scenarios must strictly guarantee lease expirations before a new leader can accept client commands.
+          </p>
+</div>
+<!-- Interactive Inline Concept Comparison Diagram -->
+<div class="flex flex-col gap-space-sm p-space-md rounded-xl bg-surface-container shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-lg">schema</span> Architectural Isolation Matrix
+            </span>
+<span class="font-label-sm text-label-sm text-outline">Synthesized from Sources 1, 3, &amp; 4</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-sm pt-space-xs">
+<div class="flex flex-col p-space-sm rounded-lg bg-surface-container-high gap-1">
+<span class="font-label-sm text-label-sm text-outline font-semibold">SNAPSHOT ISOLATION</span>
+<span class="font-headline-sm text-headline-sm text-secondary">MVCC Read Snap</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Prevents dirty and non-repeatable reads. Prone to write skew under concurrent multi-record updates.</p>
+<span class="font-code-inline text-code-inline text-outline mt-auto pt-1">Cost: Low latency</span>
+</div>
+<div class="flex flex-col p-space-sm rounded-lg bg-surface-container-high gap-1">
+<span class="font-label-sm text-label-sm text-outline font-semibold">SERIALIZABILITY</span>
+<span class="font-headline-sm text-headline-sm text-primary">SSI / 2PL Locks</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Logically equivalent to a serial execution. Order is non-deterministic relative to real-time clock.</p>
+<span class="font-code-inline text-code-inline text-outline mt-auto pt-1">Cost: Lock contention</span>
+</div>
+<div class="flex flex-col p-space-sm rounded-lg bg-surface-container-high gap-1">
+<span class="font-label-sm text-label-sm text-outline font-semibold">STRICT SERIALIZABILITY</span>
+<span class="font-headline-sm text-headline-sm text-primary-fixed-dim">TrueTime + 2PC</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">External consistency. Real-time ordering globally verified. No anomalies across cross-region shards.</p>
+<span class="font-code-inline text-code-inline text-outline mt-auto pt-1">Cost: Commit wait (2ε)</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Bottom Interactive Context Prompt for Synthesized Guide -->
+<div class="flex flex-col gap-space-xs p-space-md rounded-xl bg-surface-container-low shadow-sm">
+<div class="flex items-center justify-between text-outline font-label-sm text-label-sm">
+<span class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm text-secondary">verified</span> Grounded Context: 4 of 4 active sources
+          </span>
+<span class="font-code-inline text-code-inline text-secondary">Local Llama-3.2-3B · 4-bit Quant</span>
+</div>
+<div class="flex items-center gap-space-sm bg-surface-container rounded-xl p-space-sm">
+<span class="material-symbols-outlined text-outline">psychology</span>
+<input class="flex-1 bg-transparent text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none" placeholder="Ask follow-up question grounded only in these 4 sources..." type="text"/>
+<button class="px-space-md py-1.5 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md font-semibold hover:brightness-110 active:scale-95 transition-all flex items-center gap-1">
+<span>Inquire</span>
+<span class="material-symbols-outlined text-base">send</span>
+</button>
+</div>
+</div>
+</main>
+<!-- RIGHT PANE: Contextual Source Inspector & Citations (3 Cols) -->
+<aside class="col-span-12 lg:col-span-3 flex flex-col gap-space-md bg-surface-container-low p-space-md rounded-xl shadow-md sticky top-20">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-xl">fact_check</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Citation Inspector</h2>
+</div>
+<span class="font-code-inline text-code-inline text-secondary font-bold bg-secondary/10 px-2 py-0.5 rounded-full">
+          99.4% Grounded
+        </span>
+</div>
+<!-- Active Citation Card -->
+<div class="flex flex-col gap-space-sm p-space-md rounded-xl bg-surface-container shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-primary font-bold uppercase tracking-wider flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span> Active Inspector Pin
+          </span>
+<span class="font-code-inline text-code-inline text-outline">Chunk #0812-B</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-md text-label-md text-on-surface font-semibold">
+            Paper_Google_Spanner_TrueTime_OSDI.pdf
+          </span>
+<span class="font-body-sm text-body-sm text-outline">Section 3.2: "TrueTime API and Invariants", page 5</span>
+</div>
+<!-- Verbatim Excerpt -->
+<blockquote class="p-space-sm rounded-lg bg-surface-container-high text-on-surface font-body-sm text-body-sm italic leading-relaxed border-l-2 border-primary">
+          “TrueTime explicitly represents time as an interval [earliest, latest] with bounded uncertainty ε. The commit wait protocol ensures that the commit timestamp s is guaranteed to be in the past before the transaction's commit returns to the client, guaranteeing external consistency across all readers.”
+        </blockquote>
+<div class="flex items-center justify-between pt-space-xs text-outline font-label-sm text-label-sm">
+<span class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-sm">thumb_up</span> Cosine Sim: 0.941
+          </span>
+<button class="text-primary hover:underline flex items-center gap-0.5">
+<span>Jump to PDF</span>
+<span class="material-symbols-outlined text-xs">open_in_new</span>
+</button>
+</div>
+</div>
+<!-- NPU Inference Trace Telemetry -->
+<div class="flex flex-col gap-space-sm p-space-md rounded-xl bg-surface-container shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary font-bold uppercase tracking-wider flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm">memory</span> Inference Trace
+          </span>
+<span class="font-code-inline text-code-inline text-on-surface-variant">Zero-Egress</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<span class="text-outline">Execution Latency</span>
+<span class="font-code-inline text-code-inline text-secondary font-semibold">340 ms</span>
+</div>
+<div class="w-full h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-3/4 rounded-full"></div>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm pt-1">
+<span class="text-outline">Hallucination Threshold</span>
+<span class="font-code-inline text-code-inline text-on-surface font-semibold">0.00% (Strict)</span>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<span class="text-outline">Embedding Vector Engine</span>
+<span class="font-code-inline text-code-inline text-on-surface-variant font-medium">HNSW Index (Disk)</span>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<span class="text-outline">Tokens Analyzed</span>
+<span class="font-code-inline text-code-inline text-on-surface font-semibold">18,420 tokens</span>
+</div>
+</div>
+<div class="p-space-xs rounded bg-surface-container-high flex items-center gap-space-xs text-outline font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-xs text-secondary">lock</span>
+<span class="truncate">Private Neural Execution: No tokens sent to cloud</span>
+</div>
+</div>
+<!-- Synthesized Flashcards Deck Preview -->
+<div class="flex flex-col gap-space-xs p-space-md rounded-xl bg-surface-container shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline font-bold uppercase tracking-wider">Generated Flashcards</span>
+<span class="font-code-inline text-code-inline text-primary">12 Ready</span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-high flex flex-col gap-space-xs hover:bg-surface-bright cursor-pointer transition-colors">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary font-semibold">CARD #03 · Distributed Locks</span>
+<span class="font-code-inline text-code-inline text-outline">Anki Synced</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface line-clamp-2">
+            What invariant does Google Spanner's commit wait rule enforce between transactions T₁ and T₂?
+          </p>
+</div>
+<button class="mt-1 w-full py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md transition-colors flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-sm">school</span> Start Active Recall Session
+        </button>
+</div>
+<!-- Illustration / Visual Schematic Representation -->
+<div class="flex flex-col gap-space-xs p-space-md rounded-xl bg-surface-container shadow-sm">
+<span class="font-label-sm text-label-sm text-outline font-bold uppercase tracking-wider">Corpus Topology Map</span>
+<div class="w-full h-24 rounded-lg bg-surface-container-high relative overflow-hidden flex items-center justify-center">
+<svg class="w-full h-full text-primary/40" fill="none" viewbox="0 0 200 80" xmlns="http://www.w3.org/2000/svg">
+<circle class="fill-primary-container/20 stroke-primary stroke-1" cx="30" cy="40" r="12"></circle>
+<circle class="fill-secondary/20 stroke-secondary stroke-1" cx="90" cy="24" r="16"></circle>
+<circle class="fill-tertiary/20 stroke-tertiary stroke-1" cx="150" cy="50" r="14"></circle>
+<circle class="fill-primary-container/30 stroke-primary-fixed-dim stroke-1" cx="100" cy="65" r="8"></circle>
+<line class="stroke-outline/40 stroke-1" stroke-dasharray="2 2" x1="30" x2="90" y1="40" y2="24"></line>
+<line class="stroke-outline/40 stroke-1" stroke-dasharray="2 2" x1="90" x2="150" y1="24" y2="50"></line>
+<line class="stroke-outline/40 stroke-1" x1="90" x2="100" y1="24" y2="65"></line>
+<line class="stroke-outline/40 stroke-1" stroke-dasharray="2 2" x1="30" x2="100" y1="40" y2="65"></line>
+</svg>
+<span class="absolute bottom-1 right-2 font-code-inline text-code-inline text-outline text-[10px]">4 clusters · 32 edges</span>
+</div>
+</div>
+</aside>
+</div>
+<!-- Mandatory Footer Representation Label -->
+<footer class="flex items-center justify-between pt-space-md pb-space-sm text-outline border-t border-surface-container-high/40 text-center w-full">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-sm text-secondary">verified</span>
+<span>ResilientLearn Grounded Workspace Engine v2.4</span>
+</div>
+<span class="font-body-sm text-body-sm text-outline">
+      All document sources and analytics are illustrative design representations.
+    </span>
+<div class="flex items-center gap-space-sm font-code-inline text-code-inline text-on-surface-variant">
+<span>Latency: 18ms</span>
+<span>•</span>
+<span>Memory: 4.2 GB Local</span>
+</div>
+</footer>
+</div>
+<script>
+  // Simple micro-interaction for citation pin preview highlight
+  document.querySelectorAll('[data-citation-ref]').forEach(citation => {
+    citation.addEventListener('mouseenter', () => {
+      citation.classList.add('brightness-125');
+    });
+    citation.addEventListener('mouseleave', () => {
+      citation.classList.remove('brightness-125');
+    });
+  });
+</script></main></div></body></html>

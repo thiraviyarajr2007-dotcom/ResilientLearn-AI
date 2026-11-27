@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-background":"#dae2fd","background":"#0b1326","primary-container":"#635bff","inverse-primary":"#4c42e9","on-tertiary":"#002e6a","on-surface-variant":"#c7c4d8","tertiary-fixed-dim":"#adc6ff","inverse-on-surface":"#283044","secondary-fixed-dim":"#4edea3","secondary":"#4edea3","surface-dim":"#0b1326","surface-container":"#171f33","tertiary-fixed":"#d8e2ff","on-secondary":"#003824","on-tertiary-fixed":"#001a42","tertiary-container":"#1f70e3","secondary-fixed":"#6ffbbe","primary-fixed-dim":"#c3c0ff","on-error-container":"#ffdad6","surface-bright":"#31394d","surface-tint":"#c3c0ff","primary":"#c3c0ff","surface-container-lowest":"#060e20","secondary-container":"#00a572","error-container":"#93000a","on-secondary-fixed-variant":"#005236","outline-variant":"#464555","on-primary-fixed-variant":"#321ed2","on-primary-fixed":"#0f0069","on-tertiary-fixed-variant":"#004395","surface-container-low":"#131b2e","tertiary":"#adc6ff","on-tertiary-container":"#fdfbff","on-secondary-container":"#00311f","error":"#ffb4ab","inverse-surface":"#dae2fd","on-error":"#690005","surface-container-high":"#222a3d","on-surface":"#dae2fd","on-primary-container":"#fefaff","surface":"#0b1326","on-secondary-fixed":"#002113","surface-container-highest":"#2d3449","primary-fixed":"#e2dfff","outline":"#918fa1","on-primary":"#1d00a5","surface-variant":"#2d3449"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"gutter-desktop":"1.5rem","margin":"1rem","margin-desktop":"2rem","space-xs":"0.25rem","space-2xl":"3rem","gutter":"1rem","space-xl":"2rem","space-lg":"1.5rem","space-sm":"0.5rem","margin-tablet":"1.5rem","space-md":"1rem"},fontFamily:{"display-lg-mobile":["Plus Jakarta Sans"],"code-inline":["Inter"],"headline-sm":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"body-sm":["Inter"],"label-md":["Inter"],"headline-lg-mobile":["Plus Jakarta Sans"],"display-lg":["Plus Jakarta Sans"],"label-sm":["Inter"],"body-lg":["Inter"],"body-md":["Inter"],"headline-lg":["Plus Jakarta Sans"]},fontSize:{"display-lg-mobile":["32px",{"lineHeight":"40px","fontWeight":"700"}],"code-inline":["12px",{"lineHeight":"16px","fontWeight":"500"}],"headline-sm":["18px",{"lineHeight":"26px","fontWeight":"600"}],"headline-md":["24px",{"lineHeight":"32px","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"label-md":["13px",{"lineHeight":"18px","fontWeight":"500"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","fontWeight":"600"}],"display-lg":["48px",{"lineHeight":"56px","fontWeight":"700"}],"label-sm":["11px",{"lineHeight":"16px","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"26px","fontWeight":"400"}],"body-md":["14px",{"lineHeight":"22px","fontWeight":"400"}],"headline-lg":["32px",{"lineHeight":"40px","fontWeight":"600"}]}}}}</script></head><body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen selection:bg-primary-container selection:text-on-primary-container"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col overflow-y-auto"><div class="h-16 px-space-md flex items-center justify-between gap-space-sm bg-surface-container sticky top-0 z-10"><div class="flex items-center gap-space-sm min-w-0"><img alt="ResilientLearn AI Brand Mark" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCk1SfqNXogjy6SEwCw_RvIzm-OG4SkP3vjw-tCUVwcQI3rJeWZh46ClsatbJ1d6RzRP-QddxF6UZwIlicKsAtHwWQ4qh7f7lnuPYoOQ6we1bZyD3DLBGf3JBhuD-5w4hdAS574ugjkzhLCYqd7DK7Zsxuq3Tx6z7_eCINbKo03GAc--LNKsDWu3ubc64tPsqlGLOpvEPcJyUFnMDtkH4dwx2itUcCq4MGWNBw21DXD"/><div class="flex flex-col min-w-0"><span class="font-headline-sm text-headline-sm text-on-surface truncate">ResilientLearn</span><span class="font-label-sm text-label-sm text-secondary truncate">v2.5 Roadmap • Edge AI</span></div></div><button aria-label="Collapse navigation" class="p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-space-md">keyboard_double_arrow_left</span></button></div><div class="px-space-md pt-space-sm pb-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline px-space-sm">Learning Workspace</span></div><nav class="flex flex-col gap-space-xs px-space-sm" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm"><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="dashboard" href="#">Dashboard</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="mindmap" href="#">Visual Mind Map</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="planner" href="#">Adaptive Study Planner</a><a aria-current="page" class="px-space-md py-space-sm rounded-lg transition-all bg-primary-container text-on-primary-container font-headline-sm" data-path="revision-queue" href="#">Smart Revision Queue</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="focus" href="#">Focus Study Mode</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="source-library" href="#">Source Library</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="interactive-ai-tutor" href="#">Interactive AI Tutor</a></nav><div class="px-space-md pt-space-md pb-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline px-space-sm">Assessment &amp; Evaluation</span></div><nav class="flex flex-col gap-space-xs px-space-sm" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm"><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="mock-exam" href="#">Mock Examination</a></nav><div class="px-space-md pt-space-md pb-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline px-space-sm">Analytics &amp; Mastery</span></div><nav class="flex flex-col gap-space-xs px-space-sm" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm"><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="analytics" href="#">Learning Analytics</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="knowledge-dna" href="#">Knowledge DNA &amp; Mastery</a></nav><div class="px-space-md pt-space-md pb-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline px-space-sm">System &amp; Infrastructure</span></div><nav class="flex flex-col gap-space-xs px-space-sm pb-space-sm" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm"><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="offline-center" href="#">Offline Learning Center</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="settings" href="#">Settings &amp; Privacy</a></nav></div><div class="p-space-md m-space-sm rounded-xl bg-surface-container flex flex-col gap-space-xs"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-on-surface-variant">Local NPU Cache</span><span class="font-code-inline text-code-inline text-secondary">4.2 GB / 8 GB</span></div><div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden"><div class="h-full bg-secondary rounded-full w-[52%]"></div></div><div class="flex items-center gap-space-xs pt-space-xs"><span class="w-2 h-2 rounded-full bg-secondary"></span><span class="font-label-sm text-label-sm text-on-surface-variant">Zero-Egress Execution Active</span></div></div></aside><div class="pl-72 flex flex-col min-h-screen"><header class="fixed top-0 left-72 right-0 z-40 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 w-full px-space-lg flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md flex-1 max-w-xl"><div class="flex items-center w-full gap-space-sm px-space-md py-space-xs rounded-lg bg-surface-container-low text-on-surface-variant focus-within:bg-surface-container"><span class="material-symbols-outlined text-space-md">search</span><span class="font-body-sm text-body-sm flex-1 truncate text-outline">Search sources, concepts, commands... ⌘K</span><kbd class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-code-inline text-code-inline">⌘K</kbd></div></div><div class="flex items-center gap-space-md"><div class="hidden md:flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-primary-container/20 text-primary border border-primary-container/40"><span class="material-symbols-outlined text-space-md text-primary">auto_awesome</span><span class="font-label-sm text-label-sm font-semibold">Future-Release Prototype • Illustrative v2.5 Concept</span></div><div class="hidden xl:flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container-low"><span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface-variant">Hybrid Mode: Online <span class="text-secondary font-code-inline">(Local AI: 14ms | Cloud Sync)</span></span></div><div class="flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container"><span class="material-symbols-outlined text-space-md text-secondary">shield</span><span class="font-label-sm text-label-sm text-on-surface">Device AI Locked</span></div><div class="flex items-center gap-space-sm pl-space-xs"><div class="flex flex-col text-right hidden lg:flex"><span class="font-label-md text-label-md text-on-surface font-semibold">Alex Rivera</span><span class="font-label-sm text-label-sm text-on-surface-variant">CS &amp; Machine Learning</span></div><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhtoiDh1prBteVugHhJ2xoueCwNJuIdFRAH1sL7jfDqyWbnPmq1j43ki5jTlhAEZDqZyvLj94JclQsVlN3RlzOmn1wlHTzvuTKx7VDUAamNQ0ga-2Nbjx9gydylWMjvLEc75t_xLSraf4a81tNpcUyOJZ-_JjTnIl9EAoZmVBNNDNW4w2TCzPVDa1LLnNCuSmKREa83fyKVmH7Dxo6wt1tfvkTImSdSlJqN7BMceY"/></div></div></div></header><main class="w-full pt-16 flex-1 bg-surface px-space-lg"><div class="flex flex-col w-full pb-space-2xl">
+<!-- Top Concept Banner -->
+<div class="relative overflow-hidden rounded-xl bg-surface-container-high p-space-md shadow-md mb-space-lg">
+<div class="absolute -right-16 -top-16 w-56 h-56 rounded-full bg-primary-container/10 blur-3xl pointer-events-none"></div>
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm relative z-10">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="flex h-7 w-7 items-center justify-center rounded-lg bg-primary-container text-on-primary-container">
+<span class="material-symbols-outlined text-space-md" style="font-variation-settings: 'FILL' 1;">neurology</span>
+</span>
+<div class="flex flex-col sm:flex-row sm:items-center gap-x-space-sm gap-y-0.5">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-semibold">Future-Release Concept (v2.5)</span>
+<span class="hidden sm:inline text-outline">•</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate">FSRS-4.5 Neural Spaced-Repetition &amp; Cognitive Decay Optimizer</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<span class="inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded-full bg-surface-container text-secondary font-code-inline text-code-inline">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+          Deterministic Local Decay
+        </span>
+<button class="px-space-sm py-1 rounded-lg bg-surface-container-highest hover:bg-surface-bright text-on-surface font-label-sm text-label-sm transition-colors flex items-center gap-1" id="toggleDrawerBtn">
+<span class="material-symbols-outlined text-space-md">tune</span>
+<span>Engine Parameters</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Header & Primary Controls -->
+<header class="flex flex-col xl:flex-row xl:items-end justify-between gap-space-md mb-space-xl">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs text-outline font-label-sm text-label-sm">
+<span>Learning Workspace</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span>Memory Retention</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="text-on-surface font-medium">Smart Revision Queue</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">
+        S22 — Smart Revision Queue: Intelligent Recall Dashboard
+      </h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">
+        Autonomous rehearsal priority tuned to your personal memory decay curves. Minimizes retrieval latency while shielding deep invariants from associative interference.
+      </p>
+</div>
+<!-- Action Toolbar -->
+<div class="flex flex-wrap items-center gap-space-sm shrink-0">
+<button class="px-space-md py-2.5 rounded-lg bg-primary-container hover:brightness-110 text-on-primary-container font-headline-sm text-headline-sm transition-all shadow-md flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-space-md" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+<span>Start Daily Spaced Sprint (25 Mins)</span>
+</button>
+<div class="relative inline-block text-left" id="bulkOptionsDropdown">
+<button class="px-space-md py-2.5 rounded-lg bg-surface-container hover:bg-surface-bright text-on-surface font-label-md text-label-md transition-colors flex items-center gap-space-xs shadow-sm" id="bulkMenuBtn">
+<span class="material-symbols-outlined text-space-md">calendar_clock</span>
+<span>Bulk Reschedule</span>
+<span class="material-symbols-outlined text-space-md">arrow_drop_down</span>
+</button>
+<div class="hidden absolute right-0 mt-1 w-56 rounded-xl bg-surface-container-high shadow-xl p-space-xs z-30 flex flex-col gap-0.5" id="bulkMenuContent">
+<button class="w-full text-left px-space-sm py-1.5 rounded-lg hover:bg-surface-bright text-on-surface font-body-sm text-body-sm flex items-center justify-between">
+<span>Shift all by +24h</span>
+<kbd class="font-code-inline text-code-inline text-outline">+1d</kbd>
+</button>
+<button class="w-full text-left px-space-sm py-1.5 rounded-lg hover:bg-surface-bright text-on-surface font-body-sm text-body-sm flex items-center justify-between">
+<span>Defer to Saturday Sprint</span>
+<kbd class="font-code-inline text-code-inline text-outline">Sat</kbd>
+</button>
+<button class="w-full text-left px-space-sm py-1.5 rounded-lg hover:bg-surface-bright text-on-surface font-body-sm text-body-sm flex items-center justify-between">
+<span>Evenly flatten queue over 7d</span>
+<span class="material-symbols-outlined text-xs text-primary">auto_fix_high</span>
+</button>
+</div>
+</div>
+<button class="px-space-md py-2.5 rounded-lg bg-surface-container hover:bg-surface-bright text-on-surface font-label-md text-label-md transition-colors flex items-center gap-space-xs shadow-sm" id="queueSettingsBtn">
+<span class="material-symbols-outlined text-space-md">settings_suggest</span>
+<span>Queue Settings (FSRS-4.5)</span>
+</button>
+<button class="p-2.5 rounded-lg bg-surface-container hover:bg-surface-bright text-on-surface-variant hover:text-on-surface transition-colors shadow-sm" title="Export Flashcard Deck">
+<span class="material-symbols-outlined text-space-md">download</span>
+</button>
+</div>
+</header>
+<!-- Metric Grid (High-Level Retention & Queue Health) -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md mb-space-xl">
+<!-- Metric 1: Total Due -->
+<div class="rounded-xl bg-surface-container p-space-lg shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Total Due Today</span>
+<span class="p-1.5 rounded-lg bg-primary-container/20 text-primary">
+<span class="material-symbols-outlined text-space-md">history_edu</span>
+</span>
+</div>
+<div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-display-lg text-display-lg text-on-surface font-bold tracking-tight">38</span>
+<span class="font-headline-sm text-headline-sm text-outline font-normal">Items</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-secondary">schedule</span>
+<span>Estimated session: <strong class="text-on-surface font-medium">24 mins</strong></span>
+</p>
+</div>
+<div class="w-full h-1 bg-surface-container-highest rounded-full mt-space-md overflow-hidden">
+<div class="h-full bg-primary-container rounded-full w-[65%]"></div>
+</div>
+</div>
+<!-- Metric 2: Predicted Retention Rate -->
+<div class="rounded-xl bg-surface-container p-space-lg shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Predicted Retention</span>
+<span class="p-1.5 rounded-lg bg-secondary-container/20 text-secondary">
+<span class="material-symbols-outlined text-space-md">insights</span>
+</span>
+</div>
+<div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-display-lg text-display-lg text-secondary font-bold tracking-tight">91.8%</span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">▲ +1.8%</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+          Target: <span class="font-code-inline text-code-inline text-on-surface">90.0%</span> • FSRS-4.5 optimized
+        </p>
+</div>
+<!-- Mini inline Sparkline SVG for 7-day retention trend -->
+<div class="w-full mt-space-md flex items-end justify-between pt-1">
+<svg class="w-full h-5 text-secondary" fill="none" viewbox="0 0 100 20">
+<path d="M0,15 Q15,16 30,12 T60,8 T80,10 T100,4" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+<path d="M0,15 Q15,16 30,12 T60,8 T80,10 T100,4 L100,20 L0,20 Z" fill="currentColor" fill-opacity="0.08"></path>
+</svg>
+</div>
+</div>
+<!-- Metric 3: Critical Decay Concepts -->
+<div class="rounded-xl bg-surface-container p-space-lg shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-md text-label-md text-error uppercase tracking-wider font-semibold">Vulnerable Decay</span>
+<span class="p-1.5 rounded-lg bg-error-container/30 text-error">
+<span class="material-symbols-outlined text-space-md">notification_important</span>
+</span>
+</div>
+<div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-display-lg text-display-lg text-error font-bold tracking-tight">5</span>
+<span class="font-headline-sm text-headline-sm text-error/80 font-normal">Concepts</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+          &lt;60% predicted retrievability drop
+        </p>
+</div>
+<div class="flex items-center gap-space-xs mt-space-md font-label-sm text-label-sm text-error">
+<span class="w-2 h-2 rounded-full bg-error animate-ping"></span>
+<span>Review needed prior to midnight</span>
+</div>
+</div>
+<!-- Metric 4: Consolidated Invariants -->
+<div class="rounded-xl bg-surface-container p-space-lg shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Consolidated Invariants</span>
+<span class="p-1.5 rounded-lg bg-surface-container-highest text-tertiary">
+<span class="material-symbols-outlined text-space-md">workspace_premium</span>
+</span>
+</div>
+<div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-display-lg text-display-lg text-on-surface font-bold tracking-tight">142</span>
+<span class="font-headline-sm text-headline-sm text-outline font-normal">Nodes</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+          Interval S &gt; 14 days • L2 Memory lock
+        </p>
+</div>
+<div class="flex items-center justify-between text-outline font-label-sm text-label-sm mt-space-md">
+<span>Stability index</span>
+<span class="font-code-inline text-code-inline text-secondary font-medium">S = 48.2 d</span>
+</div>
+</div>
+</section>
+<!-- Visual Decay Simulation Deck + Filters Layout -->
+<section class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg mb-space-xl">
+<!-- Left Main Column: Queue Listing & Filtering (8 cols) -->
+<div class="xl:col-span-8 flex flex-col gap-space-md">
+<!-- Filter Chips Bar -->
+<div class="flex items-center justify-between gap-space-sm flex-wrap p-space-xs rounded-xl bg-surface-container-low shadow-inner">
+<div class="flex items-center gap-space-xs flex-wrap" id="filterButtonGroup">
+<button class="filter-btn px-space-md py-1.5 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md transition-all shadow-sm" data-filter="all">
+            All Due (38)
+          </button>
+<button class="filter-btn px-space-md py-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant font-label-md text-label-md transition-all flex items-center gap-1.5" data-filter="critical">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+            Critical Decay (5)
+          </button>
+<button class="filter-btn px-space-md py-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant font-label-md text-label-md transition-all" data-filter="flashcard">
+            Flashcard Drill (24)
+          </button>
+<button class="filter-btn px-space-md py-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant font-label-md text-label-md transition-all" data-filter="socratic">
+            Socratic Proofs (8)
+          </button>
+<button class="filter-btn px-space-md py-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant font-label-md text-label-md transition-all" data-filter="concept">
+            Concept Nodes (6)
+          </button>
+</div>
+<div class="flex items-center gap-space-xs pr-space-xs">
+<button class="p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors" title="Sort by Urgency">
+<span class="material-symbols-outlined text-space-md">swap_vert</span>
+</button>
+<button class="p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors" title="Compact View">
+<span class="material-symbols-outlined text-space-md">view_agenda</span>
+</button>
+</div>
+</div>
+<!-- Revision Groups Deck -->
+<div class="flex flex-col gap-space-lg">
+<!-- Group 1: Urgent (Ebbinghaus Drop Imminent) -->
+<div class="flex flex-col gap-space-sm group-container" data-category="critical">
+<div class="flex items-center justify-between px-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-error animate-pulse"></span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">
+                Urgent: Ebbinghaus Drop Imminent (&lt;12 Hours)
+              </h2>
+</div>
+<span class="font-code-inline text-code-inline text-error font-medium px-2 py-0.5 rounded bg-error-container/20">3 Critical</span>
+</div>
+<!-- Card 1.1: Softmax Scaling Invariant -->
+<div class="rounded-xl bg-surface-container p-space-md shadow-sm hover:bg-surface-container-high transition-all flex flex-col md:flex-row md:items-center justify-between gap-space-md relative overflow-hidden group">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-error"></div>
+<div class="flex flex-col gap-1 min-w-0 flex-1 pl-space-xs">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="px-2 py-0.5 rounded bg-error-container/30 text-error font-label-sm text-label-sm font-semibold uppercase">Flashcard</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">CS-408: Distributed Deep Learning</span>
+<span class="text-outline">•</span>
+<span class="font-code-inline text-code-inline text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">timer</span> 45s
+                </span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-medium truncate">
+                Softmax Temperature Scaling &amp; Entropy Collapse Invariant
+              </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-xs text-primary">menu_book</span>
+<span>Source:</span>
+<a class="text-primary hover:underline font-code-inline text-code-inline" href="#">Vaswani et al. 2017 §3.2 (Scaled Dot-Product)</a>
+</p>
+</div>
+<div class="flex items-center gap-space-lg shrink-0 justify-between md:justify-end">
+<div class="flex flex-col text-right">
+<span class="font-label-sm text-label-sm text-error font-semibold flex items-center gap-1 justify-end">
+<span class="material-symbols-outlined text-sm">trending_down</span> R: 44% • Critical
+                </span>
+<span class="font-code-inline text-code-inline text-outline">Stability: 1.2d • S_target: 90%</span>
+</div>
+<!-- Contextual Action Buttons -->
+<div class="flex items-center gap-space-xs">
+<button class="px-space-md py-1.5 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md hover:brightness-110 transition-all flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-sm">play_circle</span>
+<span>Review</span>
+</button>
+<div class="relative group/menu">
+<button class="p-1.5 rounded-lg hover:bg-surface-bright text-outline hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-space-md">more_vert</span>
+</button>
+<div class="hidden group-hover/menu:flex absolute right-0 top-full mt-1 w-48 rounded-xl bg-surface-container-highest shadow-xl p-space-xs z-20 flex-col gap-0.5">
+<button class="w-full text-left px-space-sm py-1 rounded text-on-surface hover:bg-surface-bright font-label-sm text-label-sm">Postpone 1 Day</button>
+<button class="w-full text-left px-space-sm py-1 rounded text-on-surface hover:bg-surface-bright font-label-sm text-label-sm">Reschedule to Weekend</button>
+<button class="w-full text-left px-space-sm py-1 rounded text-secondary hover:bg-surface-bright font-label-sm text-label-sm">Mark Known / Elevate Stability</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 1.2: Two-Phase Commit Timeout Invariant -->
+<div class="rounded-xl bg-surface-container p-space-md shadow-sm hover:bg-surface-container-high transition-all flex flex-col md:flex-row md:items-center justify-between gap-space-md relative overflow-hidden group">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-error"></div>
+<div class="flex flex-col gap-1 min-w-0 flex-1 pl-space-xs">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="px-2 py-0.5 rounded bg-tertiary-container/30 text-tertiary font-label-sm text-label-sm font-semibold uppercase">Socratic Proof</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">CS-415: Consensus &amp; Fault Tolerance</span>
+<span class="text-outline">•</span>
+<span class="font-code-inline text-code-inline text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">timer</span> 3 mins
+                </span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-medium truncate">
+                Two-Phase Commit Timeout Invariant &amp; Blocking Partition States
+              </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-xs text-primary">menu_book</span>
+<span>Source:</span>
+<a class="text-primary hover:underline font-code-inline text-code-inline" href="#">Gray &amp; Lamport 2006 (Consensus on Paxos)</a>
+</p>
+</div>
+<div class="flex items-center gap-space-lg shrink-0 justify-between md:justify-end">
+<div class="flex flex-col text-right">
+<span class="font-label-sm text-label-sm text-error font-semibold flex items-center gap-1 justify-end">
+<span class="material-symbols-outlined text-sm">trending_down</span> R: 51% • Critical
+                </span>
+<span class="font-code-inline text-code-inline text-outline">Stability: 2.1d • Difficulty: 7.2</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-md py-1.5 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md hover:brightness-110 transition-all flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-sm">draw</span>
+<span>Solve Proof</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-surface-bright text-outline hover:text-on-surface transition-colors" title="Postpone">
+<span class="material-symbols-outlined text-space-md">update</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 1.3: B-Tree Balancing Proof -->
+<div class="rounded-xl bg-surface-container p-space-md shadow-sm hover:bg-surface-container-high transition-all flex flex-col md:flex-row md:items-center justify-between gap-space-md relative overflow-hidden group">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-error"></div>
+<div class="flex flex-col gap-1 min-w-0 flex-1 pl-space-xs">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="px-2 py-0.5 rounded bg-surface-variant text-on-surface-variant font-label-sm text-label-sm font-semibold uppercase">Concept Node</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">CS-302: Advanced Data Structures</span>
+<span class="text-outline">•</span>
+<span class="font-code-inline text-code-inline text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">timer</span> 2 mins
+                </span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-medium truncate">
+                B-Tree Balancing Proof: Split &amp; Merge Bound Derivations
+              </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-xs text-primary">menu_book</span>
+<span>Source:</span>
+<a class="text-primary hover:underline font-code-inline text-code-inline" href="#">Bayer &amp; McCreight 1972 §4</a>
+</p>
+</div>
+<div class="flex items-center gap-space-lg shrink-0 justify-between md:justify-end">
+<div class="flex flex-col text-right">
+<span class="font-label-sm text-label-sm text-error font-semibold flex items-center gap-1 justify-end">
+<span class="material-symbols-outlined text-sm">trending_down</span> R: 58% • Critical
+                </span>
+<span class="font-code-inline text-code-inline text-outline">Stability: 3.4d • Lapse: 2</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-md py-1.5 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md hover:brightness-110 transition-all flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-sm">play_circle</span>
+<span>Review</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-surface-bright text-outline hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-space-md">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Group 2: Standard Daily Cadence (Due Today) -->
+<div class="flex flex-col gap-space-sm group-container" data-category="standard">
+<div class="flex items-center justify-between px-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">
+                Standard Daily Cadence (Due Today)
+              </h2>
+</div>
+<span class="font-code-inline text-code-inline text-on-surface-variant px-2 py-0.5 rounded bg-surface-container">35 Pending</span>
+</div>
+<!-- Card 2.1: Multi-Head Projection Dimensions -->
+<div class="rounded-xl bg-surface-container p-space-md shadow-sm hover:bg-surface-container-high transition-all flex flex-col md:flex-row md:items-center justify-between gap-space-md relative overflow-hidden group">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary"></div>
+<div class="flex flex-col gap-1 min-w-0 flex-1 pl-space-xs">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="px-2 py-0.5 rounded bg-primary-container/20 text-primary font-label-sm text-label-sm font-semibold uppercase">Flashcard</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">CS-408: Distributed Deep Learning</span>
+<span class="text-outline">•</span>
+<span class="font-code-inline text-code-inline text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">timer</span> 30s
+                </span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-medium truncate">
+                Multi-Head Projection Dimensions: d_k and d_v Parameterization
+              </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-xs text-primary">menu_book</span>
+<span>Source:</span>
+<a class="text-primary hover:underline font-code-inline text-code-inline" href="#">Vaswani et al. 2017 §3.2.2</a>
+</p>
+</div>
+<div class="flex items-center gap-space-lg shrink-0 justify-between md:justify-end">
+<div class="flex flex-col text-right">
+<span class="font-label-sm text-label-sm text-secondary font-semibold flex items-center gap-1 justify-end">
+<span class="material-symbols-outlined text-sm">check_circle</span> R: 78% • Stable
+                </span>
+<span class="font-code-inline text-code-inline text-outline">Stability: 9.8d • Rep #4</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container-highest hover:bg-surface-bright text-on-surface font-label-md text-label-md transition-all flex items-center gap-1">
+<span>Start</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-surface-bright text-outline hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-space-md">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 2.2: RoPE Positional Rotation -->
+<div class="rounded-xl bg-surface-container p-space-md shadow-sm hover:bg-surface-container-high transition-all flex flex-col md:flex-row md:items-center justify-between gap-space-md relative overflow-hidden group">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary"></div>
+<div class="flex flex-col gap-1 min-w-0 flex-1 pl-space-xs">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="px-2 py-0.5 rounded bg-tertiary-container/30 text-tertiary font-label-sm text-label-sm font-semibold uppercase">Socratic Proof</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">CS-408: LLM Architecture</span>
+<span class="text-outline">•</span>
+<span class="font-code-inline text-code-inline text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">timer</span> 4 mins
+                </span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-medium truncate">
+                RoPE: Rotary Positional Embedding Orthogonal Matrix Preservation
+              </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-xs text-primary">menu_book</span>
+<span>Source:</span>
+<a class="text-primary hover:underline font-code-inline text-code-inline" href="#">Su et al. 2021 (RoFormer §2)</a>
+</p>
+</div>
+<div class="flex items-center gap-space-lg shrink-0 justify-between md:justify-end">
+<div class="flex flex-col text-right">
+<span class="font-label-sm text-label-sm text-secondary font-semibold flex items-center gap-1 justify-end">
+<span class="material-symbols-outlined text-sm">check_circle</span> R: 82% • Stable
+                </span>
+<span class="font-code-inline text-code-inline text-outline">Stability: 12.4d • Rep #5</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container-highest hover:bg-surface-bright text-on-surface font-label-md text-label-md transition-all flex items-center gap-1">
+<span>Start</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-surface-bright text-outline hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-space-md">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 2.3: Raft Leader Election Split Votes -->
+<div class="rounded-xl bg-surface-container p-space-md shadow-sm hover:bg-surface-container-high transition-all flex flex-col md:flex-row md:items-center justify-between gap-space-md relative overflow-hidden group">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary"></div>
+<div class="flex flex-col gap-1 min-w-0 flex-1 pl-space-xs">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="px-2 py-0.5 rounded bg-primary-container/20 text-primary font-label-sm text-label-sm font-semibold uppercase">Quiz Prompt</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">CS-415: Consensus Algorithms</span>
+<span class="text-outline">•</span>
+<span class="font-code-inline text-code-inline text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">timer</span> 1 min
+                </span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-medium truncate">
+                Raft Leader Election Split Vote Randomization Limits
+              </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-xs text-primary">menu_book</span>
+<span>Source:</span>
+<a class="text-primary hover:underline font-code-inline text-code-inline" href="#">Ongaro &amp; Ousterhout 2014 §5.2</a>
+</p>
+</div>
+<div class="flex items-center gap-space-lg shrink-0 justify-between md:justify-end">
+<div class="flex flex-col text-right">
+<span class="font-label-sm text-label-sm text-secondary font-semibold flex items-center gap-1 justify-end">
+<span class="material-symbols-outlined text-sm">check_circle</span> R: 85% • Healthy
+                </span>
+<span class="font-code-inline text-code-inline text-outline">Stability: 16.0d • Rep #6</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container-highest hover:bg-surface-bright text-on-surface font-label-md text-label-md transition-all flex items-center gap-1">
+<span>Start</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-surface-bright text-outline hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-space-md">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Group 3: Upcoming Tomorrow -->
+<div class="rounded-xl bg-surface-container-low p-space-md shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-outline">upcoming</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface-variant font-medium">
+                Upcoming Tomorrow (22 Items Scheduled)
+              </h2>
+</div>
+<button class="px-space-sm py-1 rounded-lg bg-surface-container hover:bg-surface-bright text-on-surface font-label-sm text-label-sm transition-colors flex items-center gap-1">
+<span>Preview List</span>
+<span class="material-symbols-outlined text-xs">expand_more</span>
+</button>
+</div>
+<div class="flex items-center gap-space-md mt-space-sm pt-space-xs text-outline font-body-sm text-body-sm">
+<span>Average stability: <strong class="text-on-surface">18.5 days</strong></span>
+<span>•</span>
+<span>Estimated load: <strong class="text-on-surface">16 mins</strong></span>
+<span>•</span>
+<span class="text-secondary">No critical drops anticipated</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Sidebar Column: Decay Physics & Visual Canvas (4 cols) -->
+<div class="xl:col-span-4 flex flex-col gap-space-md">
+<!-- Visual Card: Personalized Forgetting Curve (Inline SVG) -->
+<div class="rounded-xl bg-surface-container p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-space-md">show_chart</span>
+            Cognitive Decay Curve
+          </h3>
+<span class="font-code-inline text-code-inline text-secondary">FSRS-4.5</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Simulated retrievability <span class="font-code-inline text-code-inline">R(t) = (1 + Factor · t / S)^(-Power)</span> across your active nodes.
+        </p>
+<!-- Inline Decay Simulation SVG -->
+<div class="rounded-xl bg-surface-container-lowest p-space-md relative overflow-hidden">
+<svg class="w-full h-44 text-on-surface" viewbox="0 0 320 160">
+<!-- Grid Lines -->
+<line stroke="#222a3d" stroke-dasharray="2,2" x1="30" x2="300" y1="20" y2="20"></line>
+<line stroke="#222a3d" stroke-dasharray="2,2" x1="30" x2="300" y1="60" y2="60"></line>
+<line stroke="#222a3d" stroke-dasharray="2,2" x1="30" x2="300" y1="100" y2="100"></line>
+<line stroke="#464555" x1="30" x2="300" y1="140" y2="140"></line>
+<!-- Axis Labels -->
+<text fill="#918fa1" font-family="Inter" font-size="9" x="5" y="24">100%</text>
+<text fill="#918fa1" font-family="Inter" font-size="9" x="12" y="64">80%</text>
+<text fill="#918fa1" font-family="Inter" font-size="9" x="12" y="104">60%</text>
+<text fill="#918fa1" font-family="Inter" font-size="9" x="30" y="154">T=0</text>
+<text fill="#918fa1" font-family="Inter" font-size="9" x="155" y="154">+12h (Now)</text>
+<text fill="#918fa1" font-family="Inter" font-size="9" x="275" y="154">+48h</text>
+<!-- Threshold Danger Zone -->
+<rect fill="#93000a" fill-opacity="0.12" height="40" width="270" x="30" y="100"></rect>
+<!-- Retention Curve: Standard (Secondary) -->
+<path d="M30,20 C80,30 160,55 300,90" fill="none" stroke="#4edea3" stroke-width="2.5"></path>
+<!-- Retention Curve: Critical Decay Items (Error) -->
+<path d="M30,20 C60,45 110,85 160,112 C200,132 260,140 300,140" fill="none" stroke="#ffb4ab" stroke-dasharray="4,3" stroke-width="2"></path>
+<!-- Current Time Marker Point -->
+<line stroke="#635bff" stroke-dasharray="3,3" stroke-width="1.5" x1="160" x2="160" y1="15" y2="140"></line>
+<circle cx="160" cy="112" fill="#ffb4ab" r="4.5"></circle>
+<circle cx="160" cy="55" fill="#4edea3" r="4.5"></circle>
+</svg>
+<div class="flex items-center justify-between text-outline font-label-sm text-label-sm mt-space-xs pt-1">
+<span class="flex items-center gap-1"><span class="w-2 h-0.5 bg-secondary"></span> Standard (Due)</span>
+<span class="flex items-center gap-1"><span class="w-2 h-0.5 bg-error"></span> Urgent Collapse</span>
+<span class="flex items-center gap-1 text-primary"><span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span> Present Slice</span>
+</div>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-high flex flex-col gap-1">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface">Target Retention Equilibrium</span>
+<span class="font-code-inline text-code-inline text-secondary">0.900</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">
+            If you clear the 5 vulnerable concepts within 3 hours, retrievability increases by +7.4% across CS-408 clusters.
+          </span>
+</div>
+</div>
+<!-- Quick Session Breakdown Card -->
+<div class="rounded-xl bg-surface-container p-space-lg shadow-sm flex flex-col gap-space-md">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">
+          Sprint Composition
+        </h3>
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<span class="text-on-surface flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span> Flashcards
+            </span>
+<span class="font-code-inline text-code-inline text-on-surface-variant">24 items (12m)</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full w-[63%]"></div>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm mt-1">
+<span class="text-on-surface flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary-container"></span> Socratic Proofs
+            </span>
+<span class="font-code-inline text-code-inline text-on-surface-variant">8 items (8m)</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-container rounded-full w-[21%]"></div>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm mt-1">
+<span class="text-on-surface flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span> Concept Invariants
+            </span>
+<span class="font-code-inline text-code-inline text-on-surface-variant">6 items (4m)</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full w-[16%]"></div>
+</div>
+</div>
+<!-- Embedded Contextual Image Prompt to Richly Anchor Subject Context -->
+<div class="relative rounded-xl overflow-hidden mt-space-xs h-28 bg-surface-container-lowest">
+<img class="w-full h-full object-cover opacity-60 mix-blend-screen" data-alt="Close-up macro render of an abstract crystalline neural synaptic lattice, neon emerald and ultraviolet light glowing across delicate geometry, hyper-detailed render representing memory consolidation and deep biological neural weights in high tech dark aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDp6QiAC3Tmu0IwF4_ZVJnRxbQzkTezaJQQF7ZygtmvtqcsLGV6QriIqVFkH0vEt_69HOgPufuxqZeYm9rdJuhgyqxEHs3hmw-jZTtzN8yTeRUiVoOSRFSdr80vJQ6Jh07pbX95cFhh4r5jHsdJgLwQruFdK110FHMaGfCN3OLIFX5FfUPGnQA96I-5nLYvvrtg6Te7FyR4qMkAYT9QGLb4Gz6gFJ2ziWiQHcd-6Bs"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-surface-container/30 to-transparent p-space-sm flex flex-col justify-end">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-semibold">Local Neural Cache</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate">Synaptic Weights Verified • 0 Egress</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Dynamic Rescheduling & Workload Throttling Drawer / Settings Modal (Interactive Slide-over) -->
+<div class="fixed inset-0 bg-surface-container-lowest/80 backdrop-blur-sm z-50 hidden transition-opacity" id="settingsDrawerOverlay">
+<div class="fixed right-0 top-0 bottom-0 w-full max-w-md bg-surface-container-high p-space-lg shadow-2xl flex flex-col justify-between overflow-y-auto transform translate-x-full transition-transform duration-300 ease-out" id="settingsDrawerContent">
+<div class="flex flex-col gap-space-lg">
+<!-- Drawer Header -->
+<div class="flex items-center justify-between pb-space-sm border-b border-surface-variant">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-headline-sm">tune</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">FSRS-4.5 Engine Settings</h2>
+</div>
+<button class="p-1 rounded-lg hover:bg-surface-bright text-outline hover:text-on-surface transition-colors" id="closeDrawerBtn">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Control 1: Intelligent Workload Throttler -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface font-semibold" for="workloadLimit">Daily Card Limit</label>
+<span class="font-code-inline text-code-inline text-secondary font-bold px-2 py-0.5 rounded bg-surface-container" id="limitDisplay">45 cards/day</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Prevents cognitive overload and attention thrashing. Excess reviews roll automatically into tomorrow's buffer.
+          </p>
+<input class="w-full accent-primary-container cursor-pointer mt-space-xs" id="workloadLimit" max="100" min="15" type="range" value="45"/>
+<div class="flex justify-between font-label-sm text-label-sm text-outline">
+<span>15 (Light)</span>
+<span>45 (Optimal)</span>
+<span>100 (Intensive)</span>
+</div>
+</div>
+<!-- Control 2: Vacation Freeze Mode -->
+<div class="p-space-md rounded-xl bg-surface-container flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Holiday / Vacation Freeze</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Pause mathematical decay simulation</span>
+</div>
+<!-- Toggle Switch -->
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" id="freezeToggle" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+</div>
+<p class="font-label-sm text-label-sm text-outline">
+            Maintains weight matrices without penalizing predicted retrievability during travel or exam downtime.
+          </p>
+</div>
+<!-- Control 3: FSRS Parameter Tuning Preview -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-semibold">FSRS Parameter Tuning</span>
+<span class="font-code-inline text-code-inline text-tertiary">17 Weights (w_0..w_16)</span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container font-code-inline text-code-inline text-outline flex flex-col gap-1 overflow-x-auto">
+<div class="flex justify-between text-on-surface">
+<span>request_retention (R_t):</span>
+<span class="text-secondary font-bold">0.900</span>
+</div>
+<div class="flex justify-between">
+<span>maximum_interval (d):</span>
+<span class="text-on-surface">36,500</span>
+</div>
+<div class="flex justify-between">
+<span>w_0 (Initial S_again):</span>
+<span class="text-on-surface">0.4072</span>
+</div>
+<div class="flex justify-between">
+<span>w_1 (Initial S_hard):</span>
+<span class="text-on-surface">1.1824</span>
+</div>
+<div class="flex justify-between">
+<span>w_2 (Initial S_good):</span>
+<span class="text-on-surface">3.1262</span>
+</div>
+<div class="flex justify-between">
+<span>decay_constant:</span>
+<span class="text-on-surface">0.5</span>
+</div>
+</div>
+<button class="mt-space-xs text-left text-primary hover:underline font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">auto_awesome</span>
+<span>Run local gradient descent re-weighting</span>
+</button>
+</div>
+</div>
+<!-- Drawer Actions Footer -->
+<div class="pt-space-md border-t border-surface-variant flex items-center gap-space-sm">
+<button class="flex-1 py-2.5 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md hover:brightness-110 transition-all font-semibold text-center" id="saveDrawerBtn">
+          Apply &amp; Recompute Queue
+        </button>
+<button class="px-space-md py-2.5 rounded-lg bg-surface-container hover:bg-surface-bright text-on-surface font-label-md text-label-md transition-colors" id="cancelDrawerBtn">
+          Reset
+        </button>
+</div>
+</div>
+</div>
+<!-- Dynamic Feedback Banner for Demonstrations -->
+<div class="fixed bottom-6 right-6 z-50 hidden rounded-xl bg-surface-container-high px-space-md py- space-sm shadow-xl flex items-center gap-space-sm transition-all border border-secondary/20" id="toastNotification">
+<span class="material-symbols-outlined text-secondary">check_circle</span>
+<span class="font-body-sm text-body-sm text-on-surface" id="toastMessage">Workload profile updated.</span>
+</div>
+<!-- Footnote Specification -->
+<footer class="mt-space-xl pt-space-md text-center text-outline font-label-sm text-label-sm">
+    ResilientLearn AI • v2.5 Conceptual Design Specification • Retention curves computed deterministically via FSRS-4.5.
+  </footer>
+</div>
+<script>
+  // Simple client-side micro-interactions for drawer and filters
+  (function() {
+    const toggleBtn = document.getElementById('toggleDrawerBtn');
+    const settingsBtn = document.getElementById('queueSettingsBtn');
+    const closeBtn = document.getElementById('closeDrawerBtn');
+    const cancelBtn = document.getElementById('cancelDrawerBtn');
+    const saveBtn = document.getElementById('saveDrawerBtn');
+    const overlay = document.getElementById('settingsDrawerOverlay');
+    const drawer = document.getElementById('settingsDrawerContent');
+
+    const bulkMenuBtn = document.getElementById('bulkMenuBtn');
+    const bulkMenuContent = document.getElementById('bulkMenuContent');
+
+    const workloadLimit = document.getElementById('workloadLimit');
+    const limitDisplay = document.getElementById('limitDisplay');
+    const toast = document.getElementById('toastNotification');
+    const toastMsg = document.getElementById('toastMessage');
+
+    function openDrawer() {
+      overlay.classList.remove('hidden');
+      setTimeout(() => {
+        drawer.classList.remove('translate-x-full');
+      }, 10);
+    }
+
+    function closeDrawer() {
+      drawer.classList.add('translate-x-full');
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+      }, 300);
+    }
+
+    function showToast(text) {
+      if (toastMsg) toastMsg.textContent = text;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3200);
+    }
+
+    if (toggleBtn) toggleBtn.addEventListener('click', openDrawer);
+    if (settingsBtn) settingsBtn.addEventListener('click', openDrawer);
+    if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+    if (cancelBtn) cancelBtn.addEventListener('click', closeDrawer);
+
+    if (saveBtn) {
+      saveBtn.addEventListener('click', () => {
+        closeDrawer();
+        showToast('FSRS-4.5 queue parameters applied locally.');
+      });
+    }
+
+    if (workloadLimit && limitDisplay) {
+      workloadLimit.addEventListener('input', (e) => {
+        limitDisplay.textContent = e.target.value + ' cards/day';
+      });
+    }
+
+    if (bulkMenuBtn && bulkMenuContent) {
+      bulkMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        bulkMenuContent.classList.toggle('hidden');
+      });
+      document.addEventListener('click', () => {
+        if (!bulkMenuContent.classList.contains('hidden')) {
+          bulkMenuContent.classList.add('hidden');
+        }
+      });
+    }
+
+    // Filter Chips Interactive Toggle
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const groupContainers = document.querySelectorAll('.group-container');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-primary-container', 'text-on-primary-container');
+          b.classList.add('text-on-surface-variant');
+        });
+        btn.classList.add('bg-primary-container', 'text-on-primary-container');
+        btn.classList.remove('text-on-surface-variant');
+
+        const filter = btn.dataset.filter;
+        if (filter === 'critical') {
+          groupContainers.forEach(g => {
+            if (g.dataset.category !== 'critical') {
+              g.classList.add('hidden');
+            } else {
+              g.classList.remove('hidden');
+            }
+          });
+        } else {
+          groupContainers.forEach(g => g.classList.remove('hidden'));
+        }
+      });
+    });
+  })();
+</script></main><footer class="w-full py-space-sm px-space-lg bg-surface-container-lowest text-outline text-center font-label-sm text-label-sm">ResilientLearn AI • Local Model: Phi-3-Mini / Llama-3.2-3B • v2.5 Concept Shell • All telemetry illustrative.</footer></div></body></html>

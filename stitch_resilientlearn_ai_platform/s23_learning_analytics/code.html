@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-background":"#dae2fd","background":"#0b1326","primary-container":"#635bff","inverse-primary":"#4c42e9","on-tertiary":"#002e6a","on-surface-variant":"#c7c4d8","tertiary-fixed-dim":"#adc6ff","inverse-on-surface":"#283044","secondary-fixed-dim":"#4edea3","secondary":"#4edea3","surface-dim":"#0b1326","surface-container":"#171f33","tertiary-fixed":"#d8e2ff","on-secondary":"#003824","on-tertiary-fixed":"#001a42","tertiary-container":"#1f70e3","secondary-fixed":"#6ffbbe","primary-fixed-dim":"#c3c0ff","on-error-container":"#ffdad6","surface-bright":"#31394d","surface-tint":"#c3c0ff","primary":"#c3c0ff","surface-container-lowest":"#060e20","secondary-container":"#00a572","error-container":"#93000a","on-secondary-fixed-variant":"#005236","outline-variant":"#464555","on-primary-fixed-variant":"#321ed2","on-primary-fixed":"#0f0069","on-tertiary-fixed-variant":"#004395","surface-container-low":"#131b2e","tertiary":"#adc6ff","on-tertiary-container":"#fdfbff","on-secondary-container":"#00311f","error":"#ffb4ab","inverse-surface":"#dae2fd","on-error":"#690005","surface-container-high":"#222a3d","on-surface":"#dae2fd","on-primary-container":"#fefaff","surface":"#0b1326","on-secondary-fixed":"#002113","surface-container-highest":"#2d3449","primary-fixed":"#e2dfff","outline":"#918fa1","on-primary":"#1d00a5","surface-variant":"#2d3449"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"gutter-desktop":"1.5rem","margin":"1rem","margin-desktop":"2rem","space-xs":"0.25rem","space-2xl":"3rem","gutter":"1rem","space-xl":"2rem","space-lg":"1.5rem","space-sm":"0.5rem","margin-tablet":"1.5rem","space-md":"1rem"},fontFamily:{"display-lg-mobile":["Plus Jakarta Sans"],"code-inline":["Inter"],"headline-sm":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"body-sm":["Inter"],"label-md":["Inter"],"headline-lg-mobile":["Plus Jakarta Sans"],"display-lg":["Plus Jakarta Sans"],"label-sm":["Inter"],"body-lg":["Inter"],"body-md":["Inter"],"headline-lg":["Plus Jakarta Sans"]},fontSize:{"display-lg-mobile":["32px",{"lineHeight":"40px","fontWeight":"700"}],"code-inline":["12px",{"lineHeight":"16px","fontWeight":"500"}],"headline-sm":["18px",{"lineHeight":"26px","fontWeight":"600"}],"headline-md":["24px",{"lineHeight":"32px","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"label-md":["13px",{"lineHeight":"18px","fontWeight":"500"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","fontWeight":"600"}],"display-lg":["48px",{"lineHeight":"56px","fontWeight":"700"}],"label-sm":["11px",{"lineHeight":"16px","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"26px","fontWeight":"400"}],"body-md":["14px",{"lineHeight":"22px","fontWeight":"400"}],"headline-lg":["32px",{"lineHeight":"40px","fontWeight":"600"}]}}}}</script></head><body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen selection:bg-primary-container selection:text-on-primary-container"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col overflow-y-auto"><div class="h-16 px-space-md flex items-center justify-between gap-space-sm bg-surface-container sticky top-0 z-10"><div class="flex items-center gap-space-sm min-w-0"><img alt="ResilientLearn AI Brand Mark" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCk1SfqNXogjy6SEwCw_RvIzm-OG4SkP3vjw-tCUVwcQI3rJeWZh46ClsatbJ1d6RzRP-QddxF6UZwIlicKsAtHwWQ4qh7f7lnuPYoOQ6we1bZyD3DLBGf3JBhuD-5w4hdAS574ugjkzhLCYqd7DK7Zsxuq3Tx6z7_eCINbKo03GAc--LNKsDWu3ubc64tPsqlGLOpvEPcJyUFnMDtkH4dwx2itUcCq4MGWNBw21DXD"/><div class="flex flex-col min-w-0"><span class="font-headline-sm text-headline-sm text-on-surface truncate">ResilientLearn</span><span class="font-label-sm text-label-sm text-secondary truncate">v2.5 Roadmap • Edge AI</span></div></div><button aria-label="Collapse navigation" class="p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-space-md">keyboard_double_arrow_left</span></button></div><div class="px-space-md pt-space-sm pb-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline px-space-sm">Learning Workspace</span></div><nav class="flex flex-col gap-space-xs px-space-sm" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm"><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="dashboard" href="#">Dashboard</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="mindmap" href="#">Visual Mind Map</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="planner" href="#">Adaptive Study Planner</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="revision-queue" href="#">Smart Revision Queue</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="focus" href="#">Focus Study Mode</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="source-library" href="#">Source Library</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="interactive-ai-tutor" href="#">Interactive AI Tutor</a></nav><div class="px-space-md pt-space-md pb-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline px-space-sm">Assessment &amp; Evaluation</span></div><nav class="flex flex-col gap-space-xs px-space-sm" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm"><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="mock-exam" href="#">Mock Examination</a></nav><div class="px-space-md pt-space-md pb-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline px-space-sm">Analytics &amp; Mastery</span></div><nav class="flex flex-col gap-space-xs px-space-sm" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm"><a aria-current="page" class="px-space-md py-space-sm rounded-lg transition-all bg-primary-container text-on-primary-container font-headline-sm" data-path="analytics" href="#">Learning Analytics</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="knowledge-dna" href="#">Knowledge DNA &amp; Mastery</a></nav><div class="px-space-md pt-space-md pb-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline px-space-sm">System &amp; Infrastructure</span></div><nav class="flex flex-col gap-space-xs px-space-sm pb-space-sm" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm"><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="offline-center" href="#">Offline Learning Center</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="settings" href="#">Settings &amp; Privacy</a></nav></div><div class="p-space-md m-space-sm rounded-xl bg-surface-container flex flex-col gap-space-xs"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-on-surface-variant">Local NPU Cache</span><span class="font-code-inline text-code-inline text-secondary">4.2 GB / 8 GB</span></div><div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden"><div class="h-full bg-secondary rounded-full w-[52%]"></div></div><div class="flex items-center gap-space-xs pt-space-xs"><span class="w-2 h-2 rounded-full bg-secondary"></span><span class="font-label-sm text-label-sm text-on-surface-variant">Zero-Egress Execution Active</span></div></div></aside><div class="pl-72 flex flex-col min-h-screen"><header class="fixed top-0 left-72 right-0 z-40 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 w-full px-space-lg flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md flex-1 max-w-xl"><div class="flex items-center w-full gap-space-sm px-space-md py-space-xs rounded-lg bg-surface-container-low text-on-surface-variant focus-within:bg-surface-container"><span class="material-symbols-outlined text-space-md">search</span><span class="font-body-sm text-body-sm flex-1 truncate text-outline">Search sources, concepts, commands... ⌘K</span><kbd class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-code-inline text-code-inline">⌘K</kbd></div></div><div class="flex items-center gap-space-md"><div class="hidden md:flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-primary-container/20 text-primary border border-primary-container/40"><span class="material-symbols-outlined text-space-md text-primary">auto_awesome</span><span class="font-label-sm text-label-sm font-semibold">Future-Release Prototype • Illustrative v2.5 Concept</span></div><div class="hidden xl:flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container-low"><span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface-variant">Hybrid Mode: Online <span class="text-secondary font-code-inline">(Local AI: 14ms | Cloud Sync)</span></span></div><div class="flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container"><span class="material-symbols-outlined text-space-md text-secondary">shield</span><span class="font-label-sm text-label-sm text-on-surface">Device AI Locked</span></div><div class="flex items-center gap-space-sm pl-space-xs"><div class="flex flex-col text-right hidden lg:flex"><span class="font-label-md text-label-md text-on-surface font-semibold">Alex Rivera</span><span class="font-label-sm text-label-sm text-on-surface-variant">CS &amp; Machine Learning</span></div><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhtoiDh1prBteVugHhJ2xoueCwNJuIdFRAH1sL7jfDqyWbnPmq1j43ki5jTlhAEZDqZyvLj94JclQsVlN3RlzOmn1wlHTzvuTKx7VDUAamNQ0ga-2Nbjx9gydylWMjvLEc75t_xLSraf4a81tNpcUyOJZ-_JjTnIl9EAoZmVBNNDNW4w2TCzPVDa1LLnNCuSmKREa83fyKVmH7Dxo6wt1tfvkTImSdSlJqN7BMceY"/></div></div></div></header><main class="w-full pt-16 flex-1 bg-surface px-space-lg"><div class="flex flex-col w-full pb-space-2xl gap-space-lg">
+<!-- Top Concept Banner -->
+<div class="relative overflow-hidden rounded-xl bg-gradient-to-r from-primary-container via-surface-container-high to-surface-container-low p-space-md shadow-md">
+<div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-secondary/10 blur-2xl pointer-events-none"></div>
+<div class="flex flex-wrap items-center justify-between gap-space-sm relative z-10">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="flex h-7 w-7 items-center justify-center rounded-lg bg-secondary text-on-secondary shadow-sm">
+<span class="material-symbols-outlined text-space-md" style="font-variation-settings: 'FILL' 1;">analytics</span>
+</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-semibold">Future-Release Concept (v2.5)</span>
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">Verified Epistemic Progress &amp; Cross-Subject Telemetry Hub</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs bg-surface-container-lowest/80 px-space-md py-1.5 rounded-full">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-code-inline text-code-inline text-secondary">Local OPFS SQLite-VSS Engine • 100% Cryptographic Verification</span>
+</div>
+</div>
+</div>
+<!-- Header & Control Bar -->
+<header class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs text-outline font-label-sm text-label-sm">
+<span>Analytics &amp; Mastery</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span>Performance Reports</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary font-semibold">Cross-Subject Intelligence</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">S23 — Learning Analytics: Cognitive Progress &amp; Mastery Telemetry</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">
+        High-fidelity diagnostic telemetry computed strictly on device from your active mathematical drills, grounded code synthesis, and formal proofs.
+      </p>
+</div>
+<!-- Quick Action Controls -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<!-- Time Range Selector -->
+<div class="flex items-center p-1 rounded-xl bg-surface-container-low shadow-sm">
+<button class="px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" onclick="setActiveTime(this)">Last 7 Days</button>
+<button class="px-space-sm py-1.5 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md shadow-sm transition-all" onclick="setActiveTime(this)">Last 30 Days</button>
+<button class="px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" onclick="setActiveTime(this)">Semester Fall 2025</button>
+<button class="px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" onclick="setActiveTime(this)">All Time</button>
+</div>
+<button class="flex items-center gap-space-xs px-space-md py-2 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-all shadow-sm">
+<span class="material-symbols-outlined text-space-md">compare_arrows</span>
+<span>Compare Subjects</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md py-2 rounded-xl bg-primary-container hover:brightness-105 text-on-primary-container font-label-md text-label-md shadow-sm transition-all">
+<span class="material-symbols-outlined text-space-md">verified_user</span>
+<span>Download Verified Report (PDF/CSV)</span>
+</button>
+</div>
+</header>
+<!-- Epistemic Integrity Badge / Disclaimer -->
+<div class="flex items-start gap-space-md p-space-md rounded-xl bg-surface-container-low shadow-sm">
+<span class="material-symbols-outlined text-secondary text-2xl flex-shrink-0 mt-0.5" style="font-variation-settings: 'FILL' 1;">gavel</span>
+<div class="flex flex-col gap-0.5">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">Epistemic Integrity Commitment</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary/15 text-secondary font-code-inline text-code-inline">Zero Speculation</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+        All mastery figures and metrics reflect verified assessments, flashcard recall, and grounded proofs. Zero fabricated or speculative psychological indicators. Data calculations are deterministic and audited against local hash trees.
+      </p>
+</div>
+</div>
+<!-- 4 Major Analytical Panels (Bento Grid) -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-md">
+<!-- PANEL A: Cross-Subject Mastery Comparison -->
+<div class="xl:col-span-6 flex flex-col justify-between rounded-xl bg-surface-container p-space-lg shadow-sm gap-space-lg">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="p-2 rounded-lg bg-surface-container-high text-primary">
+<span class="material-symbols-outlined">stacked_bar_chart</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Cross-Subject Mastery Comparison</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Formal proof completion &amp; rigorous concept validation</p>
+</div>
+</div>
+<span class="px-space-sm py-1 rounded-full bg-surface-container-highest text-on-surface-variant font-code-inline text-code-inline">3 Subjects Active</span>
+</div>
+<!-- Subject Comparison Metrics -->
+<div class="flex flex-col gap-space-md">
+<!-- CS-408 Artificial Intelligence -->
+<div class="flex flex-col gap-space-xs p-space-sm rounded-lg bg-surface-container-low">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">CS-408 Artificial Intelligence</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="font-code-inline text-code-inline text-on-surface-variant">38 / 45 Concepts</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold">84%</span>
+</div>
+</div>
+<!-- Stacked Bar for Depth -->
+<div class="h-3 w-full rounded-full bg-surface-container-highest overflow-hidden flex">
+<div class="h-full bg-secondary" style="width: 50%" title="Foundational: 100%"></div>
+<div class="h-full bg-primary-container" style="width: 25%" title="Rigorous / Graduate: 78%"></div>
+<div class="h-full bg-tertiary-container" style="width: 9%" title="Research Frontier: 40%"></div>
+</div>
+<div class="flex items-center justify-between text-[11px] font-code-inline text-outline pt-0.5">
+<span>Foundational: 100%</span>
+<span>Rigorous/Grad: 78%</span>
+<span>Research Frontier: 40%</span>
+</div>
+</div>
+<!-- CS-452 Distributed Systems -->
+<div class="flex flex-col gap-space-xs p-space-sm rounded-lg bg-surface-container-low">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-container"></span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">CS-452 Distributed Systems</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="font-code-inline text-code-inline text-on-surface-variant">24 / 39 Concepts</span>
+<span class="font-headline-sm text-headline-sm text-secondary font-bold">62%</span>
+</div>
+</div>
+<div class="h-3 w-full rounded-full bg-surface-container-highest overflow-hidden flex">
+<div class="h-full bg-secondary" style="width: 40%" title="Foundational: 88%"></div>
+<div class="h-full bg-primary-container" style="width: 17%" title="Rigorous / Graduate: 51%"></div>
+<div class="h-full bg-tertiary-container" style="width: 5%" title="Research Frontier: 22%"></div>
+</div>
+<div class="flex items-center justify-between text-[11px] font-code-inline text-outline pt-0.5">
+<span>Foundational: 88%</span>
+<span>Rigorous/Grad: 51%</span>
+<span>Research Frontier: 22%</span>
+</div>
+</div>
+<!-- CS-301 Advanced Algorithms -->
+<div class="flex flex-col gap-space-xs p-space-sm rounded-lg bg-surface-container-low">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">CS-301 Advanced Algorithms</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="font-code-inline text-code-inline text-on-surface-variant">49 / 54 Concepts</span>
+<span class="font-headline-sm text-headline-sm text-tertiary font-bold">91%</span>
+</div>
+</div>
+<div class="h-3 w-full rounded-full bg-surface-container-highest overflow-hidden flex">
+<div class="h-full bg-secondary" style="width: 48%" title="Foundational: 100%"></div>
+<div class="h-full bg-primary-container" style="width: 32%" title="Rigorous / Graduate: 92%"></div>
+<div class="h-full bg-tertiary-container" style="width: 11%" title="Research Frontier: 74%"></div>
+</div>
+<div class="flex items-center justify-between text-[11px] font-code-inline text-outline pt-0.5">
+<span>Foundational: 100%</span>
+<span>Rigorous/Grad: 92%</span>
+<span>Research Frontier: 74%</span>
+</div>
+</div>
+</div>
+<!-- Depth Legend -->
+<div class="flex items-center justify-around p-space-sm rounded-lg bg-surface-container-high/60">
+<div class="flex items-center gap-space-xs">
+<span class="w-3 h-3 rounded-sm bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-on-surface">Foundational (Prereq &amp; Base)</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="w-3 h-3 rounded-sm bg-primary-container"></span>
+<span class="font-label-sm text-label-sm text-on-surface">Rigorous / Graduate Core</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="w-3 h-3 rounded-sm bg-tertiary-container"></span>
+<span class="font-label-sm text-label-sm text-on-surface">Research Frontier Proofs</span>
+</div>
+</div>
+</div>
+<!-- PANEL B: Empirical Study Time & Focus Allocation -->
+<div class="xl:col-span-6 flex flex-col justify-between rounded-xl bg-surface-container p-space-lg shadow-sm gap-space-lg">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="p-2 rounded-lg bg-surface-container-high text-secondary">
+<span class="material-symbols-outlined">timer</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Empirical Study Time &amp; Focus Allocation</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Validated runtime on active computational tasks</p>
+</div>
+</div>
+<div class="flex flex-col text-right">
+<span class="font-display-lg text-display-lg-mobile text-secondary font-bold leading-none">48.5h</span>
+<span class="font-label-sm text-label-sm text-outline">Total Month Duration</span>
+</div>
+</div>
+<!-- Donut / Progress Breakdown Representation -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-md items-center">
+<!-- SVG Donut Chart -->
+<div class="md:col-span-5 flex items-center justify-center relative">
+<svg class="w-40 h-40 transform -rotate-90" viewbox="0 0 100 100">
+<!-- Background circle -->
+<circle class="text-surface-container-highest" cx="50" cy="50" fill="transparent" r="40" stroke="currentColor" stroke-width="12"></circle>
+<!-- Active Recall: 38% = 95.5 / 251.2 -->
+<circle class="text-primary-container" cx="50" cy="50" fill="transparent" r="40" stroke="currentColor" stroke-dasharray="251.2" stroke-dashoffset="0" stroke-width="12"></circle>
+<!-- Socratic Proofs: 32% = 80.4 / 251.2 -->
+<circle class="text-secondary" cx="50" cy="50" fill="transparent" r="40" stroke="currentColor" stroke-dasharray="251.2" stroke-dashoffset="95.5" stroke-width="12"></circle>
+<!-- Reading & Synthesis: 18% = 45.2 / 251.2 -->
+<circle class="text-tertiary-container" cx="50" cy="50" fill="transparent" r="40" stroke="currentColor" stroke-dasharray="251.2" stroke-dashoffset="175.9" stroke-width="12"></circle>
+<!-- Mock Quizzes: 12% = 30.1 / 251.2 -->
+<circle class="text-secondary-container" cx="50" cy="50" fill="transparent" r="40" stroke="currentColor" stroke-dasharray="251.2" stroke-dashoffset="221.1" stroke-width="12"></circle>
+</svg>
+<div class="absolute flex flex-col items-center justify-center pointer-events-none">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">1,820</span>
+<span class="font-label-sm text-label-sm text-outline">Minutes</span>
+</div>
+</div>
+<!-- Categorized Legend -->
+<div class="md:col-span-7 flex flex-col gap-space-xs">
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low">
+<div class="flex items-center gap-space-xs">
+<span class="w-3 h-3 rounded-full bg-primary-container"></span>
+<span class="font-label-md text-label-md text-on-surface">Active Recall &amp; Flashcards</span>
+</div>
+<span class="font-code-inline text-code-inline text-on-surface font-bold">38% (18.4h)</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low">
+<div class="flex items-center gap-space-xs">
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+<span class="font-label-md text-label-md text-on-surface">Socratic Guided Proofs</span>
+</div>
+<span class="font-code-inline text-code-inline text-on-surface font-bold">32% (15.5h)</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low">
+<div class="flex items-center gap-space-xs">
+<span class="w-3 h-3 rounded-full bg-tertiary-container"></span>
+<span class="font-label-md text-label-md text-on-surface">Doc Reading &amp; Synthesis</span>
+</div>
+<span class="font-code-inline text-code-inline text-on-surface font-bold">18% (8.7h)</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low">
+<div class="flex items-center gap-space-xs">
+<span class="w-3 h-3 rounded-full bg-secondary-container"></span>
+<span class="font-label-md text-label-md text-on-surface">Mock Quizzes &amp; Diagnostics</span>
+</div>
+<span class="font-code-inline text-code-inline text-on-surface font-bold">12% (5.9h)</span>
+</div>
+</div>
+</div>
+<!-- Weekly Cadence Mini-Graph -->
+<div class="flex flex-col gap-space-xs pt-space-xs">
+<div class="flex items-center justify-between text-outline font-label-sm text-label-sm">
+<span>Weekly Learning Cadence (Streak: 18 consecutive active days)</span>
+<span class="text-secondary font-code-inline">Avg: 2.1h / day</span>
+</div>
+<div class="flex items-end justify-between h-14 bg-surface-container-low p-space-xs rounded-lg gap-1.5">
+<div class="flex-1 flex flex-col items-center gap-1 h-full justify-end" title="Mon: 2.4h">
+<div class="w-full bg-primary-container rounded-t-sm" style="height: 65%;"></div>
+<span class="text-[10px] font-code-inline text-outline">M</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1 h-full justify-end" title="Tue: 3.1h">
+<div class="w-full bg-primary-container rounded-t-sm" style="height: 85%;"></div>
+<span class="text-[10px] font-code-inline text-outline">T</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1 h-full justify-end" title="Wed: 1.8h">
+<div class="w-full bg-primary-container rounded-t-sm" style="height: 50%;"></div>
+<span class="text-[10px] font-code-inline text-outline">W</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1 h-full justify-end" title="Thu: 4.0h">
+<div class="w-full bg-secondary rounded-t-sm" style="height: 100%;"></div>
+<span class="text-[10px] font-code-inline text-secondary font-bold">T</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1 h-full justify-end" title="Fri: 2.7h">
+<div class="w-full bg-primary-container rounded-t-sm" style="height: 72%;"></div>
+<span class="text-[10px] font-code-inline text-outline">F</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1 h-full justify-end" title="Sat: 3.5h">
+<div class="w-full bg-primary-container rounded-t-sm" style="height: 90%;"></div>
+<span class="text-[10px] font-code-inline text-outline">S</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1 h-full justify-end" title="Sun: 1.2h">
+<div class="w-full bg-primary-container rounded-t-sm" style="height: 35%;"></div>
+<span class="text-[10px] font-code-inline text-outline">S</span>
+</div>
+</div>
+</div>
+</div>
+<!-- PANEL C: Assessment Accuracy & Mastery Trendlines -->
+<div class="xl:col-span-7 flex flex-col justify-between rounded-xl bg-surface-container p-space-lg shadow-sm gap-space-md">
+<div class="flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="p-2 rounded-lg bg-surface-container-high text-tertiary">
+<span class="material-symbols-outlined">trending_up</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Assessment Accuracy &amp; Mastery Trendlines</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Past 30 Days longitudinal tracking</p>
+</div>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="w-3 h-1 bg-outline rounded-full"></span>
+<span class="font-label-sm text-label-sm text-outline">First-Attempt (81.4%)</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="w-3 h-1 bg-secondary rounded-full"></span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Retest Consolidation (96.2%)</span>
+</div>
+</div>
+</div>
+<!-- Trendline Chart (SVG) -->
+<div class="relative w-full h-48 bg-surface-container-low rounded-xl p-space-sm flex flex-col justify-end">
+<!-- SVG Grid & Lines -->
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 500 150">
+<defs>
+<lineargradient id="consolidationGlow" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#4edea3" stop-opacity="0.25"></stop>
+<stop offset="100%" stop-color="#4edea3" stop-opacity="0.0"></stop>
+</lineargradient>
+</defs>
+<!-- Horizontal Grid Lines -->
+<line class="text-surface-container-highest" stroke="currentColor" stroke-dasharray="4 4" stroke-width="1" x1="0" x2="500" y1="30" y2="30"></line>
+<line class="text-surface-container-highest" stroke="currentColor" stroke-dasharray="4 4" stroke-width="1" x1="0" x2="500" y1="75" y2="75"></line>
+<line class="text-surface-container-highest" stroke="currentColor" stroke-dasharray="4 4" stroke-width="1" x1="0" x2="500" y1="120" y2="120"></line>
+<!-- Area under Retest Consolidation -->
+<polygon fill="url(#consolidationGlow)" points="0,150 0,60 50,55 100,50 150,45 200,38 250,30 300,28 350,22 400,18 450,15 500,12 500,150"></polygon>
+<!-- Line 1: First-Attempt Accuracy (Grey/Outline) -->
+<path d="M0,90 Q50,85 100,82 T200,80 T300,75 T400,68 T500,60" fill="none" stroke="#918fa1" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- Line 2: Retest Consolidation Accuracy (Secondary/Emerald) -->
+<path d="M0,60 Q50,55 100,50 T200,38 T300,28 T400,18 T500,12" fill="none" stroke="#4edea3" stroke-linecap="round" stroke-width="3"></path>
+<!-- Nodes for Key Milestones -->
+<circle class="animate-pulse" cx="200" cy="38" fill="#4edea3" r="4"></circle>
+<circle cx="400" cy="18" fill="#4edea3" r="4"></circle>
+<circle cx="500" cy="12" fill="#4edea3" r="5"></circle>
+</svg>
+<!-- X-Axis Labels -->
+<div class="flex items-center justify-between pt-1 px-1 font-code-inline text-outline text-[11px]">
+<span>Day 1 (Oct 28)</span>
+<span>Day 10 (Nov 07)</span>
+<span>Day 20 (Nov 17)</span>
+<span>Day 30 (Today)</span>
+</div>
+</div>
+<!-- Velocity & Stat Badges -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-sm">
+<div class="flex flex-col p-space-sm rounded-lg bg-surface-container-low">
+<span class="font-label-sm text-label-sm text-outline">Mastery Velocity</span>
+<span class="font-headline-sm text-headline-sm text-secondary font-bold">+1.4</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Concepts / active study day</span>
+</div>
+<div class="flex flex-col p-space-sm rounded-lg bg-surface-container-low">
+<span class="font-label-sm text-label-sm text-outline">Delta vs Prior 30d</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold">+14.8%</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">First-attempt stability</span>
+</div>
+<div class="flex flex-col p-space-sm rounded-lg bg-surface-container-low">
+<span class="font-label-sm text-label-sm text-outline">Interleaved Retention</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">94.1%</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">At 14-day recall intervals</span>
+</div>
+</div>
+</div>
+<!-- PANEL D: Actionable AI Curriculum Recommendations -->
+<div class="xl:col-span-5 flex flex-col justify-between rounded-xl bg-surface-container p-space-lg shadow-sm gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="p-2 rounded-lg bg-surface-container-high text-primary-container">
+<span class="material-symbols-outlined">auto_fix_high</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Actionable AI Curriculum Guidance</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Synthesized from local error surface topologies</p>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-primary/10 text-primary font-label-sm text-label-sm font-semibold">Priority Ranked</span>
+</div>
+<!-- Recommendation Cards List -->
+<div class="flex flex-col gap-space-sm">
+<!-- Rec 1 -->
+<div class="flex items-start gap-space-sm p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container-high/80 transition-all cursor-pointer group">
+<span class="flex h-6 w-6 items-center justify-center rounded-full bg-error-container text-error font-code-inline text-code-inline font-bold mt-0.5 flex-shrink-0">
+            1
+          </span>
+<div class="flex flex-col gap-1 min-w-0 flex-1">
+<div class="flex items-center justify-between gap-space-xs">
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider text-error">High Urgency • Midterm Risk</span>
+<span class="font-code-inline text-code-inline text-outline">CS-452</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface group-hover:text-primary transition-colors">
+              Remediate CS-452 Distributed Systems <strong class="font-semibold text-error">Paxos Invariants</strong> prior to Midterm (Mastery gap: -23% vs cohort target).
+            </p>
+<div class="flex items-center gap-space-sm pt-1">
+<span class="text-xs text-secondary flex items-center gap-0.5 font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">bolt</span> Launch Drill (12 min)
+              </span>
+</div>
+</div>
+</div>
+<!-- Rec 2 -->
+<div class="flex items-start gap-space-sm p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container-high/80 transition-all cursor-pointer group">
+<span class="flex h-6 w-6 items-center justify-center rounded-full bg-primary-container text-on-primary-container font-code-inline text-code-inline font-bold mt-0.5 flex-shrink-0">
+            2
+          </span>
+<div class="flex flex-col gap-1 min-w-0 flex-1">
+<div class="flex items-center justify-between gap-space-xs">
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider text-primary">Drill Prerequisite</span>
+<span class="font-code-inline text-code-inline text-outline">CS-408</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface group-hover:text-primary transition-colors">
+              Reinforce <strong class="font-semibold text-primary">Softmax Temperature Invariant</strong> in CS-408 before Thursday's Section 2 drill.
+            </p>
+<div class="flex items-center gap-space-sm pt-1">
+<span class="text-xs text-primary flex items-center gap-0.5 font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">play_circle</span> Review Mathematical Derivation
+              </span>
+</div>
+</div>
+</div>
+<!-- Rec 3 -->
+<div class="flex items-start gap-space-sm p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container-high/80 transition-all cursor-pointer group">
+<span class="flex h-6 w-6 items-center justify-center rounded-full bg-surface-container-highest text-on-surface-variant font-code-inline text-code-inline font-bold mt-0.5 flex-shrink-0">
+            3
+          </span>
+<div class="flex flex-col gap-1 min-w-0 flex-1">
+<div class="flex items-center justify-between gap-space-xs">
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider text-secondary">Tier Elevation</span>
+<span class="font-code-inline text-code-inline text-outline">CS-301</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface group-hover:text-primary transition-colors">
+              Consolidate <strong class="font-semibold text-secondary">B-Tree Concurrency</strong> proofs to convert developing concepts to demonstrated mastery.
+            </p>
+<div class="flex items-center gap-space-sm pt-1">
+<span class="text-xs text-secondary flex items-center gap-0.5 font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">checklist</span> 2 Proof Steps Remaining
+              </span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 5: Granular Concept Mastery Matrix Table -->
+<div class="flex flex-col rounded-xl bg-surface-container p-space-lg shadow-sm gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
+<div>
+<div class="flex items-center gap-space-xs">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Granular Concept Mastery Matrix</h2>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest font-code-inline text-code-inline text-secondary">111 Tracked Concepts</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Deterministic verification log across all monitored subject domains</p>
+</div>
+<!-- Search & Tier Filter Controls -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<div class="flex items-center gap-space-xs px-space-sm py-1.5 rounded-lg bg-surface-container-low text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+<select class="bg-transparent text-on-surface font-body-sm text-body-sm focus:outline-none cursor-pointer" onchange="filterTier(this.value)">
+<option class="bg-surface-container" value="all">All Mastery Tiers</option>
+<option class="bg-surface-container" value="demonstrated">Demonstrated (Emerald)</option>
+<option class="bg-surface-container" value="developing">Developing (Indigo)</option>
+<option class="bg-surface-container" value="needs-practice">Needs Practice (Amber)</option>
+</select>
+</div>
+<div class="flex items-center gap-space-xs px-space-sm py-1.5 rounded-lg bg-surface-container-low text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">search</span>
+<input class="bg-transparent text-on-surface font-body-sm text-body-sm placeholder:text-outline focus:outline-none w-44" onkeyup="searchTable(this.value)" placeholder="Filter concept or invariant..." type="text"/>
+</div>
+</div>
+</div>
+<!-- Table Container -->
+<div class="overflow-x-auto rounded-lg">
+<table class="w-full text-left border-collapse" id="masteryMatrixTable">
+<thead>
+<tr class="bg-surface-container-low text-outline font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-space-sm px-space-md">Concept Name</th>
+<th class="py-space-sm px-space-md">Subject Domain</th>
+<th class="py-space-sm px-space-md">Category / Branch</th>
+<th class="py-space-sm px-space-md text-center">Tested Interactions</th>
+<th class="py-space-sm px-space-md">Current Mastery Tier</th>
+<th class="py-space-sm px-space-md text-right">Last Assessed Date</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-highest font-body-md text-body-md text-on-surface">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-high/40 transition-colors" data-tier="demonstrated">
+<td class="py-space-md px-space-md font-semibold flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-space-md">verified</span>
+<span>Backpropagation &amp; Reverse Auto-Diff</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="px-2 py-0.5 rounded bg-primary-container/20 text-primary font-code-inline text-code-inline">CS-408 AI</span>
+</td>
+<td class="py-space-md px-space-md text-on-surface-variant">Neural Architectures</td>
+<td class="py-space-md px-space-md text-center font-code-inline text-code-inline">28 passes / 30</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary/15 text-secondary font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Demonstrated (96%)
+              </span>
+</td>
+<td class="py-space-md px-space-md text-right font-code-inline text-code-inline text-outline">Today, 09:14 AM</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-high/40 transition-colors" data-tier="needs-practice">
+<td class="py-space-md px-space-md font-semibold flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-error text-space-md">error_outline</span>
+<span>Paxos Synod Consensus &amp; Invariants</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="px-2 py-0.5 rounded bg-secondary-container/20 text-secondary font-code-inline text-code-inline">CS-452 Dist Systems</span>
+</td>
+<td class="py-space-md px-space-md text-on-surface-variant">Fault Tolerance Protocols</td>
+<td class="py-space-md px-space-md text-center font-code-inline text-code-inline">14 passes / 26</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container/40 text-error font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span> Needs Practice (54%)
+              </span>
+</td>
+<td class="py-space-md px-space-md text-right font-code-inline text-code-inline text-outline">Yesterday, 16:40 PM</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-high/40 transition-colors" data-tier="developing">
+<td class="py-space-md px-space-md font-semibold flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-space-md">schedule</span>
+<span>Softmax Temperature &amp; Logit Entropy</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="px-2 py-0.5 rounded bg-primary-container/20 text-primary font-code-inline text-code-inline">CS-408 AI</span>
+</td>
+<td class="py-space-md px-space-md text-on-surface-variant">Probabilistic Inference</td>
+<td class="py-space-md px-space-md text-center font-code-inline text-code-inline">18 passes / 23</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-container/20 text-primary font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Developing (78%)
+              </span>
+</td>
+<td class="py-space-md px-space-md text-right font-code-inline text-code-inline text-outline">Nov 25, 2025</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-high/40 transition-colors" data-tier="demonstrated">
+<td class="py-space-md px-space-md font-semibold flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-space-md">verified</span>
+<span>Dynamic Programming: Bellman Equations</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="px-2 py-0.5 rounded bg-tertiary-container/20 text-tertiary font-code-inline text-code-inline">CS-301 Algorithms</span>
+</td>
+<td class="py-space-md px-space-md text-on-surface-variant">Optimization &amp; Recurrence</td>
+<td class="py-space-md px-space-md text-center font-code-inline text-code-inline">35 passes / 36</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary/15 text-secondary font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Demonstrated (97%)
+              </span>
+</td>
+<td class="py-space-md px-space-md text-right font-code-inline text-code-inline text-outline">Nov 24, 2025</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-high/40 transition-colors" data-tier="developing">
+<td class="py-space-md px-space-md font-semibold flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-space-md">schedule</span>
+<span>B-Tree Concurrency &amp; Latch Crabbing</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="px-2 py-0.5 rounded bg-tertiary-container/20 text-tertiary font-code-inline text-code-inline">CS-301 Algorithms</span>
+</td>
+<td class="py-space-md px-space-md text-on-surface-variant">Data Structures &amp; Locks</td>
+<td class="py-space-md px-space-md text-center font-code-inline text-code-inline">19 passes / 25</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-container/20 text-primary font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Developing (76%)
+              </span>
+</td>
+<td class="py-space-md px-space-md text-right font-code-inline text-code-inline text-outline">Nov 23, 2025</td>
+</tr>
+<!-- Row 6 -->
+<tr class="hover:bg-surface-container-high/40 transition-colors" data-tier="demonstrated">
+<td class="py-space-md px-space-md font-semibold flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-space-md">verified</span>
+<span>Vector Clocks &amp; Lamport Timestamps</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="px-2 py-0.5 rounded bg-secondary-container/20 text-secondary font-code-inline text-code-inline">CS-452 Dist Systems</span>
+</td>
+<td class="py-space-md px-space-md text-on-surface-variant">Logical Time Ordering</td>
+<td class="py-space-md px-space-md text-center font-code-inline text-code-inline">22 passes / 24</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary/15 text-secondary font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Demonstrated (92%)
+              </span>
+</td>
+<td class="py-space-md px-space-md text-right font-code-inline text-code-inline text-outline">Nov 22, 2025</td>
+</tr>
+<!-- Row 7 -->
+<tr class="hover:bg-surface-container-high/40 transition-colors" data-tier="needs-practice">
+<td class="py-space-md px-space-md font-semibold flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-error text-space-md">error_outline</span>
+<span>Byzantine Fault Tolerance (PBFT View Changes)</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="px-2 py-0.5 rounded bg-secondary-container/20 text-secondary font-code-inline text-code-inline">CS-452 Dist Systems</span>
+</td>
+<td class="py-space-md px-space-md text-on-surface-variant">Adversarial Consensus</td>
+<td class="py-space-md px-space-md text-center font-code-inline text-code-inline">8 passes / 19</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container/40 text-error font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span> Needs Practice (42%)
+              </span>
+</td>
+<td class="py-space-md px-space-md text-right font-code-inline text-code-inline text-outline">Nov 21, 2025</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Pagination / Summary Footer -->
+<div class="flex items-center justify-between pt-space-xs text-outline font-label-sm text-label-sm">
+<span>Showing 7 of 111 concepts (Filter active)</span>
+<div class="flex items-center gap-space-xs">
+<button class="px-3 py-1 rounded bg-surface-container-low hover:bg-surface-container-high text-on-surface transition-colors" disabled="">Previous</button>
+<span class="px-2 font-code-inline text-primary">Page 1 of 16</span>
+<button class="px-3 py-1 rounded bg-surface-container-low hover:bg-surface-container-high text-on-surface transition-colors">Next</button>
+</div>
+</div>
+</div>
+<!-- S23 Bottom Verification Notice -->
+<div class="flex flex-col sm:flex-row items-center justify-between p-space-md rounded-xl bg-surface-container-lowest text-outline font-label-sm text-label-sm gap-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-secondary">database</span>
+<span>ResilientLearn AI • v2.5 Conceptual Design Specification • Telemetry stored locally in OPFS SQLite-VSS.</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span>Zero telemetry leaves this browser instance.</span>
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="font-code-inline text-secondary">SHA-256 Validated</span>
+</div>
+</div>
+</div>
+<script>
+  function setActiveTime(btn) {
+    const parent = btn.parentElement;
+    Array.from(parent.children).forEach(child => {
+      child.className = 'px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors';
+    });
+    btn.className = 'px-space-sm py-1.5 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md shadow-sm transition-all';
+  }
+
+  function filterTier(tier) {
+    const rows = document.querySelectorAll('#masteryMatrixTable tbody tr');
+    rows.forEach(row => {
+      if (tier === 'all' || row.getAttribute('data-tier') === tier) {
+        row.style.display = '';
+      } else {
+        row.style.display = 'none';
+      }
+    });
+  }
+
+  function searchTable(query) {
+    const term = query.toLowerCase();
+    const rows = document.querySelectorAll('#masteryMatrixTable tbody tr');
+    rows.forEach(row => {
+      const text = row.innerText.toLowerCase();
+      row.style.display = text.includes(term) ? '' : 'none';
+    });
+  }
+</script></main><footer class="w-full py-space-sm px-space-lg bg-surface-container-lowest text-outline text-center font-label-sm text-label-sm">ResilientLearn AI • Local Model: Phi-3-Mini / Llama-3.2-3B • v2.5 Concept Shell • All telemetry illustrative.</footer></div></body></html>

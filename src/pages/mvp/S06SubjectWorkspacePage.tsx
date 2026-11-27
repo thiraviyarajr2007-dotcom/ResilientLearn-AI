@@ -1,0 +1,475 @@
+import { useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import {
+  AlertTriangle,
+  BookOpen,
+  CheckCircle2,
+  Download,
+  FileText,
+  Layers,
+  Lock,
+  Plus,
+  Sparkles,
+  Trash2,
+} from 'lucide-react';
+import { Badge } from '../../components/ui/Badge';
+import { Button } from '../../components/ui/Button';
+import { Card } from '../../components/ui/Card';
+import { Dialog } from '../../components/ui/Dialog';
+import { ErrorState } from '../../components/ui/ErrorState';
+import { MetricCard } from '../../components/ui/MetricCard';
+import { AlgorithmLab } from '../../components/shared/AlgorithmLab';
+import { useAppState } from '../../context/AppStateContext';
+import { SUBJECTS_DATA } from '../../data/mockData';
+import { ROUTES } from '../../routes/registry';
+
+const CHAPTERS = [
+  {
+    id: 'ch-1',
+    num: 1,
+    title: 'Foundations of Deep Optimization',
+    mastery: 100,
+    notes: 4,
+    quizzes: 2,
+    status: 'Mastered',
+    tone: 'on-device' as const,
+  },
+  {
+    id: 'ch-2',
+    num: 2,
+    title: 'Convolutional & Residual Architectures',
+    mastery: 95,
+    notes: 3,
+    quizzes: 1,
+    status: 'Verified',
+    tone: 'on-device' as const,
+  },
+  {
+    id: 'ch-3',
+    num: 3,
+    title: 'Sequence Modeling & Recurrent Bottlenecks',
+    mastery: 88,
+    notes: 5,
+    quizzes: 2,
+    status: 'Solidified',
+    tone: 'primary' as const,
+  },
+  {
+    id: 'ch-4',
+    num: 4,
+    title: 'Self-Attention & Transformers',
+    mastery: 64,
+    notes: 4,
+    quizzes: 2,
+    status: 'Active Loop',
+    tone: 'cloud' as const,
+    subtopics: [
+      { id: '4.1', title: '4.1 Query, Key, Value Dot-Product Invariants', state: 'Mastered', tone: 'on-device' as const },
+      { id: '4.2', title: '4.2 Multi-Head Projection & Positional Encoding', state: 'Needs Review', tone: 'error' as const },
+      { id: '4.3', title: '4.3 Scaled Softmax & Causal Masking', state: 'Active Drill', tone: 'primary' as const },
+    ],
+  },
+  {
+    id: 'ch-5',
+    num: 5,
+    title: 'Reinforcement Learning & Policy Gradients',
+    mastery: 0,
+    notes: 0,
+    quizzes: 0,
+    status: 'Locked (Ch. 4 ≥ 80%)',
+    tone: 'neutral' as const,
+  },
+];
+
+export function S06SubjectWorkspacePage() {
+  const navigate = useNavigate();
+  const { id } = useParams<{ id?: string }>();
+  const { activeSubjectId, setActiveSubjectId, subjectsById, pushToast } = useAppState();
+  const [activeTab, setActiveTab] = useState<'chapters' | 'sources' | 'notes' | 'quizzes' | 'dsa-lab'>('chapters');
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+
+  const targetId = id ?? activeSubjectId;
+  const subject = subjectsById.get(targetId);
+
+  useEffect(() => {
+    if (subject && subject.id !== activeSubjectId) {
+      setActiveSubjectId(subject.id);
+    }
+  }, [subject, activeSubjectId, setActiveSubjectId]);
+
+  if (!subject) {
+    return (
+      <ErrorState
+        title="Subject Not Found"
+        description={`No subject matches identifier "${targetId}". Select an active course from your workspace.`}
+        action={
+          <Button variant="primary" onClick={() => navigate(ROUTES.subject(SUBJECTS_DATA[0].id))}>
+            Open CS-408 Workspace
+          </Button>
+        }
+      />
+    );
+  }
+
+  const selectedSubjectId = subject.id;
+  const setSelectedSubjectId = (nextId: string) => {
+    setActiveSubjectId(nextId);
+    navigate(ROUTES.subject(nextId));
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* Subject Header */}
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div className="space-y-2 max-w-3xl">
+          <div className="flex flex-wrap items-center gap-2">
+            <select
+              aria-label="Select active subject"
+              value={selectedSubjectId}
+              onChange={(e) => setSelectedSubjectId(e.target.value)}
+              style={{
+                backgroundColor: 'var(--rl-primary-subtle)',
+                color: 'var(--rl-primary-subtle-fg)',
+                border: '1px solid var(--rl-primary-border)',
+              }}
+              className="font-mono text-xs font-semibold px-2.5 py-1 rounded-[8px] cursor-pointer"
+            >
+              {SUBJECTS_DATA.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.code} • {s.title}
+                </option>
+              ))}
+            </select>
+            <Badge tone="neutral">{subject.track}</Badge>
+            <Badge tone="on-device">{subject.term}</Badge>
+          </div>
+          <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">
+            {subject.title}
+          </h1>
+          <p className="text-sm" style={{ color: 'var(--rl-text-secondary)' }}>
+            {subject.description}
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <Button
+            variant="secondary"
+            size="sm"
+            iconLeft={<Download className="w-4 h-4" aria-hidden="true" />}
+            onClick={() =>
+              pushToast({
+                title: 'Study pack export queued',
+                description: 'Archive packaging (.rlpack) connects in Phase 02.',
+                variant: 'info',
+              })
+            }
+          >
+            Export Pack
+          </Button>
+          <Button
+            variant="danger"
+            size="sm"
+            iconLeft={<Trash2 className="w-4 h-4" aria-hidden="true" />}
+            onClick={() => setDeleteDialogOpen(true)}
+          >
+            Delete Subject
+          </Button>
+        </div>
+      </div>
+
+      {/* Immediate Target Callout */}
+      <Card accent="primary" className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="flex items-start gap-3">
+          <div
+            style={{ backgroundColor: 'var(--rl-primary-subtle)', color: 'var(--rl-primary-subtle-fg)' }}
+            className="w-10 h-10 rounded-[10px] flex items-center justify-center shrink-0"
+          >
+            <Sparkles className="w-5 h-5" aria-hidden="true" />
+          </div>
+          <div>
+            <div className="font-mono text-[10px] uppercase tracking-wider" style={{ color: 'var(--rl-primary-subtle-fg)' }}>
+              Recommended Next Step
+            </div>
+            <div className="font-display text-base font-semibold">
+              Complete Chapter 4 Quiz on Transformer Multi-Head Self-Attention
+            </div>
+            <p className="text-xs mt-0.5" style={{ color: 'var(--rl-text-secondary)' }}>
+              Prioritized from recent recall slips on Softmax Temperature & Positional Matrix Invariants.
+            </p>
+          </div>
+        </div>
+        <Button variant="primary" onClick={() => navigate('/quiz/new')}>
+          Configure Quiz (12 mins)
+        </Button>
+      </Card>
+
+      {/* 4 Subject Metrics */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <MetricCard
+          label="Overall Mastery (Sample)"
+          value={`${subject.masteryPercent}%`}
+          delta="+4.2%"
+          deltaTone="on-device"
+          footnote={`${subject.conceptsMastered} of ${subject.conceptsTotal} concepts`}
+          icon={<CheckCircle2 className="w-4 h-4" aria-hidden="true" />}
+        />
+        <MetricCard
+          label="Grounded Sources"
+          value={String(subject.sourcesCount)}
+          subValue="Indexed"
+          deltaTone="primary"
+          footnote="PDFs, papers, transcripts"
+          icon={<BookOpen className="w-4 h-4" aria-hidden="true" />}
+        />
+        <MetricCard
+          label="Active Flashcards"
+          value="128"
+          delta={`${subject.flashcardsDue} due`}
+          deltaTone="warning"
+          footnote="FSRS-4.5 spacing active"
+          icon={<Layers className="w-4 h-4" aria-hidden="true" />}
+        />
+        <MetricCard
+          label="Local Offline Sync"
+          value="100%"
+          deltaTone="on-device"
+          footnote="Sample workspace snapshot"
+          icon={<Lock className="w-4 h-4" aria-hidden="true" />}
+        />
+      </div>
+
+      {/* Sub-navigation Tabs */}
+      <div
+        role="tablist"
+        aria-label="Subject workspace sections"
+        className="flex flex-wrap items-center gap-2 pb-1"
+      >
+        {(
+          [
+            { id: 'chapters', label: 'Chapters & Curriculum (5)' },
+            { id: 'sources', label: `Grounded Sources (${subject.sourcesCount})` },
+            { id: 'notes', label: 'Generated Notes (18)' },
+            { id: 'quizzes', label: 'Quizzes & Assessments (6)' },
+            { id: 'dsa-lab', label: 'Interactive DSA Lab' },
+          ] as const
+        ).map((tab) => {
+          const active = activeTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => setActiveTab(tab.id)}
+              style={
+                active
+                  ? { backgroundColor: 'var(--rl-primary)', color: 'var(--rl-primary-foreground)' }
+                  : {
+                      backgroundColor: 'var(--rl-surface)',
+                      color: 'var(--rl-text-secondary)',
+                      border: '1px solid var(--rl-border-default)',
+                    }
+              }
+              className="px-3.5 py-2 rounded-[8px] text-xs font-semibold cursor-pointer transition-colors"
+            >
+              {tab.label}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Main Split Workspace or Interactive DSA Lab */}
+      {activeTab === 'dsa-lab' ? (
+        <AlgorithmLab />
+      ) : (
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="lg:col-span-6 space-y-3">
+          <div className="flex items-center justify-between">
+            <h2 className="font-display text-base font-semibold">Curriculum Flow (3/5 Complete)</h2>
+            <Button
+              variant="ghost"
+              size="sm"
+              iconLeft={<Plus className="w-3.5 h-3.5" aria-hidden="true" />}
+              onClick={() =>
+                pushToast({
+                  title: 'Add chapter action',
+                  description: 'Workspace mutations connect in Phase 02 local DB.',
+                  variant: 'info',
+                })
+              }
+            >
+              Add Module
+            </Button>
+          </div>
+
+          {CHAPTERS.map((ch) => (
+            <Card
+              key={ch.id}
+              accent={ch.id === 'ch-4' ? 'primary' : 'none'}
+              padding="md"
+              className="space-y-3"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <div className="text-xs font-semibold">
+                    Chapter {ch.num}: {ch.title}
+                  </div>
+                  <div className="font-mono text-[11px] mt-0.5" style={{ color: 'var(--rl-text-muted)' }}>
+                    {ch.notes} notes • {ch.quizzes} quizzes
+                  </div>
+                </div>
+                <Badge tone={ch.tone}>
+                  {ch.mastery > 0 ? `${ch.mastery}% • ${ch.status}` : ch.status}
+                </Badge>
+              </div>
+
+              {ch.subtopics && (
+                <div className="space-y-1.5 pt-1">
+                  {ch.subtopics.map((sub) => (
+                    <div
+                      key={sub.id}
+                      style={{ backgroundColor: 'var(--rl-surface-low)', border: '1px solid var(--rl-border-default)' }}
+                      className="px-3 py-2 rounded-[8px] flex items-center justify-between gap-2 text-xs"
+                    >
+                      <span className="truncate">{sub.title}</span>
+                      <Badge tone={sub.tone}>{sub.state}</Badge>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </Card>
+          ))}
+        </div>
+
+        <div className="lg:col-span-6 space-y-4">
+          <Card padding="lg" className="space-y-4">
+            <div className="flex items-center justify-between flex-wrap gap-2">
+              <div>
+                <Badge tone="primary">Focused Section</Badge>
+                <h2 className="font-display text-lg font-bold mt-1">
+                  Chapter 4: Self-Attention & Transformers
+                </h2>
+              </div>
+              <Button variant="secondary" size="sm" onClick={() => navigate('/summarize/src-vaswani')}>
+                Open Summarizer
+              </Button>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div
+                style={{ backgroundColor: 'var(--rl-surface-low)', border: '1px solid var(--rl-border-default)' }}
+                className="p-3.5 rounded-[12px] space-y-2"
+              >
+                <div className="flex items-center justify-between">
+                  <Badge tone="on-device">Grounded Note</Badge>
+                  <span className="font-mono text-[10px]" style={{ color: 'var(--rl-text-muted)' }}>4 pages</span>
+                </div>
+                <h3 className="font-display text-sm font-semibold">
+                  Mathematical Derivation of Scaled Dot-Product Attention
+                </h3>
+                <p className="text-xs" style={{ color: 'var(--rl-text-secondary)' }}>
+                  Variance proof showing why dividing by √d_k prevents gradient saturation in extreme Softmax tails.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => navigate('/summarize/src-vaswani')}
+                  className="inline-flex items-center gap-1 text-xs font-semibold cursor-pointer"
+                  style={{ color: 'var(--rl-primary-subtle-fg)' }}
+                >
+                  <FileText className="w-3.5 h-3.5" aria-hidden="true" />
+                  View Note →
+                </button>
+              </div>
+
+              <div
+                style={{ backgroundColor: 'var(--rl-surface-low)', border: '1px solid var(--rl-border-default)' }}
+                className="p-3.5 rounded-[12px] space-y-2"
+              >
+                <div className="flex items-center justify-between">
+                  <Badge tone="cloud">2-Source Synthesis</Badge>
+                  <span className="font-mono text-[10px]" style={{ color: 'var(--rl-text-muted)' }}>2 pages</span>
+                </div>
+                <h3 className="font-display text-sm font-semibold">
+                  FlashAttention Memory Tile Optimization
+                </h3>
+                <p className="text-xs" style={{ color: 'var(--rl-text-secondary)' }}>
+                  GPU SRAM vs HBM bandwidth bounds when tiling quadratic attention matrices without materialization.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => navigate('/summarize/src-vaswani')}
+                  className="inline-flex items-center gap-1 text-xs font-semibold cursor-pointer"
+                  style={{ color: 'var(--rl-primary-subtle-fg)' }}
+                >
+                  <FileText className="w-3.5 h-3.5" aria-hidden="true" />
+                  View Note →
+                </button>
+              </div>
+            </div>
+          </Card>
+
+          <Card padding="lg" className="space-y-3">
+            <h3 className="font-display text-base font-semibold">Sub-Concept Mastery Breakdown</h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {[
+                { name: 'Linear Projections (Wq, Wk, Wv)', pct: 94, tone: 'var(--rl-on-device-brand)' },
+                { name: 'Residual Connections & LayerNorm', pct: 89, tone: 'var(--rl-on-device-brand)' },
+                { name: 'Masked Softmax Normalization', pct: 82, tone: 'var(--rl-primary)' },
+                { name: 'Positional Encodings (RoPE)', pct: 58, tone: 'var(--rl-error-brand)' },
+              ].map((item) => (
+                <div
+                  key={item.name}
+                  style={{ backgroundColor: 'var(--rl-surface-low)', border: '1px solid var(--rl-border-default)' }}
+                  className="p-3 rounded-[10px] space-y-1.5"
+                >
+                  <div className="flex items-center justify-between text-xs font-medium">
+                    <span className="truncate">{item.name}</span>
+                    <span className="font-mono font-semibold">{item.pct}%</span>
+                  </div>
+                  <div className="w-full h-1.5 rounded-full overflow-hidden" style={{ backgroundColor: 'var(--rl-surface-container)' }}>
+                    <div className="h-full rounded-full" style={{ width: `${item.pct}%`, backgroundColor: item.tone }} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </Card>
+        </div>
+      </div>
+      )}
+
+      <Dialog
+        open={deleteDialogOpen}
+        onClose={() => setDeleteDialogOpen(false)}
+        title="Delete Subject Workspace?"
+        subtitle="Confirm destructive action"
+        footer={
+          <>
+            <Button variant="secondary" autoFocus onClick={() => setDeleteDialogOpen(false)}>
+              Cancel
+            </Button>
+            <Button
+              variant="danger"
+              onClick={() => {
+                setDeleteDialogOpen(false);
+                pushToast({
+                  title: 'Destructive action blocked in Phase 01',
+                  description: 'Sample workspace data is read-only during UI foundation.',
+                  variant: 'warning',
+                });
+              }}
+            >
+              Delete Workspace
+            </Button>
+          </>
+        }
+      >
+        <div className="flex items-start gap-3 text-xs">
+          <AlertTriangle className="w-5 h-5 shrink-0" style={{ color: 'var(--rl-error-fg)' }} aria-hidden="true" />
+          <p style={{ color: 'var(--rl-text-secondary)' }}>
+            Deleting <strong>{subject.title}</strong> would purge linked vector chunks, notes, and FSRS history from local OPFS storage.
+          </p>
+        </div>
+      </Dialog>
+    </div>
+  );
+}

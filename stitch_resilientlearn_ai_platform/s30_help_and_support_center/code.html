@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-background":"#dae2fd","background":"#0b1326","primary-container":"#635bff","inverse-primary":"#4c42e9","on-tertiary":"#002e6a","on-surface-variant":"#c7c4d8","tertiary-fixed-dim":"#adc6ff","inverse-on-surface":"#283044","secondary-fixed-dim":"#4edea3","secondary":"#4edea3","surface-dim":"#0b1326","surface-container":"#171f33","tertiary-fixed":"#d8e2ff","on-secondary":"#003824","on-tertiary-fixed":"#001a42","tertiary-container":"#1f70e3","secondary-fixed":"#6ffbbe","primary-fixed-dim":"#c3c0ff","on-error-container":"#ffdad6","surface-bright":"#31394d","surface-tint":"#c3c0ff","primary":"#c3c0ff","surface-container-lowest":"#060e20","secondary-container":"#00a572","error-container":"#93000a","on-secondary-fixed-variant":"#005236","outline-variant":"#464555","on-primary-fixed-variant":"#321ed2","on-primary-fixed":"#0f0069","on-tertiary-fixed-variant":"#004395","surface-container-low":"#131b2e","tertiary":"#adc6ff","on-tertiary-container":"#fdfbff","on-secondary-container":"#00311f","error":"#ffb4ab","inverse-surface":"#dae2fd","on-error":"#690005","surface-container-high":"#222a3d","on-surface":"#dae2fd","on-primary-container":"#fefaff","surface":"#0b1326","on-secondary-fixed":"#002113","surface-container-highest":"#2d3449","primary-fixed":"#e2dfff","outline":"#918fa1","on-primary":"#1d00a5","surface-variant":"#2d3449"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"gutter-desktop":"1.5rem","margin":"1rem","margin-desktop":"2rem","space-xs":"0.25rem","space-2xl":"3rem","gutter":"1rem","space-xl":"2rem","space-lg":"1.5rem","space-sm":"0.5rem","margin-tablet":"1.5rem","space-md":"1rem"},fontFamily:{"display-lg-mobile":["Plus Jakarta Sans"],"code-inline":["Inter"],"headline-sm":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"body-sm":["Inter"],"label-md":["Inter"],"headline-lg-mobile":["Plus Jakarta Sans"],"display-lg":["Plus Jakarta Sans"],"label-sm":["Inter"],"body-lg":["Inter"],"body-md":["Inter"],"headline-lg":["Plus Jakarta Sans"]},fontSize:{"display-lg-mobile":["32px",{"lineHeight":"40px","fontWeight":"700"}],"code-inline":["12px",{"lineHeight":"16px","fontWeight":"500"}],"headline-sm":["18px",{"lineHeight":"26px","fontWeight":"600"}],"headline-md":["24px",{"lineHeight":"32px","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"label-md":["13px",{"lineHeight":"18px","fontWeight":"500"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","fontWeight":"600"}],"display-lg":["48px",{"lineHeight":"56px","fontWeight":"700"}],"label-sm":["11px",{"lineHeight":"16px","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"26px","fontWeight":"400"}],"body-md":["14px",{"lineHeight":"22px","fontWeight":"400"}],"headline-lg":["32px",{"lineHeight":"40px","fontWeight":"600"}]}}}}</script></head><body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen selection:bg-primary-container selection:text-on-primary-container"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col overflow-y-auto"><div class="h-16 px-space-md flex items-center justify-between gap-space-sm bg-surface-container sticky top-0 z-10"><div class="flex items-center gap-space-sm min-w-0"><img alt="ResilientLearn AI Brand Mark" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCk1SfqNXogjy6SEwCw_RvIzm-OG4SkP3vjw-tCUVwcQI3rJeWZh46ClsatbJ1d6RzRP-QddxF6UZwIlicKsAtHwWQ4qh7f7lnuPYoOQ6we1bZyD3DLBGf3JBhuD-5w4hdAS574ugjkzhLCYqd7DK7Zsxuq3Tx6z7_eCINbKo03GAc--LNKsDWu3ubc64tPsqlGLOpvEPcJyUFnMDtkH4dwx2itUcCq4MGWNBw21DXD"/><div class="flex flex-col min-w-0"><span class="font-headline-sm text-headline-sm text-on-surface truncate">ResilientLearn</span><span class="font-label-sm text-label-sm text-secondary truncate">v3.0 Roadmap • Enterprise AI</span></div></div><button aria-label="Collapse navigation" class="p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-space-md">keyboard_double_arrow_left</span></button></div><div class="px-space-md pt-space-sm pb-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline px-space-sm">Learning Workspace</span></div><nav class="flex flex-col gap-space-xs px-space-sm" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm"><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="dashboard" href="#">Dashboard</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="mindmap" href="#">Visual Mind Map</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="planner" href="#">Adaptive Study Planner</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="revision-queue" href="#">Smart Revision Queue</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="focus" href="#">Focus Study Mode</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="source-library" href="#">Source Library</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="interactive-ai-tutor" href="#">Interactive AI Tutor</a></nav><div class="px-space-md pt-space-md pb-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline px-space-sm">Assessment &amp; Evaluation</span></div><nav class="flex flex-col gap-space-xs px-space-sm" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm"><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="mock-exam" href="#">Mock Examination</a></nav><div class="px-space-md pt-space-md pb-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline px-space-sm">Analytics &amp; Mastery</span></div><nav class="flex flex-col gap-space-xs px-space-sm" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm"><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="analytics" href="#">Learning Analytics</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="knowledge-dna" href="#">Knowledge DNA &amp; Mastery</a></nav><div class="px-space-md pt-space-md pb-space-xs"><div class="flex items-center justify-between px-space-sm"><span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-semibold">Enterprise &amp; Roadmap (v3.0)</span><span class="text-[10px] leading-[14px] font-code-inline px-1.5 py-0.5 rounded bg-primary/10 text-primary border border-primary/20">NEW</span></div></div><nav class="flex flex-col gap-space-xs px-space-sm" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm"><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="collaborative-study-rooms" href="#">Collaborative Study Rooms</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="marketplace" href="#">Learning Marketplace</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="teacher-dashboard" href="#">Teacher Dashboard</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="institution-administration" href="#">Institution Admin</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="subscription-and-billing" href="#">Subscription &amp; Billing</a><a aria-current="page" class="px-space-md py-space-sm rounded-lg transition-all bg-primary-container text-on-primary-container font-headline-sm" data-path="help-and-support" href="#">Help &amp; Support Center</a></nav><div class="px-space-md pt-space-md pb-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline px-space-sm">System &amp; Infrastructure</span></div><nav class="flex flex-col gap-space-xs px-space-sm pb-space-sm" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm"><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="offline-center" href="#">Offline Learning Center</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="settings" href="#">Settings &amp; Privacy</a></nav></div><div class="p-space-md m-space-sm rounded-xl bg-surface-container flex flex-col gap-space-xs"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-on-surface-variant">Local NPU Cache</span><span class="font-code-inline text-code-inline text-secondary">4.2 GB / 8 GB</span></div><div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden"><div class="h-full bg-secondary rounded-full w-[52%]"></div></div><div class="flex items-center gap-space-xs pt-space-xs"><span class="w-2 h-2 rounded-full bg-secondary"></span><span class="font-label-sm text-label-sm text-on-surface-variant">Zero-Egress Execution Active</span></div></div></aside><div class="pl-72 flex flex-col min-h-screen"><header class="fixed top-0 left-72 right-0 z-40 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 w-full px-space-lg flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md flex-1 max-w-xl"><div class="flex items-center w-full gap-space-sm px-space-md py-space-xs rounded-lg bg-surface-container-low text-on-surface-variant focus-within:bg-surface-container"><span class="material-symbols-outlined text-space-md">search</span><span class="font-body-sm text-body-sm flex-1 truncate text-outline">Search sources, concepts, commands... ⌘K</span><kbd class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-code-inline text-code-inline">⌘K</kbd></div></div><div class="flex items-center gap-space-md"><div class="hidden md:flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-primary-container/20 text-primary border border-primary-container/40"><span class="material-symbols-outlined text-space-md text-primary">auto_awesome</span><span class="font-label-sm text-label-sm font-semibold">FUTURE-RELEASE CONCEPT (v3.0) • Enterprise &amp; Commercial Roadmap</span></div><div class="hidden xl:flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container-low"><span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface-variant">Hybrid Mode: Online <span class="text-secondary font-code-inline">(Local AI: 14ms | Cloud Sync)</span></span></div><div class="flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container"><span class="material-symbols-outlined text-space-md text-secondary">shield</span><span class="font-label-sm text-label-sm text-on-surface">Device AI Locked</span></div><div class="flex items-center gap-space-sm pl-space-xs"><div class="flex flex-col text-right hidden lg:flex"><span class="font-label-md text-label-md text-on-surface font-semibold">Alex Rivera</span><span class="font-label-sm text-label-sm text-on-surface-variant">CS &amp; Machine Learning</span></div><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhtoiDh1prBteVugHhJ2xoueCwNJuIdFRAH1sL7jfDqyWbnPmq1j43ki5jTlhAEZDqZyvLj94JclQsVlN3RlzOmn1wlHTzvuTKx7VDUAamNQ0ga-2Nbjx9gydylWMjvLEc75t_xLSraf4a81tNpcUyOJZ-_JjTnIl9EAoZmVBNNDNW4w2TCzPVDa1LLnNCuSmKREa83fyKVmH7Dxo6wt1tfvkTImSdSlJqN7BMceY"/></div></div></div></header><main class="w-full pt-16 flex-1 bg-surface px-space-lg"><div class="flex flex-col w-full pb-space-2xl gap-space-xl">
+<!-- Top Roadmap Milestone Scrim Banner -->
+<div class="relative overflow-hidden rounded-xl bg-surface-container-high px-space-lg py-space-sm shadow-md">
+<div class="absolute inset-0 bg-gradient-to-r from-primary/10 via-tertiary-container/10 to-transparent pointer-events-none"></div>
+<div class="relative flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="flex h-2 w-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-semibold">
+          FUTURE-RELEASE CONCEPT (v3.0) • Comprehensive User Support &amp; Diagnostic Knowledgebase
+        </span>
+</div>
+<div class="flex items-center gap-space-md text-on-surface-variant font-code-inline text-code-inline">
+<span>Channel: Sovereign Support Hub</span>
+<span>•</span>
+<span class="text-secondary">Self-Healing Diagnostics v3.0-rc4</span>
+</div>
+</div>
+</div>
+<!-- Header Section with Breadcrumbs and Action Trigger Suite -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-lg">
+<div class="flex flex-col gap-space-xs max-w-3xl">
+<div class="flex items-center gap-space-xs text-outline font-label-sm text-label-sm tracking-wide">
+<span>System Portal</span>
+<span class="material-symbols-outlined text-space-sm">chevron_right</span>
+<span>Assistance</span>
+<span class="material-symbols-outlined text-space-sm">chevron_right</span>
+<span class="text-primary font-medium">S30 — Help and Support Center</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+        S30 — Help &amp; Support Center: Documentation &amp; Hardware Diagnostics
+      </h1>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+        Self-service documentation, offline setup guides, WebGPU hardware compatibility troubleshooting, bug reporting, and sovereign data recovery.
+      </p>
+</div>
+<!-- Actions -->
+<div class="flex flex-wrap items-center gap-space-sm shrink-0">
+<button class="group flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-label-md transition-all hover:brightness-110 shadow-md" id="btn-run-diag">
+<span class="material-symbols-outlined text-space-md transition-transform group-hover:rotate-180 duration-500">memory</span>
+<span>Run Automated Hardware Diagnostic</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors font-headline-sm text-label-md shadow-sm" id="btn-open-ticket">
+<span class="material-symbols-outlined text-space-md text-tertiary">support_agent</span>
+<span>Submit Support Ticket</span>
+</button>
+</div>
+</div>
+<!-- Section 1: Omnibox & Quick Categories Grid -->
+<div class="flex flex-col gap-space-lg">
+<!-- Prominent Search Bar -->
+<div class="relative w-full rounded-2xl bg-surface-container-low p-space-sm shadow-xl">
+<div class="relative flex items-center w-full rounded-xl bg-surface-container px-space-lg py-space-md gap-space-md focus-within:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-primary text-headline-sm">search</span>
+<input class="w-full bg-transparent border-0 outline-none text-on-surface placeholder:text-outline font-body-md text-body-md" id="kb-search-input" placeholder="How can we help? Search articles, WebGPU errors, offline OPFS recovery, FSRS algorithms... [Cmd+K]" type="text"/>
+<div class="flex items-center gap-space-xs shrink-0">
+<kbd class="hidden sm:inline-flex items-center px-space-xs py-0.5 rounded bg-surface-container-highest text-on-surface-variant font-code-inline text-code-inline shadow-sm">⌘K</kbd>
+<button class="hidden text-outline hover:text-on-surface p-1 rounded-md" id="clear-search-btn">
+<span class="material-symbols-outlined text-space-md">close</span>
+</button>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-space-md px-space-lg pt-space-sm text-outline font-label-sm text-label-sm">
+<span class="text-on-surface-variant font-semibold">Suggested lookups:</span>
+<button class="hover:text-primary transition-colors hover:underline">Vulkan VK_KHR_shader_float16</button>
+<span>•</span>
+<button class="hover:text-primary transition-colors hover:underline">OPFS Storage Eviction Shield</button>
+<span>•</span>
+<button class="hover:text-primary transition-colors hover:underline">FSRS-4.5 vs SM-2 Decay</button>
+<span>•</span>
+<button class="hover:text-primary transition-colors hover:underline">FERPA Air-Gap Mode</button>
+</div>
+</div>
+<!-- 4 Quick-Action Category Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-space-md">
+<!-- Card 1 -->
+<div class="group relative flex flex-col justify-between p-space-lg rounded-xl bg-surface-container hover:bg-surface-container-high transition-all cursor-pointer shadow-sm hover:shadow-md">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="w-10 h-10 rounded-lg bg-secondary-container/20 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">airplanemode_active</span>
+</div>
+<span class="font-code-inline text-code-inline text-secondary uppercase tracking-widest font-semibold">Module 01</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-secondary transition-colors pt-space-xs">
+            Offline &amp; Air-Gap Setup
+          </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            Configuring browser Origin Private File System (OPFS), pre-caching 3B neural model weights, and zero-egress hardware policies.
+          </p>
+</div>
+<div class="flex items-center gap-space-xs text-secondary font-label-md text-label-md pt-space-md">
+<span>Read protocol</span>
+<span class="material-symbols-outlined text-space-md transition-transform group-hover:translate-x-1">arrow_forward</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group relative flex flex-col justify-between p-space-lg rounded-xl bg-surface-container hover:bg-surface-container-high transition-all cursor-pointer shadow-sm hover:shadow-md">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="w-10 h-10 rounded-lg bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">speed</span>
+</div>
+<span class="font-code-inline text-code-inline text-primary uppercase tracking-widest font-semibold">Module 02</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors pt-space-xs">
+            Hardware &amp; WebGPU Guide
+          </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            Troubleshooting Vulkan and Apple Metal driver flags, browser flags, VRAM sizing, and FP16 accelerated vector pipelines.
+          </p>
+</div>
+<div class="flex items-center gap-space-xs text-primary font-label-md text-label-md pt-space-md">
+<span>Explore benchmarks</span>
+<span class="material-symbols-outlined text-space-md transition-transform group-hover:translate-x-1">arrow_forward</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group relative flex flex-col justify-between p-space-lg rounded-xl bg-surface-container hover:bg-surface-container-high transition-all cursor-pointer shadow-sm hover:shadow-md">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="w-10 h-10 rounded-lg bg-tertiary-container/20 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">neurology</span>
+</div>
+<span class="font-code-inline text-code-inline text-tertiary uppercase tracking-widest font-semibold">Module 03</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-tertiary transition-colors pt-space-xs">
+            Pedagogical Algorithms
+          </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            Deep dive into Free Spaced Repetition (FSRS-4.5) calculations, Socratic dialectic scaffolding, and Knowledge DNA node weighting.
+          </p>
+</div>
+<div class="flex items-center gap-space-xs text-tertiary font-label-md text-label-md pt-space-md">
+<span>Mathematical models</span>
+<span class="material-symbols-outlined text-space-md transition-transform group-hover:translate-x-1">arrow_forward</span>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="group relative flex flex-col justify-between p-space-lg rounded-xl bg-surface-container hover:bg-surface-container-high transition-all cursor-pointer shadow-sm hover:shadow-md">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="w-10 h-10 rounded-lg bg-surface-bright/50 flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined">verified_user</span>
+</div>
+<span class="font-code-inline text-code-inline text-outline uppercase tracking-widest font-semibold">Module 04</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors pt-space-xs">
+            Account, Billing &amp; Privacy
+          </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            FERPA/GDPR compliance posture, cryptographic local data exports, lab seats, and enterprise license pooling.
+          </p>
+</div>
+<div class="flex items-center gap-space-xs text-on-surface-variant group-hover:text-on-surface font-label-md text-label-md pt-space-md">
+<span>Security whitepapers</span>
+<span class="material-symbols-outlined text-space-md transition-transform group-hover:translate-x-1">arrow_forward</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 2: Interactive Hardware & Driver Diagnostic Widget -->
+<div class="relative overflow-hidden rounded-2xl bg-surface-container p-space-lg shadow-lg flex flex-col gap-space-md">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-secondary-container/20 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-headline-md">memory</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Client Environment &amp; WebGPU Diagnostic Substrate</h2>
+<span class="px-space-xs py-0.5 rounded bg-secondary-container/20 text-secondary font-code-inline text-code-inline font-medium">LIVE NPU/GPU PROBE</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Real-time local hardware probing via WebGPU adapter interface &amp; StorageManager API.</p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="inline-flex items-center gap-space-xs px-space-md py-1.5 rounded-full bg-secondary-container/15 text-secondary font-label-sm text-label-sm font-semibold" id="diagnostic-badge">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span>Fully Compatible with Local Zero-Egress AI</span>
+</span>
+</div>
+</div>
+<!-- Diagnostic Parameter Metrics Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md pt-space-xs">
+<!-- Metric 1 -->
+<div class="flex flex-col gap-space-xs p-space-md rounded-xl bg-surface-container-high shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline">Browser Engine</span>
+<span class="material-symbols-outlined text-space-md text-secondary">check_circle</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface">Chromium 130</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-space-xs">
+<span>Engine Status:</span>
+<span class="text-secondary font-medium">Fully Supported</span>
+</div>
+<div class="mt-space-xs pt-space-xs bg-surface-container-highest/40 rounded px-2 py-1 font-code-inline text-code-inline text-outline truncate">
+          UserAgent: Blink/V8 13.0.412
+        </div>
+</div>
+<!-- Metric 2 -->
+<div class="flex flex-col gap-space-xs p-space-md rounded-xl bg-surface-container-high shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline">WebGPU Substrate</span>
+<span class="material-symbols-outlined text-space-md text-secondary">check_circle</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface">Apple M3 Max</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-space-xs">
+<span>Adapter:</span>
+<span class="text-secondary font-medium">16-Core Metal Shader Active</span>
+</div>
+<div class="mt-space-xs pt-space-xs bg-surface-container-highest/40 rounded px-2 py-1 font-code-inline text-code-inline text-outline truncate">
+          Features: shader-f16, timestamp-query
+        </div>
+</div>
+<!-- Metric 3 -->
+<div class="flex flex-col gap-space-xs p-space-md rounded-xl bg-surface-container-high shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline">Local Storage (OPFS)</span>
+<span class="material-symbols-outlined text-space-md text-secondary">check_circle</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface">16.0 GB Quota</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-space-xs">
+<span>Origin Status:</span>
+<span class="text-secondary font-medium">Healthy &amp; Persistent</span>
+</div>
+<div class="mt-space-xs pt-space-xs bg-surface-container-highest/40 rounded px-2 py-1 font-code-inline text-code-inline text-outline truncate">
+          Used: 4.2 GB • Available: 11.8 GB
+        </div>
+</div>
+<!-- Metric 4: Vector Store Latency -->
+<div class="flex flex-col gap-space-xs p-space-md rounded-xl bg-surface-container-high shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline">SQLite-VSS Local Index</span>
+<span class="material-symbols-outlined text-space-md text-primary">bolt</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface">14ms Latency</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-space-xs">
+<span>Cosine Search:</span>
+<span class="text-primary font-medium">Zero-Egress Active</span>
+</div>
+<div class="mt-space-xs pt-space-xs bg-surface-container-highest/40 rounded px-2 py-1 font-code-inline text-code-inline text-outline truncate">
+          Embedding Dimension: 768-D Local
+        </div>
+</div>
+</div>
+<!-- Diagnostic Interactive Console Strip -->
+<div class="flex flex-wrap items-center justify-between gap-space-md p-space-md rounded-xl bg-surface-container-lowest">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-space-md text-secondary">terminal</span>
+<span class="font-code-inline text-code-inline text-on-surface-variant">
+          [WebGPU Test Pipeline] &gt;&gt; Running fp16 matrix-multiplication benchmark (1024x1024 tflops): <span class="text-secondary">Optimal (1.82 TFLOPS effective)</span>
+</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="px-space-sm py-1 rounded bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-label-sm font-label-sm transition-colors" id="recheck-diag-btn">
+          Re-probe Adapter
+        </button>
+<button class="px-space-sm py-1 rounded bg-surface-container-high hover:bg-surface-container-highest text-on-surface-variant text-label-sm font-label-sm transition-colors" id="export-log-btn">
+          Export System Report (.json)
+        </button>
+</div>
+</div>
+</div>
+<!-- Section 3: Visual Diagnostic Breakdown & Architectural FAQ Accordion -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl">
+<!-- Left Column: Searchable Accordion FAQs (8 cols) -->
+<div class="lg:col-span-8 flex flex-col gap-space-lg">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-headline-sm">quiz</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Knowledge Base &amp; Architectural FAQ</h2>
+</div>
+<span class="text-outline font-label-sm text-label-sm">4 Critical Operational Topics</span>
+</div>
+<div class="flex flex-col gap-space-sm" id="faq-accordion-container">
+<!-- Q1 -->
+<div class="faq-item rounded-xl bg-surface-container overflow-hidden transition-all shadow-sm">
+<button class="faq-trigger w-full flex items-center justify-between p-space-lg text-left hover:bg-surface-container-high transition-colors">
+<div class="flex items-start gap-space-md">
+<span class="material-symbols-outlined text-secondary text-headline-sm shrink-0 mt-0.5">lock</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">
+                Does ResilientLearn AI send my lecture notes or research papers to cloud servers?
+              </span>
+</div>
+<span class="material-symbols-outlined text-outline faq-icon transition-transform shrink-0 ml-space-md">expand_more</span>
+</button>
+<div class="faq-content px-space-lg pb-space-lg text-on-surface-variant font-body-md text-body-md hidden flex-col gap-space-sm">
+<p class="pt-space-xs leading-relaxed">
+<strong class="text-on-surface">No. By design, ResilientLearn operates under a sovereign zero-egress mandate.</strong> When you import lecture syllabi, PDF slides, audio recordings, or proprietary markdown notes, text extraction, local embedding generation (via all-MiniLM-L6-v2 compiled to WASM/WebGPU), and local neural synthesis (Phi-3-Mini / Llama-3.2-3B via WebLLM) execute completely on your workstation's local silicon.
+            </p>
+<div class="p-space-md rounded-lg bg-surface-container-high flex flex-col gap-space-xs text-body-sm font-body-sm">
+<div class="flex items-center gap-space-xs text-secondary font-semibold">
+<span class="material-symbols-outlined text-space-md">verified</span>
+<span>Cryptographic Verification Guarantee</span>
+</div>
+<p>You can monitor browser DevTools Network tabs while executing queries or generating concept maps: zero outbound HTTP packets leave your browser sandbox unless you explicitly click "Sync to Enterprise Cloud Vault".</p>
+</div>
+</div>
+</div>
+<!-- Q2 -->
+<div class="faq-item rounded-xl bg-surface-container overflow-hidden transition-all shadow-sm">
+<button class="faq-trigger w-full flex items-center justify-between p-space-lg text-left hover:bg-surface-container-high transition-colors">
+<div class="flex items-start gap-space-md">
+<span class="material-symbols-outlined text-tertiary text-headline-sm shrink-0 mt-0.5">wifi_off</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">
+                Can I study completely offline without an internet connection?
+              </span>
+</div>
+<span class="material-symbols-outlined text-outline faq-icon transition-transform shrink-0 ml-space-md">expand_more</span>
+</button>
+<div class="faq-content px-space-lg pb-space-lg text-on-surface-variant font-body-md text-body-md hidden flex-col gap-space-sm">
+<p class="pt-space-xs leading-relaxed">
+<strong class="text-on-surface">Yes. ResilientLearn is an offline-first progressive cognitive engine.</strong> All foundational learning packs, user flashcards, vector indices, and quantized model weights are stored in the Origin Private File System (OPFS).
+            </p>
+<ul class="list-disc pl-space-lg space-y-1 text-on-surface-variant">
+<li>Vector searches run via an in-memory SQLite-VSS WebAssembly binary.</li>
+<li>Socratic tutor chats run entirely through on-device WebGPU compute shaders.</li>
+<li>Revision matrices and retention heatmaps recalculate locally using Web Workers.</li>
+</ul>
+<p class="text-outline text-body-sm font-body-sm">
+              Note: The initial setup requires downloading the model weights once (approx. 1.8 GB to 2.4 GB depending on chosen model tier).
+            </p>
+</div>
+</div>
+<!-- Q3 -->
+<div class="faq-item rounded-xl bg-surface-container overflow-hidden transition-all shadow-sm">
+<button class="faq-trigger w-full flex items-center justify-between p-space-lg text-left hover:bg-surface-container-high transition-colors">
+<div class="flex items-start gap-space-md">
+<span class="material-symbols-outlined text-primary text-headline-sm shrink-0 mt-0.5">calculate</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">
+                How does the FSRS-4.5 spaced repetition scheduler differ from Anki SM-2?
+              </span>
+</div>
+<span class="material-symbols-outlined text-outline faq-icon transition-transform shrink-0 ml-space-md">expand_more</span>
+</button>
+<div class="faq-content px-space-lg pb-space-lg text-on-surface-variant font-body-md text-body-md hidden flex-col gap-space-sm">
+<p class="pt-space-xs leading-relaxed">
+              Legacy SM-2 treats each recall event with static multipliers regardless of retention probability. <strong class="text-on-surface">FSRS-4.5 (Free Spaced Repetition Scheduler)</strong> maps human memory as a three-component system: <em>Stability (S)</em>, <em>Difficulty (D)</em>, and <em>Retrievability (R)</em>.
+            </p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm pt-space-xs">
+<div class="p-space-sm rounded-lg bg-surface-container-high">
+<span class="text-outline font-label-sm text-label-sm block">Anki SM-2 Default</span>
+<span class="text-on-surface font-headline-sm text-headline-sm">Fixed Decay Multiplier</span>
+<p class="text-on-surface-variant text-body-sm font-body-sm pt-1">Suffers from "ease hell" where hard items become permanent review burdens.</p>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-high">
+<span class="text-primary font-label-sm text-label-sm block">ResilientLearn FSRS-4.5</span>
+<span class="text-primary font-headline-sm text-headline-sm">Dynamic Power-Law Decay</span>
+<p class="text-on-surface-variant text-body-sm font-body-sm pt-1">Achieves target retention (e.g. 90%) with 30-40% fewer daily reviews.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Q4 -->
+<div class="faq-item rounded-xl bg-surface-container overflow-hidden transition-all shadow-sm">
+<button class="faq-trigger w-full flex items-center justify-between p-space-lg text-left hover:bg-surface-container-high transition-colors">
+<div class="flex items-start gap-space-md">
+<span class="material-symbols-outlined text-tertiary-fixed-dim text-headline-sm shrink-0 mt-0.5">restore_page</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">
+                What happens if my browser cache or cookies get accidentally cleared?
+              </span>
+</div>
+<span class="material-symbols-outlined text-outline faq-icon transition-transform shrink-0 ml-space-md">expand_more</span>
+</button>
+<div class="faq-content px-space-lg pb-space-lg text-on-surface-variant font-body-md text-body-md hidden flex-col gap-space-sm">
+<p class="pt-space-xs leading-relaxed">
+              ResilientLearn requests the browser's <code>navigator.storage.persist()</code> permission, classifying its OPFS container as <em>Persistent Storage</em> that is immune to routine browser cache flushes.
+            </p>
+<p class="leading-relaxed">
+              Additionally, the client automatically creates weekly snapshot archives in the proprietary <strong class="text-primary font-code-inline">.RL-DUMP</strong> compressed format. You can export or import this file at any time from Settings or drag it directly onto the Canvas to restore full study graphs, flashcards, and custom tutor prompts in 1-click.
+            </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Interactive Diagnostic Topology & Support Channels (4 cols) -->
+<div class="lg:col-span-4 flex flex-col gap-space-lg">
+<!-- Architecture Topology Card -->
+<div class="rounded-xl bg-surface-container p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-space-md">hub</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Data Isolation Hierarchy</h3>
+</div>
+<span class="font-code-inline text-code-inline text-secondary">AIR-GAP LEVEL 3</span>
+</div>
+<!-- Inline SVG Diagram: Sovereign Pipeline -->
+<div class="w-full bg-surface-container-lowest rounded-xl p-space-md flex flex-col items-center">
+<svg class="w-full h-auto text-on-surface" viewbox="0 0 280 180">
+<!-- Client Layer Box -->
+<rect fill="#171F33" height="50" rx="6" stroke="none" width="260" x="10" y="10"></rect>
+<text fill="#DAE2FD" font-family="Inter" font-size="11" font-weight="600" x="25" y="32">Local Browser Runtime (OPFS Sandbox)</text>
+<text fill="#4EDEA3" font-family="Inter" font-size="9" x="25" y="48">WebGPU Shaders • SQLite-VSS • Tokenizer</text>
+<!-- Down Arrow -->
+<line stroke="#464555" stroke-dasharray="3,3" stroke-width="2" x1="140" x2="140" y1="60" y2="78"></line>
+<polygon fill="#464555" points="140,82 136,75 144,75"></polygon>
+<!-- Zero-Egress Filter -->
+<rect fill="#00311F" height="32" rx="16" width="200" x="40" y="85"></rect>
+<text fill="#4EDEA3" font-family="Inter" font-size="10" font-weight="600" text-anchor="middle" x="140" y="105">
+              Strict Zero-Egress Firewall Shield
+            </text>
+<!-- Down Arrow Blocked -->
+<line stroke="#93000A" stroke-width="2" x1="140" x2="140" y1="117" y2="135"></line>
+<text fill="#FFB4AB" font-family="Inter" font-size="8" x="150" y="130">BLOCKED</text>
+<!-- Remote Cloud (Disabled by default) -->
+<rect fill="#131B2E" height="30" rx="6" width="230" x="25" y="140"></rect>
+<text fill="#918FA1" font-family="Inter" font-size="9" text-anchor="middle" x="140" y="159">
+              Remote Commercial LLM Sync (Inactive)
+            </text>
+</svg>
+<span class="text-outline font-label-sm text-label-sm text-center mt-2">
+            No telemetry or unencrypted embeddings leave your physical compute device.
+          </span>
+</div>
+<div class="flex flex-col gap-space-xs text-body-sm font-body-sm">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span>Model Weights SHA-256</span>
+<span class="font-code-inline text-code-inline text-primary">e4a7...9bf2</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span>Vector Persistence Engine</span>
+<span class="text-secondary font-medium">SQLite3 WASM v3.45</span>
+</div>
+</div>
+</div>
+<!-- Quick Links & Support Channels -->
+<div class="rounded-xl bg-surface-container p-space-lg shadow-sm flex flex-col gap-space-md">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Community &amp; Escalation Hubs</h3>
+<div class="flex flex-col gap-space-xs">
+<a class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-high hover:bg-surface-container-highest transition-colors group" href="#">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary">code</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">GitHub Issue Tracker</span>
+<span class="font-label-sm text-label-sm text-outline">Open-source driver patches</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-on-surface text-space-md">open_in_new</span>
+</a>
+<a class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-high hover:bg-surface-container-highest transition-colors group" href="#">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary">forum</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Researcher Community Discord</span>
+<span class="font-label-sm text-label-sm text-outline">4,200+ active learners &amp; devs</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-on-surface text-space-md">open_in_new</span>
+</a>
+<a class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-high hover:bg-surface-container-highest transition-colors group" href="#">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-tertiary">monitor_heart</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Global Network Status</span>
+<span class="font-label-sm text-label-sm text-secondary">All Edge CDN Relays 100% Operational</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-on-surface text-space-md">open_in_new</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 4: Support Escalation & Bug Report Terminal -->
+<div class="rounded-2xl bg-surface-container-low p-space-lg shadow-xl flex flex-col gap-space-lg" id="ticket-section">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">bug_report</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Diagnostic Bug Terminal &amp; Escalation Form</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Include anonymized client hardware flags to facilitate kernel, WebGPU adapter, and WASM memory tracing.
+          </p>
+</div>
+</div>
+<div class="flex items-center gap-space-xs text-outline font-code-inline text-code-inline">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span>Ticket Dispatch: 24/7 Enterprise Tier</span>
+</div>
+</div>
+<!-- Terminal Box -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Left Form Input Controls (7 cols) -->
+<div class="lg:col-span-7 flex flex-col gap-space-md">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Issue Category</label>
+<select class="w-full px-space-md py-space-sm rounded-lg bg-surface-container text-on-surface font-body-md text-body-md outline-none focus:ring-1 focus:ring-primary shadow-sm" id="issue-category">
+<option value="webgpu">WebGPU Compilation / Shader OOM Error</option>
+<option value="opfs">Origin Storage Quota / File Corrupt</option>
+<option value="fsrs">FSRS Algorithm Matrix Drift</option>
+<option value="sync">Air-Gap Local Sync Mismatch</option>
+<option value="other">General Platform Feedback</option>
+</select>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Hardware Severity</label>
+<select class="w-full px-space-md py-space-sm rounded-lg bg-surface-container text-on-surface font-body-md text-body-md outline-none focus:ring-1 focus:ring-primary shadow-sm">
+<option value="p3">Minor (Degraded Performance, Local Works)</option>
+<option value="p2">High (WebGPU Crashed to CPU Fallback)</option>
+<option value="p1">Critical (Total Zero-Egress Offline Failure)</option>
+</select>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Diagnostic Description</label>
+<textarea class="w-full p-space-md rounded-lg bg-surface-container text-on-surface placeholder:text-outline font-body-md text-body-md outline-none focus:ring-1 focus:ring-primary shadow-sm resize-none" id="ticket-description" placeholder="Describe what occurred prior to the issue. What model weights were loaded? Which study deck was active?" rows="4"></textarea>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<label class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md cursor-pointer">
+<input checked="" class="w-4 h-4 rounded bg-surface-container accent-primary-container cursor-pointer" id="attach-telemetry-checkbox" type="checkbox"/>
+<span>Attach anonymized GPU shader diagnostic payload</span>
+</label>
+<button class="flex items-center gap-space-xs px-space-lg py-space-sm rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-label-md hover:brightness-110 transition-all shadow-md" id="dispatch-ticket-btn">
+<span class="material-symbols-outlined text-space-md">send</span>
+<span>Dispatch Ticket</span>
+</button>
+</div>
+</div>
+<!-- Right Pre-filled Telemetry Payload Preview (5 cols) -->
+<div class="lg:col-span-5 flex flex-col gap-space-xs">
+<div class="flex items-center justify-between text-outline font-label-sm text-label-sm">
+<span>Anonymized Auto-Generated Telemetry</span>
+<span class="font-code-inline text-code-inline text-secondary font-semibold">Ready for Injection</span>
+</div>
+<div class="w-full flex-1 p-space-md rounded-xl bg-surface-container-lowest font-code-inline text-code-inline text-on-surface-variant flex flex-col justify-between overflow-x-auto shadow-inner">
+<pre class="text-tertiary-fixed-dim leading-relaxed whitespace-pre font-code-inline text-code-inline" id="telemetry-display">{
+  "resilient_version": "v3.0.0-rc4",
+  "client_engine": "Blink/130.0.0.0",
+  "platform": "Darwin x86_64 / arm64",
+  "webgpu": {
+    "supported": true,
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "device_name": "Apple M3 Max",
+    "max_buffer_size_mb": 4096,
+    "has_f16": true
+  },
+  "opfs": {
+    "quota_gb": 16.0,
+    "usage_gb": 4.2,
+    "persisted": true
+  },
+  "fsrs_cache_dirty": false
+}</pre>
+<div class="pt-space-sm border-t border-outline-variant/20 flex items-center justify-between text-outline text-label-sm">
+<span>Payload Size: 412 bytes</span>
+<span class="text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-space-sm">lock</span>
+              Zero-PII Filter Verified
+            </span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Visual Affirmation Card & Footnote -->
+<div class="rounded-xl bg-surface-container p-space-md flex flex-wrap items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-2.5 h-2.5 rounded-full bg-secondary animate-ping"></div>
+<span class="font-body-sm text-body-sm text-on-surface">
+        ResilientLearn AI Enterprise Roadmap • Future-Release Concept v3.0 • Illustrative Design Mockup
+      </span>
+</div>
+<div class="flex items-center gap-space-md text-outline font-label-sm text-label-sm">
+<span>Hardware Support: Vulkan / Metal / DirectX 12</span>
+<span>•</span>
+<span>NPU Fallback: ONNX Web Runtime</span>
+</div>
+</div>
+</div>
+<script>
+  // FAQ Accordion Toggle Interaction
+  document.querySelectorAll('.faq-trigger').forEach(trigger => {
+    trigger.addEventListener('click', () => {
+      const item = trigger.closest('.faq-item');
+      const content = item.querySelector('.faq-content');
+      const icon = item.querySelector('.faq-icon');
+      const isExpanded = !content.classList.contains('hidden');
+
+      // Close other FAQs
+      document.querySelectorAll('.faq-content').forEach(c => c.classList.add('hidden'));
+      document.querySelectorAll('.faq-icon').forEach(i => i.style.transform = 'rotate(0deg)');
+
+      if (!isExpanded) {
+        content.classList.remove('hidden');
+        content.classList.add('flex');
+        icon.style.transform = 'rotate(180deg)';
+      }
+    });
+  });
+
+  // Automated Hardware Diagnostic Re-probe Micro-interaction
+  const recheckBtn = document.getElementById('recheck-diag-btn');
+  const runDiagBtn = document.getElementById('btn-run-diag');
+  const badge = document.getElementById('diagnostic-badge');
+
+  function triggerProbeAnimation() {
+    if (!badge) return;
+    badge.innerHTML = `
+      <span class="material-symbols-outlined text-space-sm animate-spin text-tertiary">sync</span>
+      <span class="text-tertiary">Probing WebGPU Context &amp; Metal Pipeline...</span>
+    `;
+    setTimeout(() => {
+      badge.innerHTML = `
+        <span class="w-2 h-2 rounded-full bg-secondary"></span>
+        <span>Fully Compatible with Local Zero-Egress AI</span>
+      `;
+    }, 900);
+  }
+
+  if (recheckBtn) recheckBtn.addEventListener('click', triggerProbeAnimation);
+  if (runDiagBtn) runDiagBtn.addEventListener('click', () => {
+    triggerProbeAnimation();
+    badge.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  // Smooth scroll to support ticket terminal
+  const openTicketBtn = document.getElementById('btn-open-ticket');
+  const ticketSection = document.getElementById('ticket-section');
+  if (openTicketBtn && ticketSection) {
+    openTicketBtn.addEventListener('click', () => {
+      ticketSection.scrollIntoView({ behavior: 'smooth' });
+      const desc = document.getElementById('ticket-description');
+      if (desc) desc.focus();
+    });
+  }
+
+  // Interactive Ticket Dispatch Mock
+  const dispatchBtn = document.getElementById('dispatch-ticket-btn');
+  if (dispatchBtn) {
+    dispatchBtn.addEventListener('click', () => {
+      const origText = dispatchBtn.innerHTML;
+      dispatchBtn.disabled = true;
+      dispatchBtn.innerHTML = `
+        <span class="material-symbols-outlined text-space-md animate-spin">refresh</span>
+        <span>Dispatching Telemetry...</span>
+      `;
+      setTimeout(() => {
+        dispatchBtn.innerHTML = `
+          <span class="material-symbols-outlined text-space-md text-secondary">check</span>
+          <span>Dispatched (#RES-84920)</span>
+        `;
+        dispatchBtn.classList.remove('bg-primary-container', 'text-on-primary-container');
+        dispatchBtn.classList.add('bg-secondary-container/20', 'text-secondary');
+        setTimeout(() => {
+          dispatchBtn.innerHTML = origText;
+          dispatchBtn.disabled = false;
+          dispatchBtn.classList.remove('bg-secondary-container/20', 'text-secondary');
+          dispatchBtn.classList.add('bg-primary-container', 'text-on-primary-container');
+        }, 3000);
+      }, 1000);
+    });
+  }
+
+  // Quick live filter for search bar
+  const searchInput = document.getElementById('kb-search-input');
+  const clearSearchBtn = document.getElementById('clear-search-btn');
+  if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+      const val = e.target.value.toLowerCase().trim();
+      if (clearSearchBtn) {
+        clearSearchBtn.classList.toggle('hidden', val.length === 0);
+      }
+      document.querySelectorAll('.faq-item').forEach(item => {
+        const text = item.textContent.toLowerCase();
+        if (val === '' || text.includes(val)) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    });
+
+    if (clearSearchBtn) {
+      clearSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        document.querySelectorAll('.faq-item').forEach(item => item.style.display = 'block');
+      });
+    }
+
+    // Keyboard shortcut (⌘K or Ctrl+K)
+    window.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        e.preventDefault();
+        searchInput.focus();
+        searchInput.select();
+      }
+    });
+  }
+
+  // Export mock report download
+  const exportLogBtn = document.getElementById('export-log-btn');
+  if (exportLogBtn) {
+    exportLogBtn.addEventListener('click', () => {
+      const telemetry = document.getElementById('telemetry-display')?.innerText || '{}';
+      const blob = new Blob([telemetry], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'resilientlearn-diagnostic-report.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+  }
+</script></main><footer class="w-full py-space-sm px-space-lg bg-surface-container-lowest text-outline text-center font-label-sm text-label-sm">ResilientLearn AI • Local Model: Phi-3-Mini / Llama-3.2-3B • v3.0 Enterprise Roadmap Shell • All commercialization telemetry illustrative.</footer></div></body></html>

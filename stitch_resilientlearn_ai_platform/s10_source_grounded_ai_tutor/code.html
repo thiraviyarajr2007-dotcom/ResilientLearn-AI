@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-background":"#dae2fd","background":"#0b1326","primary-container":"#635bff","inverse-primary":"#4c42e9","on-tertiary":"#002e6a","on-surface-variant":"#c7c4d8","tertiary-fixed-dim":"#adc6ff","inverse-on-surface":"#283044","secondary-fixed-dim":"#4edea3","secondary":"#4edea3","surface-dim":"#0b1326","surface-container":"#171f33","tertiary-fixed":"#d8e2ff","on-secondary":"#003824","on-tertiary-fixed":"#001a42","tertiary-container":"#1f70e3","secondary-fixed":"#6ffbbe","primary-fixed-dim":"#c3c0ff","on-error-container":"#ffdad6","surface-bright":"#31394d","surface-tint":"#c3c0ff","primary":"#c3c0ff","surface-container-lowest":"#060e20","secondary-container":"#00a572","error-container":"#93000a","on-secondary-fixed-variant":"#005236","outline-variant":"#464555","on-primary-fixed-variant":"#321ed2","on-primary-fixed":"#0f0069","on-tertiary-fixed-variant":"#004395","surface-container-low":"#131b2e","tertiary":"#adc6ff","on-tertiary-container":"#fdfbff","on-secondary-container":"#00311f","error":"#ffb4ab","inverse-surface":"#dae2fd","on-error":"#690005","surface-container-high":"#222a3d","on-surface":"#dae2fd","on-primary-container":"#fefaff","surface":"#0b1326","on-secondary-fixed":"#002113","surface-container-highest":"#2d3449","primary-fixed":"#e2dfff","outline":"#918fa1","on-primary":"#1d00a5","surface-variant":"#2d3449"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"gutter-desktop":"1.5rem","margin":"1rem","margin-desktop":"2rem","space-xs":"0.25rem","space-2xl":"3rem","gutter":"1rem","space-xl":"2rem","space-lg":"1.5rem","space-sm":"0.5rem","margin-tablet":"1.5rem","space-md":"1rem"},fontFamily:{"display-lg-mobile":["Plus Jakarta Sans"],"code-inline":["Inter"],"headline-sm":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"body-sm":["Inter"],"label-md":["Inter"],"headline-lg-mobile":["Plus Jakarta Sans"],"display-lg":["Plus Jakarta Sans"],"label-sm":["Inter"],"body-lg":["Inter"],"body-md":["Inter"],"headline-lg":["Plus Jakarta Sans"]},fontSize:{"display-lg-mobile":["32px",{"lineHeight":"40px","fontWeight":"700"}],"code-inline":["12px",{"lineHeight":"16px","fontWeight":"500"}],"headline-sm":["18px",{"lineHeight":"26px","fontWeight":"600"}],"headline-md":["24px",{"lineHeight":"32px","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"label-md":["13px",{"lineHeight":"18px","fontWeight":"500"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","fontWeight":"600"}],"display-lg":["48px",{"lineHeight":"56px","fontWeight":"700"}],"label-sm":["11px",{"lineHeight":"16px","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"26px","fontWeight":"400"}],"body-md":["14px",{"lineHeight":"22px","fontWeight":"400"}],"headline-lg":["32px",{"lineHeight":"40px","fontWeight":"600"}]}}}}</script></head><body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen selection:bg-primary-container selection:text-on-primary-container"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col"><div class="h-16 px-space-md flex items-center justify-between gap-space-sm bg-surface-container"><div class="flex items-center gap-space-sm min-w-0"><img alt="ResilientLearn AI Brand Mark" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCk1SfqNXogjy6SEwCw_RvIzm-OG4SkP3vjw-tCUVwcQI3rJeWZh46ClsatbJ1d6RzRP-QddxF6UZwIlicKsAtHwWQ4qh7f7lnuPYoOQ6we1bZyD3DLBGf3JBhuD-5w4hdAS574ugjkzhLCYqd7DK7Zsxuq3Tx6z7_eCINbKo03GAc--LNKsDWu3ubc64tPsqlGLOpvEPcJyUFnMDtkH4dwx2itUcCq4MGWNBw21DXD"/><div class="flex flex-col min-w-0"><span class="font-headline-sm text-headline-sm text-on-surface truncate">ResilientLearn</span><span class="font-label-sm text-label-sm text-secondary truncate">v2.4 Core • Local Neural OS</span></div></div><button aria-label="Collapse navigation" class="p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-space-md">keyboard_double_arrow_left</span></button></div><div class="px-space-md py-space-sm"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline px-space-sm">Learning Workspace</span></div><nav class="flex flex-col gap-space-xs px-space-sm" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm"><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="dashboard" href="#">Dashboard</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="subjects" href="#">Subjects</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="source-library" href="#">Source Library</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="smart-import" href="#">Smart Import</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="interactive-ai-tutor" href="#">Interactive AI Tutor</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="active-recall-practice" href="#">Active Recall &amp; Practice</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="device-local-ai" href="#">Device &amp; Local AI</a></nav></div><div class="p-space-md m-space-sm rounded-xl bg-surface-container flex flex-col gap-space-xs"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-on-surface-variant">Local NPU Cache</span><span class="font-code-inline text-code-inline text-secondary">4.2 GB / 8 GB</span></div><div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden"><div class="h-full bg-secondary rounded-full w-[52%]"></div></div><div class="flex items-center gap-space-xs pt-space-xs"><span class="w-2 h-2 rounded-full bg-secondary"></span><span class="font-label-sm text-label-sm text-on-surface-variant">Zero-Egress Execution Active</span></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 z-40 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 w-full px-space-lg flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md flex-1 max-w-xl"><div class="flex items-center w-full gap-space-sm px-space-md py-space-xs rounded-lg bg-surface-container-low text-on-surface-variant focus-within:bg-surface-container"><span class="material-symbols-outlined text-space-md">search</span><span class="font-body-sm text-body-sm flex-1 truncate text-outline">Search sources, concepts, commands... ⌘K</span><kbd class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-code-inline text-code-inline">⌘K</kbd></div></div><div class="flex items-center gap-space-md"><div class="hidden xl:flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container-low"><span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface-variant">Hybrid Mode: Online <span class="text-secondary font-code-inline">(Local AI: 14ms | Cloud Sync)</span></span></div><div class="flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container"><span class="material-symbols-outlined text-space-md text-secondary">shield</span><span class="font-label-sm text-label-sm text-on-surface">Device AI Locked</span></div><div class="flex items-center gap-space-sm pl-space-xs"><div class="flex flex-col text-right hidden lg:flex"><span class="font-label-md text-label-md text-on-surface font-semibold">Alex Rivera</span><span class="font-label-sm text-label-sm text-on-surface-variant">CS &amp; Machine Learning</span></div><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhtoiDh1prBteVugHhJ2xoueCwNJuIdFRAH1sL7jfDqyWbnPmq1j43ki5jTlhAEZDqZyvLj94JclQsVlN3RlzOmn1wlHTzvuTKx7VDUAamNQ0ga-2Nbjx9gydylWMjvLEc75t_xLSraf4a81tNpcUyOJZ-_JjTnIl9EAoZmVBNNDNW4w2TCzPVDa1LLnNCuSmKREa83fyKVmH7Dxo6wt1tfvkTImSdSlJqN7BMceY"/></div></div></div></header><main class="w-full pt-16 bg-surface min-h-screen px-space-lg"><div class="flex flex-col w-full">
+<!-- Top Session Meta Bar -->
+<header class="w-full pb-space-md pt-space-xs flex flex-wrap items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="flex items-center justify-center w-10 h-10 rounded-xl bg-primary-container text-on-primary-container shadow-md">
+<span class="material-symbols-outlined text-space-lg" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">Socratic Session #412</span>
+<span class="px-space-xs py-0.5 rounded text-secondary bg-surface-container-high font-code-inline text-code-inline">CS-408 Active Context</span>
+<span class="px-space-xs py-0.5 rounded text-tertiary bg-surface-container-high font-code-inline text-code-inline">Llama-3.2-3B-Q4</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Dissecting Multi-Head Attention &amp; Softmax Invariants • Neural Local Execution</p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="flex items-center gap-space-xs px-space-md py-1.5 rounded-lg bg-surface-container-low shadow-sm">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-on-surface">Zero-Egress Active</span>
+<span class="font-code-inline text-code-inline text-outline">(0B Uploaded)</span>
+</div>
+<button class="flex items-center gap-space-xs px-space-md py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors shadow-sm">
+<span class="material-symbols-outlined text-space-md">history</span>
+<span>Replay Ledger</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md py-1.5 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md hover:opacity-90 transition-opacity shadow-sm">
+<span class="material-symbols-outlined text-space-md">bookmark</span>
+<span>Export Synapses</span>
+</button>
+</div>
+</header>
+<!-- Three Contextual Column Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md items-start pb-space-2xl">
+<!-- LEFT COLUMN: Source Access & Subject Scope Controller -->
+<aside class="lg:col-span-3 flex flex-col gap-space-md">
+<!-- Source Access Governance Card -->
+<section class="bg-surface-container-low p-space-md rounded-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-space-md" style="font-variation-settings: 'FILL' 1;">security</span>
+<h2 class="font-label-md text-label-md text-on-surface uppercase tracking-wider font-semibold">Source Governance</h2>
+</div>
+<span class="px-space-xs py-0.5 rounded text-secondary bg-surface-container-highest font-label-sm text-label-sm font-semibold">STRICT</span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-lowest">
+<div class="flex items-start gap-space-xs text-outline">
+<span class="material-symbols-outlined text-space-md text-secondary shrink-0 mt-0.5">verified_user</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+<strong class="text-on-surface font-semibold">Zero-Trust Local Scope:</strong> Tutor can strictly evaluate checked sources only. Arbitrary file system egress is mathematically prevented.
+            </p>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Target Domain</span>
+<div class="p-space-sm rounded-lg bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-space-xs min-w-0">
+<span class="material-symbols-outlined text-primary text-space-md">schema</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate">AI &amp; Machine Learning (CS-408)</span>
+</div>
+<span class="material-symbols-outlined text-outline text-space-md">expand_more</span>
+</div>
+</div>
+<!-- Grounded Source Selector -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between pb-space-xs">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Local Mounted Vector Chunks</span>
+<button class="font-label-sm text-label-sm text-primary hover:underline">Select All</button>
+</div>
+<div class="flex flex-col gap-space-xs" id="source-list">
+<!-- Source 1 -->
+<label class="flex items-start gap-space-sm p-space-sm rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors cursor-pointer">
+<input checked="" class="mt-1 w-4 h-4 rounded text-primary-container accent-primary-container bg-surface-container-highest cursor-pointer" type="checkbox"/>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-space-md text-error">picture_as_pdf</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate">Vaswani_Attention_Is_All_You_Need.pdf</span>
+</div>
+<div class="flex items-center gap-space-xs mt-0.5 text-outline font-code-inline text-code-inline">
+<span>12p</span>
+<span>•</span>
+<span class="text-secondary">142 chunks</span>
+<span>•</span>
+<span>OPFS Verified</span>
+</div>
+</div>
+</label>
+<!-- Source 2 -->
+<label class="flex items-start gap-space-sm p-space-sm rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors cursor-pointer">
+<input checked="" class="mt-1 w-4 h-4 rounded text-primary-container accent-primary-container bg-surface-container-highest cursor-pointer" type="checkbox"/>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-space-md text-tertiary">article</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate">MIT_6.824_Distributed_Systems_Lec14.txt</span>
+</div>
+<div class="flex items-center gap-space-xs mt-0.5 text-outline font-code-inline text-code-inline">
+<span>45 KB</span>
+<span>•</span>
+<span class="text-secondary">38 chunks</span>
+<span>•</span>
+<span>Indexed</span>
+</div>
+</div>
+</label>
+<!-- Source 3 -->
+<label class="flex items-start gap-space-sm p-space-sm rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors cursor-pointer">
+<input checked="" class="mt-1 w-4 h-4 rounded text-primary-container accent-primary-container bg-surface-container-highest cursor-pointer" type="checkbox"/>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-space-md text-error">picture_as_pdf</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate">Cormen_CLRS_Ch24_ShortestPaths.pdf</span>
+</div>
+<div class="flex items-center gap-space-xs mt-0.5 text-outline font-code-inline text-code-inline">
+<span>48p</span>
+<span>•</span>
+<span class="text-secondary">196 chunks</span>
+<span>•</span>
+<span>Cached</span>
+</div>
+</div>
+</label>
+<!-- Source 4: Unchecked -->
+<label class="flex items-start gap-space-sm p-space-sm rounded-lg bg-surface-container/50 opacity-60 hover:opacity-100 hover:bg-surface-container transition-all cursor-pointer">
+<input class="mt-1 w-4 h-4 rounded text-primary-container accent-primary-container bg-surface-container-highest cursor-pointer" type="checkbox"/>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-space-md text-outline">description</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate">Personal_Research_Draft_Unverified.md</span>
+</div>
+<div class="flex items-center gap-space-xs mt-0.5 text-outline font-code-inline text-code-inline">
+<span>18 KB</span>
+<span>•</span>
+<span>Scope Excluded</span>
+</div>
+</div>
+</label>
+<!-- Source 5: Unchecked -->
+<label class="flex items-start gap-space-sm p-space-sm rounded-lg bg-surface-container/50 opacity-60 hover:opacity-100 hover:bg-surface-container transition-all cursor-pointer">
+<input class="mt-1 w-4 h-4 rounded text-primary-container accent-primary-container bg-surface-container-highest cursor-pointer" type="checkbox"/>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-space-md text-outline">picture_as_pdf</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate">Exam_Practice_Archive.pdf</span>
+</div>
+<div class="flex items-center gap-space-xs mt-0.5 text-outline font-code-inline text-code-inline">
+<span>3.4 MB</span>
+<span>•</span>
+<span>Scope Excluded</span>
+</div>
+</div>
+</label>
+</div>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-highest/60 flex flex-col gap-space-xs">
+<div class="flex items-center justify-between text-on-surface">
+<span class="font-label-sm text-label-sm">Active Ingested Context</span>
+<span class="font-code-inline text-code-inline text-secondary font-semibold">376 Chunks</span>
+</div>
+<div class="w-full bg-surface-container-low h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 68%;"></div>
+</div>
+<span class="font-code-inline text-code-inline text-outline text-right">~42,100 / 64,000 tokens</span>
+</div>
+</section>
+<!-- Execution Mode Controller -->
+<section class="bg-surface-container-low p-space-md rounded-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-space-md">memory</span>
+<h3 class="font-label-md text-label-md text-on-surface uppercase tracking-wider font-semibold">Execution Engine</h3>
+</div>
+<span class="px-space-xs py-0.5 rounded text-secondary bg-surface-container font-code-inline text-code-inline">WebGPU 4-bit</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<div class="p-space-sm rounded-lg bg-surface-container flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-medium">Llama-3.2-3B-Q4</span>
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+</div>
+<div class="flex items-center justify-between font-code-inline text-code-inline text-on-surface-variant">
+<span>On-Device Core</span>
+<span>16ms / token</span>
+</div>
+</div>
+</div>
+<!-- Honest Capability Status Notice -->
+<div class="p-space-sm rounded-lg bg-surface-container-lowest flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs text-primary">
+<span class="material-symbols-outlined text-space-md">info</span>
+<span class="font-label-sm text-label-sm font-semibold">Engine Boundary Notice</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Offline capabilities are restricted to single-turn Socratic guidance, algebraic verification, and vector chunk recall. Multimodal rendering and whole-text synthesis invoke Cloud Neural Fallback upon approval.
+          </p>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="font-body-sm text-body-sm text-outline">Cloud Deep-Check</span>
+<button aria-checked="false" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-surface-container-highest transition-colors ease-in-out focus:outline-none" id="toggle-cloud" role="switch">
+<span class="sr-only">Toggle Cloud Fallback</span>
+<span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-on-surface shadow ring-0 transition duration-200 ease-in-out translate-x-0.5 mt-0.5" id="toggle-knob"></span>
+</button>
+</div>
+</section>
+<!-- Pedagogical Vector Heatmap Mini Visual -->
+<section class="bg-surface-container-low p-space-md rounded-xl shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Source Vector Density</span>
+<span class="font-code-inline text-code-inline text-outline">k-NN k=5</span>
+</div>
+<div class="h-16 w-full flex items-end gap-1 px-1 py-2 bg-surface-container-lowest rounded-lg">
+<div class="flex-1 bg-secondary rounded-t" style="height: 75%;"></div>
+<div class="flex-1 bg-secondary/80 rounded-t" style="height: 90%;"></div>
+<div class="flex-1 bg-secondary rounded-t" style="height: 45%;"></div>
+<div class="flex-1 bg-primary/70 rounded-t" style="height: 60%;"></div>
+<div class="flex-1 bg-primary rounded-t" style="height: 100%;"></div>
+<div class="flex-1 bg-primary/80 rounded-t" style="height: 80%;"></div>
+<div class="flex-1 bg-secondary rounded-t" style="height: 35%;"></div>
+<div class="flex-1 bg-secondary/60 rounded-t" style="height: 50%;"></div>
+<div class="flex-1 bg-primary/60 rounded-t" style="height: 65%;"></div>
+<div class="flex-1 bg-secondary rounded-t" style="height: 85%;"></div>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-outline">
+<span>Embedding space #04</span>
+<span class="text-secondary font-code-inline">Sim: 0.942</span>
+</div>
+</section>
+</aside>
+<!-- CENTRAL COLUMN: Main Flexible Dialogue & Socratic Learning Stream -->
+<main class="lg:col-span-6 flex flex-col gap-space-md min-w-0">
+<!-- Session Header & Pedagogical Objectives -->
+<div class="bg-surface-container-low p-space-md rounded-xl shadow-sm flex flex-col gap-space-sm">
+<div class="flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-space-md">school</span>
+<span class="font-label-md text-label-md text-secondary uppercase tracking-wider font-semibold">Active Pedagogical Goal</span>
+</div>
+<span class="px-space-xs py-0.5 rounded text-outline bg-surface-container font-label-sm text-label-sm">Stage 3 of 5</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface">
+          Formulate why scaled dot-product attention implements a <span class="font-code-inline text-code-inline text-primary bg-surface-container px-1 py-0.5 rounded">\sqrt{d_k}</span> normalization factor and how query-key projection variance governs the gradient behavior of the Softmax distribution.
+        </p>
+<!-- Fast Learning Action Chips -->
+<div class="flex flex-wrap items-center gap-space-xs pt-space-xs">
+<button class="px-space-sm py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface text-label-sm font-label-sm flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-space-md text-tertiary">lightbulb</span>
+<span>Explain Simply (Analogy)</span>
+</button>
+<button class="px-space-sm py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface text-label-sm font-label-sm flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-space-md text-secondary">pin</span>
+<span>Numerical Example</span>
+</button>
+<button class="px-space-sm py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface text-label-sm font-label-sm flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-space-md text-primary">quiz</span>
+<span>Test My Understanding</span>
+</button>
+<button class="px-space-sm py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface text-label-sm font-label-sm flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-space-md text-on-surface-variant">functions</span>
+<span>Step-by-Step Proof</span>
+</button>
+</div>
+</div>
+<!-- Dialogue Thread Container -->
+<div class="flex flex-col gap-space-md">
+<!-- Turn 1: Socratic AI Prompt -->
+<article class="bg-surface-container-low p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-6 h-6 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-label-sm">AI</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">ResilientLearn Socratic Core</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container font-label-sm text-label-sm text-secondary">Local Neural</span>
+</div>
+<span class="font-code-inline text-code-inline text-outline">10:41 AM</span>
+</div>
+<div class="flex flex-col gap-space-sm text-on-surface">
+<p class="font-body-md text-body-md leading-relaxed">
+              Examine Equation 1 in Vaswani et al. (Page 3). Suppose the individual components of your query vector <span class="font-code-inline text-code-inline bg-surface-container px-1 py-0.5 rounded text-primary">q</span> and key vector <span class="font-code-inline text-code-inline bg-surface-container px-1 py-0.5 rounded text-primary">k</span> are independent random variables with zero mean and unit variance (<span class="font-code-inline text-code-inline bg-surface-container px-1 py-0.5 rounded text-secondary">\mu = 0, \sigma^2 = 1</span>).
+            </p>
+<p class="font-body-md text-body-md leading-relaxed">
+              Why does their inner product <span class="font-code-inline text-code-inline bg-surface-container px-1 py-0.5 rounded text-primary">q \cdot k = \sum_{i=1}^{d_k} q_i k_i</span> increase in variance proportionally to <span class="font-code-inline text-code-inline bg-surface-container px-1 py-0.5 rounded text-secondary">d_k</span>? Before computing the scalar normalization, what is the exact expectation and variance of an individual term <span class="font-code-inline text-code-inline bg-surface-container px-1 py-0.5 rounded text-tertiary">q_i k_i</span>?
+            </p>
+</div>
+<!-- Grounded Citation Chip -->
+<div class="flex items-center gap-space-xs p-space-xs px-space-sm rounded-lg bg-surface-container self-start">
+<span class="material-symbols-outlined text-space-md text-primary">attachment</span>
+<span class="font-label-sm text-label-sm text-on-surface">Grounded Anchor:</span>
+<span class="font-code-inline text-code-inline text-secondary">Vaswani et al. 2017 • Section 3.2, p.3</span>
+</div>
+</article>
+<!-- Turn 2: Student Input -->
+<article class="bg-surface-container-high/60 p-space-md rounded-xl shadow-sm flex flex-col gap-space-sm ml-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-6 h-6 rounded-md bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold text-label-sm">AR</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Alex Rivera (You)</span>
+</div>
+<span class="font-code-inline text-code-inline text-outline">10:43 AM</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+            Since each component is independent with mean 0 and variance 1, the product <span class="font-code-inline text-code-inline bg-surface-container px-1 py-0.5 rounded text-primary">q_i \cdot k_i</span> has mean 0 and variance 1. When we sum over <span class="font-code-inline text-code-inline bg-surface-container px-1 py-0.5 rounded text-secondary">d_k</span> components, the total variance becomes <span class="font-code-inline text-code-inline bg-surface-container px-1 py-0.5 rounded text-secondary">d_k</span>. Therefore, its standard deviation is <span class="font-code-inline text-code-inline bg-surface-container px-1 py-0.5 rounded text-secondary">\sqrt{d_k}</span>.
+          </p>
+</article>
+<!-- Turn 3: AI Pedagogical Evaluation (Structured Feedback Card) -->
+<article class="bg-surface-container-low p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex flex-wrap items-center justify-between gap-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="w-6 h-6 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-label-sm">AI</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Pedagogical Evaluation</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="px-space-xs py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+<span>Correct Mathematical Intuition</span>
+</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container text-secondary font-code-inline text-code-inline">Mastery: 94%</span>
+</div>
+</div>
+<!-- Structured Grounded Explanation -->
+<div class="flex flex-col gap-space-sm text-on-surface">
+<p class="font-body-md text-body-md leading-relaxed">
+              Precisely derived. Because the variance equals <span class="font-code-inline text-code-inline bg-surface-container px-1 py-0.5 rounded text-secondary">d_k</span> and the standard deviation is <span class="font-code-inline text-code-inline bg-surface-container px-1 py-0.5 rounded text-secondary">\sqrt{d_k}</span>, for large projection dimensions (e.g., <span class="font-code-inline text-code-inline bg-surface-container px-1 py-0.5 rounded text-outline">d_k = 64</span> or <span class="font-code-inline text-code-inline bg-surface-container px-1 py-0.5 rounded text-outline">128</span>), unscaled dot products grow wide in scale.
+            </p>
+<p class="font-body-md text-body-md leading-relaxed">
+              When these scaled magnitudes enter the softmax operator:
+            </p>
+<!-- Mathematical Render Card -->
+<div class="p-space-sm rounded-lg bg-surface-container-lowest font-code-inline text-body-sm text-tertiary flex items-center justify-center overflow-x-auto">
+<span>\text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V</span>
+</div>
+<p class="font-body-md text-body-md leading-relaxed">
+              The high values push softmax into saturated regions where gradients approach zero (<span class="font-code-inline text-code-inline bg-surface-container px-1 py-0.5 rounded text-error">\partial S_i / \partial z_j \approx 0</span>), destroying gradient flow during backpropagation.
+            </p>
+</div>
+<!-- Interactive Evidence Accordion -->
+<div class="rounded-lg bg-surface-container overflow-hidden">
+<button class="w-full p-space-sm flex items-center justify-between text-left hover:bg-surface-container-high transition-colors" onclick="document.getElementById('evidence-detail').classList.toggle('hidden')">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-space-md">fact_check</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Evidence Grounding: Vaswani et al., Section 3.2.1, lines 112–118</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="px-space-xs py-0.5 rounded bg-surface-container-highest text-secondary font-code-inline text-code-inline">Cosine Sim: 0.96</span>
+<span class="material-symbols-outlined text-space-md text-outline">expand_more</span>
+</div>
+</button>
+<div class="p-space-md bg-surface-container-lowest text-on-surface-variant font-body-sm text-body-sm flex flex-col gap-space-xs border-t-0" id="evidence-detail">
+<blockquote class="italic text-on-surface pl-space-sm bg-surface-container/30 py-1 rounded">
+                "To illustrate why the dot products get large, assume that the components of q and k are independent random variables with mean 0 and variance 1. Then their dot product, q · k = \sum_{i=1}^{d_k} q_i k_i, has mean 0 and variance d_k."
+              </blockquote>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="font-code-inline text-code-inline text-outline">Digest SHA-256: 7f8a92...c41e</span>
+<button class="text-primary hover:underline font-label-sm text-label-sm flex items-center gap-1">
+<span>Verify Local Hash</span>
+<span class="material-symbols-outlined text-space-md">open_in_new</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Scaffolding Hint Box -->
+<div class="p-space-sm rounded-lg bg-surface-container-highest/40 flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-space-md">tips_and_updates</span>
+<span class="font-body-sm text-body-sm text-on-surface">Pedagogical Scaffold: Next Sub-problem</span>
+</div>
+<button class="px-space-sm py-1 rounded bg-surface-container hover:bg-surface-container-high text-primary font-label-sm text-label-sm transition-colors" onclick="this.textContent = 'Consider what happens when rank(QK^T) &lt; d_model in multi-head setups.'">
+              Reveal Step 2 Question
+            </button>
+</div>
+<!-- Socratic Card Action Toolbar -->
+<div class="flex flex-wrap items-center justify-between gap-space-xs pt-space-xs text-outline">
+<div class="flex items-center gap-space-xs">
+<button class="p-1.5 rounded-lg hover:bg-surface-container hover:text-on-surface transition-colors" title="Save to Chapter 4 Notes">
+<span class="material-symbols-outlined text-space-md">note_add</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-surface-container hover:text-on-surface transition-colors" title="Copy Socratic Derivation">
+<span class="material-symbols-outlined text-space-md">content_copy</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-surface-container hover:text-on-surface transition-colors" title="Regenerate with Alternative Pedagogy">
+<span class="material-symbols-outlined text-space-md">autorenew</span>
+</button>
+</div>
+<button class="flex items-center gap-1 text-label-sm font-label-sm text-outline hover:text-error transition-colors">
+<span class="material-symbols-outlined text-space-md">flag</span>
+<span>Report Potential Hallucination</span>
+</button>
+</div>
+</article>
+</div>
+<!-- Real-Time Capability Notice -->
+<div class="p-space-sm rounded-xl bg-surface-container-low shadow-sm flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-tertiary text-space-md">dns</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">
+<strong class="text-on-surface font-semibold">Local NPU Scope Active:</strong> Socratic math validation on-device (16ms). Graph visualization requires Cloud Synapse.
+          </p>
+</div>
+<button class="px-space-sm py-1 rounded bg-tertiary-container text-on-tertiary-container font-label-sm text-label-sm font-semibold shrink-0 hover:opacity-90">
+          Authorize Cloud Proof
+        </button>
+</div>
+<!-- Socratic Input Control Center -->
+<section class="bg-surface-container-low p-space-md rounded-xl shadow-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between text-outline pb-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Derivation Input</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-secondary font-code-inline text-code-inline">Markdown &amp; LaTeX</span>
+</div>
+<span class="font-code-inline text-code-inline">⌘+Enter to Evaluate</span>
+</div>
+<div class="relative">
+<textarea class="w-full bg-surface-container-lowest text-on-surface p-space-md rounded-lg font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-primary-container resize-none" placeholder="State your algebraic proof, raise an edge condition, or challenge the normalization assumption..." rows="3"></textarea>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-space-sm pt-space-xs">
+<div class="flex items-center gap-space-xs">
+<button class="p-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-1 font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-space-md">functions</span>
+<span>$ Math $</span>
+</button>
+<button class="p-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-1 font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-space-md">code</span>
+<span>Code Snippet</span>
+</button>
+<button class="p-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-secondary hover:text-secondary-fixed transition-colors flex items-center gap-1 font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-space-md">mic</span>
+<span>Whisper Local</span>
+</button>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-md py-2 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md font-semibold hover:opacity-95 transition-opacity flex items-center gap-space-xs shadow-sm">
+<span>Submit Argument</span>
+<span class="material-symbols-outlined text-space-md">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- RIGHT COLUMN: Collapsible Concept Explanation & Evidence Inspector -->
+<aside class="lg:col-span-3 flex flex-col gap-space-md">
+<!-- Grounding Inspector Header -->
+<section class="bg-surface-container-low p-space-md rounded-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-space-md">hub</span>
+<h3 class="font-label-md text-label-md text-on-surface uppercase tracking-wider font-semibold">Concept DNA</h3>
+</div>
+<button class="p-1 rounded text-outline hover:text-on-surface">
+<span class="material-symbols-outlined text-space-md">unfold_less</span>
+</button>
+</div>
+<!-- Active Focused Node -->
+<div class="flex flex-col gap-space-xs p-space-sm rounded-lg bg-surface-container">
+<span class="font-label-sm text-label-sm text-primary uppercase font-semibold">Focused Epistemic Node</span>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Softmax Saturation Invariant</h4>
+<span class="font-code-inline text-code-inline text-outline">Taxonomy: AI &gt; Transformers &gt; Normalization</span>
+</div>
+<!-- Live Grounded Proof Excerpt -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Live Grounded Source Excerpt</span>
+<span class="material-symbols-outlined text-secondary text-space-md">verified</span>
+</div>
+<div class="p-space-md rounded-lg bg-surface-container-lowest flex flex-col gap-space-sm shadow-inner">
+<div class="flex items-center gap-space-xs font-code-inline text-code-inline text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>Vaswani et al. • Page 4, Col 1</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface italic leading-relaxed">
+              "We suspect that for large values of d_k, the dot products grow large in magnitude, pushing the softmax function into regions with extremely small gradients. To counteract this effect, we scale the dot products by 1 / \sqrt{d_k}."
+            </p>
+<a class="mt-space-xs flex items-center justify-between text-primary hover:text-primary-fixed transition-colors font-label-sm text-label-sm pt-space-xs bg-surface-container/40 p-2 rounded" href="#">
+<span class="font-semibold">Open in Split Document Reader</span>
+<span class="material-symbols-outlined text-space-md">open_in_new</span>
+</a>
+</div>
+</div>
+<!-- Prerequisite Mastery Mini-Graph -->
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Prerequisite Epistemic Graph</span>
+<div class="flex flex-col gap-space-xs">
+<!-- Mastery Item 1 -->
+<div class="flex flex-col gap-1 p-space-xs rounded bg-surface-container">
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<span class="text-on-surface">Dot Product Geometry</span>
+<span class="text-secondary font-code-inline text-code-inline font-semibold">98% Solid</span>
+</div>
+<div class="w-full bg-surface-container-lowest h-1 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 98%;"></div>
+</div>
+</div>
+<!-- Mastery Item 2 -->
+<div class="flex flex-col gap-1 p-space-xs rounded bg-surface-container">
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<span class="text-on-surface">Softmax Derivative Curve</span>
+<span class="text-tertiary font-code-inline text-code-inline font-semibold">82% Review</span>
+</div>
+<div class="w-full bg-surface-container-lowest h-1 rounded-full overflow-hidden">
+<div class="bg-tertiary h-full rounded-full" style="width: 82%;"></div>
+</div>
+</div>
+<!-- Mastery Item 3 -->
+<div class="flex flex-col gap-1 p-space-xs rounded bg-surface-container">
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<span class="text-on-surface">Linear Projection Rank</span>
+<span class="text-outline font-code-inline text-code-inline">In Progress</span>
+</div>
+<div class="w-full bg-surface-container-lowest h-1 rounded-full overflow-hidden">
+<div class="bg-outline h-full rounded-full" style="width: 44%;"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Diagnostic Quick Quiz Trigger -->
+<div class="p-space-md rounded-xl bg-surface-container flex flex-col gap-space-sm">
+<div class="flex items-center gap-space-xs text-on-surface">
+<span class="material-symbols-outlined text-primary text-space-md">dynamic_form</span>
+<span class="font-label-md text-label-md font-semibold">Diagnostic Pulse Check</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Test this sub-concept now with 2 rapid-fire questions to lock in long-term vector recall.
+          </p>
+<button class="w-full py-2 rounded-lg bg-surface-container-highest hover:bg-surface-bright text-on-surface font-label-md text-label-md font-semibold transition-colors flex items-center justify-center gap-1">
+<span>Launch Quick Probe (90s)</span>
+<span class="material-symbols-outlined text-space-md">bolt</span>
+</button>
+</div>
+</section>
+<!-- Pedagogical Source Digest Card -->
+<section class="bg-surface-container-low p-space-md rounded-xl shadow-sm flex flex-col gap-space-xs text-outline">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase font-semibold">Local Storage Footprint</span>
+<span class="font-code-inline text-code-inline text-secondary">OPFS Active</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Vaswani et al. weights and local KV-cache are preserved in browser Origin Private File System. Clean reload guarantees zero remote data telemetry.
+        </p>
+</section>
+</aside>
+</div>
+<!-- Client-side Interactive Behavior -->
+<script>
+    const cloudToggle = document.getElementById('toggle-cloud');
+    const cloudKnob = document.getElementById('toggle-knob');
+    let cloudActive = false;
+
+    if (cloudToggle && cloudKnob) {
+      cloudToggle.addEventListener('click', () => {
+        cloudActive = !cloudActive;
+        cloudToggle.setAttribute('aria-checked', cloudActive.toString());
+        if (cloudActive) {
+          cloudToggle.classList.remove('bg-surface-container-highest');
+          cloudToggle.classList.add('bg-primary-container');
+          cloudKnob.classList.remove('translate-x-0.5');
+          cloudKnob.classList.add('translate-x-5');
+        } else {
+          cloudToggle.classList.add('bg-surface-container-highest');
+          cloudToggle.classList.remove('bg-primary-container');
+          cloudKnob.classList.add('translate-x-0.5');
+          cloudKnob.classList.remove('translate-x-5');
+        }
+      });
+    }
+  </script>
+</div></main></div></body></html>

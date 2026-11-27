@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_blank" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-primary-fixed-variant":"#321ed2","primary-container":"#635bff","secondary-fixed":"#6ffbbe","primary-fixed":"#e2dfff","on-secondary-fixed":"#002113","surface":"#0b1326","on-primary-fixed":"#0f0069","on-background":"#dae2fd","on-tertiary-fixed":"#001a42","primary-fixed-dim":"#c3c0ff","tertiary":"#adc6ff","secondary-fixed-dim":"#4edea3","on-secondary":"#003824","surface-variant":"#2d3449","outline":"#918fa1","on-secondary-fixed-variant":"#005236","on-tertiary-container":"#fdfbff","on-error":"#690005","on-tertiary-fixed-variant":"#004395","tertiary-fixed":"#d8e2ff","on-surface-variant":"#c7c4d8","inverse-primary":"#4c42e9","surface-container-high":"#222a3d","outline-variant":"#464555","primary":"#c3c0ff","on-primary":"#1d00a5","tertiary-container":"#1f70e3","surface-container-highest":"#2d3449","surface-tint":"#c3c0ff","inverse-surface":"#dae2fd","surface-bright":"#31394d","tertiary-fixed-dim":"#adc6ff","surface-container":"#171f33","secondary":"#4edea3","error":"#ffb4ab","inverse-on-surface":"#283044","on-error-container":"#ffdad6","background":"#0b1326","error-container":"#93000a","on-primary-container":"#fefaff","on-secondary-container":"#00311f","secondary-container":"#00a572","surface-container-low":"#131b2e","on-tertiary":"#002e6a","surface-dim":"#0b1326","surface-container-lowest":"#060e20","on-surface":"#dae2fd"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"margin-desktop":"2rem","gutter-desktop":"1.5rem","space-md":"1rem","margin-tablet":"1.5rem","margin":"1rem","space-2xl":"3rem","space-xs":"0.25rem","gutter":"1rem","space-sm":"0.5rem","space-lg":"1.5rem","space-xl":"2rem"},fontFamily:{"headline-lg":["Plus Jakarta Sans"],"headline-lg-mobile":["Plus Jakarta Sans"],"display-lg":["Plus Jakarta Sans"],"label-sm":["Inter"],"body-lg":["Inter"],"code-inline":["Inter"],"headline-sm":["Plus Jakarta Sans"],"body-md":["Inter"],"body-sm":["Inter"],"headline-md":["Plus Jakarta Sans"],"label-md":["Inter"],"display-lg-mobile":["Plus Jakarta Sans"]},fontSize:{"headline-lg":["32px",{"lineHeight":"40px","fontWeight":"600"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","fontWeight":"600"}],"display-lg":["48px",{"lineHeight":"56px","fontWeight":"700"}],"label-sm":["11px",{"lineHeight":"16px","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"26px","fontWeight":"400"}],"code-inline":["12px",{"lineHeight":"16px","fontWeight":"500"}],"headline-sm":["18px",{"lineHeight":"26px","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"22px","fontWeight":"400"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"headline-md":["24px",{"lineHeight":"32px","fontWeight":"600"}],"label-md":["13px",{"lineHeight":"18px","fontWeight":"500"}],"display-lg-mobile":["32px",{"lineHeight":"40px","fontWeight":"700"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><main class="w-full bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- Interactive Wizard Container -->
+<div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+<!-- Top System Nav & Status Ribbon -->
+<header class="flex flex-col md:flex-row md:items-center justify-between pb-8 gap-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center text-on-primary-container shadow-md">
+<span class="material-symbols-outlined text-[24px]">memory</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">ResilientLearn AI</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary/10 text-secondary">v2.4 Core</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Cognitive Operating System Architecture • System Boot</p>
+</div>
+</div>
+<!-- Realtime Edge Engine Telemetry Chip -->
+<div class="flex items-center gap-2 self-start md:self-auto bg-surface-container-low px-3 py-1.5 rounded-full shadow-sm">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-code-inline text-code-inline text-on-surface">Local NPU: WebGPU Ready</span>
+<span class="text-outline-variant font-code-inline text-code-inline">•</span>
+<span class="font-code-inline text-code-inline text-secondary">Zero-Egress Mode</span>
+</div>
+</header>
+<!-- 4-Step Milestone Progress Bar -->
+<nav aria-label="Onboarding Progress" class="w-full bg-surface-container-low p-4 sm:p-6 rounded-xl shadow-md mb-8">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 relative">
+<!-- Step 1: Completed -->
+<button class="group flex items-center gap-3 text-left transition-all cursor-pointer" id="step-nav-1" onclick="switchStep(1)">
+<div class="w-8 h-8 rounded-lg bg-secondary text-on-secondary flex items-center justify-center font-label-md text-label-md shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</div>
+<div class="min-w-0">
+<span class="font-label-sm text-label-sm text-secondary block uppercase tracking-wider">Step 01</span>
+<span class="font-headline-sm text-headline-sm text-on-surface truncate block">Learning Focus</span>
+</div>
+</button>
+<!-- Step 2: Completed -->
+<button class="group flex items-center gap-3 text-left transition-all cursor-pointer" id="step-nav-2" onclick="switchStep(2)">
+<div class="w-8 h-8 rounded-lg bg-secondary text-on-secondary flex items-center justify-center font-label-md text-label-md shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</div>
+<div class="min-w-0">
+<span class="font-label-sm text-label-sm text-secondary block uppercase tracking-wider">Step 02</span>
+<span class="font-headline-sm text-headline-sm text-on-surface truncate block">Study Cadence</span>
+</div>
+</button>
+<!-- Step 3: Active Milestone -->
+<button class="group flex items-center gap-3 text-left transition-all cursor-pointer" id="step-nav-3" onclick="switchStep(3)">
+<div class="w-8 h-8 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center font-headline-sm text-headline-sm shrink-0 shadow-md">
+            3
+          </div>
+<div class="min-w-0">
+<span class="font-label-sm text-label-sm text-primary block uppercase tracking-wider">Step 03</span>
+<span class="font-headline-sm text-headline-sm text-on-surface truncate block">Privacy &amp; Engine</span>
+</div>
+</button>
+<!-- Step 4: Review -->
+<button class="group flex items-center gap-3 text-left transition-all opacity-60 hover:opacity-100 cursor-pointer" id="step-nav-4" onclick="switchStep(4)">
+<div class="w-8 h-8 rounded-lg bg-surface-container text-on-surface-variant flex items-center justify-center font-label-md text-label-md shrink-0">
+            4
+          </div>
+<div class="min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant block uppercase tracking-wider">Step 04</span>
+<span class="font-headline-sm text-headline-sm text-on-surface-variant truncate block">Review &amp; Launch</span>
+</div>
+</button>
+</div>
+<!-- Linear Micro Progress Track -->
+<div class="w-full h-1 bg-surface-container-highest rounded-full mt-5 overflow-hidden">
+<div class="h-full bg-gradient-to-r from-secondary via-primary-container to-primary transition-all duration-500 rounded-full" id="wizard-progress-bar" style="width: 75%;"></div>
+</div>
+</nav>
+<!-- Main Workspace Split Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Primary Configuration Pane (8 Cols) -->
+<section class="lg:col-span-8 space-y-6">
+<!-- STEP 1: Focus & Disciplines -->
+<div class="hidden bg-surface-container p-6 sm:p-8 rounded-xl shadow-md space-y-6" id="step-panel-1">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">Section 01</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-1">Target Learning Goals &amp; Core Disciplines</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Select the foundational domains to compile your local vector index and cognitive scaffolds.</p>
+</div>
+<div class="hidden sm:flex items-center gap-1.5 px-3 py-1 bg-surface-container-high rounded-full font-code-inline text-code-inline text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">folder_special</span>
+<span>Local Store #IDX-01</span>
+</div>
+</div>
+<!-- Discipline Chips Matrix -->
+<div>
+<label class="font-label-md text-label-md text-on-surface block mb-3">Disciplines (Multi-select)</label>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="discipline-matrix">
+<button class="discipline-chip p-4 rounded-xl text-left bg-surface-container-low hover:bg-surface-container-high transition-all flex items-start gap-3 shadow-sm active-chip bg-surface-container-high" onclick="toggleMulti(this, 'DSA')" type="button">
+<span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">account_tree</span>
+<div>
+<span class="font-label-md text-label-md text-on-surface font-semibold block">Data Structures &amp; Algorithms</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant block mt-0.5">Asymptotic analysis, trees, dynamic programming</span>
+</div>
+</button>
+<button class="discipline-chip p-4 rounded-xl text-left bg-surface-container-low hover:bg-surface-container-high transition-all flex items-start gap-3 shadow-sm active-chip bg-surface-container-high" onclick="toggleMulti(this, 'Distributed Systems')" type="button">
+<span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">dns</span>
+<div>
+<span class="font-label-md text-label-md text-on-surface font-semibold block">DBMS &amp; Distributed Systems</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant block mt-0.5">Raft consensus, WAL, sharding, ACID semantics</span>
+</div>
+</button>
+<button class="discipline-chip p-4 rounded-xl text-left bg-surface-container-low hover:bg-surface-container-high transition-all flex items-start gap-3 shadow-sm active-chip bg-surface-container-high" onclick="toggleMulti(this, 'Machine Learning')" type="button">
+<span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">neurology</span>
+<div>
+<span class="font-label-md text-label-md text-on-surface font-semibold block">Machine Learning &amp; Neural Architectures</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant block mt-0.5">Attention mechanisms, backprop, diffusion priors</span>
+</div>
+</button>
+<button class="discipline-chip p-4 rounded-xl text-left bg-surface-container-low hover:bg-surface-container-high transition-all flex items-start gap-3 shadow-sm" onclick="toggleMulti(this, 'Operating Systems')" type="button">
+<span class="material-symbols-outlined text-outline text-[20px] shrink-0 mt-0.5">terminal</span>
+<div>
+<span class="font-label-md text-label-md text-on-surface font-semibold block">Operating Systems &amp; Concurrency</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant block mt-0.5">POSIX, virtual memory, futex locks, kernel IPC</span>
+</div>
+</button>
+<button class="discipline-chip p-4 rounded-xl text-left bg-surface-container-low hover:bg-surface-container-high transition-all flex items-start gap-3 shadow-sm" onclick="toggleMulti(this, 'Discrete Math')" type="button">
+<span class="material-symbols-outlined text-outline text-[20px] shrink-0 mt-0.5">calculate</span>
+<div>
+<span class="font-label-md text-label-md text-on-surface font-semibold block">Discrete Mathematics</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant block mt-0.5">Graph theory, combinatorics, proof by induction</span>
+</div>
+</button>
+<button class="discipline-chip p-4 rounded-xl text-left bg-surface-container-low hover:bg-surface-container-high transition-all flex items-start gap-3 shadow-sm" onclick="toggleMulti(this, 'Competitive Prog')" type="button">
+<span class="material-symbols-outlined text-outline text-[20px] shrink-0 mt-0.5">code_blocks</span>
+<div>
+<span class="font-label-md text-label-md text-on-surface font-semibold block">Competitive Programming</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant block mt-0.5">Bit manipulation, segment trees, Olympiad problems</span>
+</div>
+</button>
+</div>
+</div>
+<!-- Target Milestone Options -->
+<div class="pt-4">
+<label class="font-label-md text-label-md text-on-surface block mb-3">Primary Target Milestone</label>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+<button class="milestone-pill p-3 rounded-lg bg-surface-container-low text-left hover:bg-surface-container-high transition-all flex flex-col justify-between h-24" onclick="selectMilestone(this, 'Technical Interviews')" type="button">
+<span class="material-symbols-outlined text-outline text-[18px]">business_center</span>
+<span class="font-label-md text-label-md text-on-surface leading-tight">Technical Interviews</span>
+</button>
+<button class="milestone-pill p-3 rounded-lg bg-surface-container-high text-left transition-all flex flex-col justify-between h-24 shadow-sm" onclick="selectMilestone(this, 'Research &amp; Derivation')" type="button">
+<span class="material-symbols-outlined text-secondary text-[18px]">biotech</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold leading-tight">Research &amp; Deep Derivation</span>
+</button>
+<button class="milestone-pill p-3 rounded-lg bg-surface-container-low text-left hover:bg-surface-container-high transition-all flex flex-col justify-between h-24" onclick="selectMilestone(this, 'University Coursework')" type="button">
+<span class="material-symbols-outlined text-outline text-[18px]">school</span>
+<span class="font-label-md text-label-md text-on-surface leading-tight">University Coursework</span>
+</button>
+<button class="milestone-pill p-3 rounded-lg bg-surface-container-low text-left hover:bg-surface-container-high transition-all flex flex-col justify-between h-24" onclick="selectMilestone(this, 'Self-Paced Mastery')" type="button">
+<span class="material-symbols-outlined text-outline text-[18px]">speed</span>
+<span class="font-label-md text-label-md text-on-surface leading-tight">Self-Paced Mastery</span>
+</button>
+</div>
+</div>
+</div>
+<!-- STEP 2: Study Habits & Cadence -->
+<div class="hidden bg-surface-container p-6 sm:p-8 rounded-xl shadow-md space-y-6" id="step-panel-2">
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">Section 02</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-1">Study Format &amp; Daily Cadence</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Configure your cognitive loop. Socratic synthesis challenges assumptions via real-time probing.</p>
+</div>
+<!-- Preferred Study Format -->
+<div class="space-y-3">
+<label class="font-label-md text-label-md text-on-surface block">Primary Interaction Paradigm</label>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div class="paradigm-card p-4 rounded-xl bg-surface-container-high cursor-pointer flex gap-3.5 shadow-sm transition-all" onclick="selectParadigm(this, 'Socratic Guided Dialogue')">
+<div class="w-8 h-8 rounded-lg bg-primary-container/20 text-primary-fixed flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">forum</span>
+</div>
+<div>
+<span class="font-headline-sm text-headline-sm text-on-surface block">Socratic Guided Dialogue</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 block">AI continuously probes your rationale and surfaces logic vulnerabilities.</span>
+</div>
+</div>
+<div class="paradigm-card p-4 rounded-xl bg-surface-container-low hover:bg-surface-container-high cursor-pointer flex gap-3.5 transition-all" onclick="selectParadigm(this, 'Spaced Active Recall')">
+<div class="w-8 h-8 rounded-lg bg-surface-variant text-on-surface-variant flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">style</span>
+</div>
+<div>
+<span class="font-headline-sm text-headline-sm text-on-surface block">Spaced Active Recall &amp; Flashcards</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 block">Automated SuperMemo-2 interval scheduler for proof steps and terms.</span>
+</div>
+</div>
+<div class="paradigm-card p-4 rounded-xl bg-surface-container-low hover:bg-surface-container-high cursor-pointer flex gap-3.5 transition-all" onclick="selectParadigm(this, 'Document Deep Grounding')">
+<div class="w-8 h-8 rounded-lg bg-surface-variant text-on-surface-variant flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">auto_stories</span>
+</div>
+<div>
+<span class="font-headline-sm text-headline-sm text-on-surface block">Document Deep Grounding</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 block">Restricts answers exclusively to verified local PDFs and benchmark code.</span>
+</div>
+</div>
+<div class="paradigm-card p-4 rounded-xl bg-surface-container-low hover:bg-surface-container-high cursor-pointer flex gap-3.5 transition-all" onclick="selectParadigm(this, 'Timed Diagnostic Sets')">
+<div class="w-8 h-8 rounded-lg bg-surface-variant text-on-surface-variant flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">timer</span>
+</div>
+<div>
+<span class="font-headline-sm text-headline-sm text-on-surface block">Timed Diagnostic Problem Sets</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 block">High-pressure coding drills with automatic memory and cycle checks.</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Primary Language & Technical Glossary -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+<div>
+<label class="font-label-md text-label-md text-on-surface block mb-1.5">Primary Language</label>
+<div class="relative">
+<select class="w-full bg-surface-container-low text-on-surface rounded-lg px-3.5 py-2.5 font-body-md text-body-md appearance-none focus:outline-none">
+<option selected="">English (US) — Primary</option>
+<option>English (UK)</option>
+<option>German (Fachterminologie)</option>
+<option>Japanese (技術用語)</option>
+<option>Mandarin (计算机术语)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 pointer-events-none text-outline-variant text-[18px]">unfold_more</span>
+</div>
+</div>
+<div>
+<label class="font-label-md text-label-md text-on-surface block mb-1.5">Technical Glossary Context</label>
+<div class="flex items-center justify-between bg-surface-container-low px-4 py-2.5 rounded-lg">
+<span class="font-body-sm text-body-sm text-on-surface">Auto-localize IEEE/ACM Notation</span>
+<input checked="" class="w-4 h-4 accent-primary rounded cursor-pointer" type="checkbox"/>
+</div>
+</div>
+</div>
+<!-- Daily Commitment Selector -->
+<div class="pt-2">
+<label class="font-label-md text-label-md text-on-surface block mb-3">Daily Target Commitment</label>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+<label class="cursor-pointer">
+<input class="sr-only peer" name="cadence" type="radio" value="15"/>
+<div class="p-4 rounded-xl bg-surface-container-low peer-checked:bg-surface-container-high transition-all text-center">
+<span class="font-headline-sm text-headline-sm text-on-surface block">15 min / day</span>
+<span class="font-label-sm text-label-sm text-secondary block mt-1">Maintenance</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant block mt-1">Light memory refresh</span>
+</div>
+</label>
+<label class="cursor-pointer">
+<input checked="" class="sr-only peer" name="cadence" type="radio" value="30"/>
+<div class="p-4 rounded-xl bg-surface-container-low peer-checked:bg-surface-container-high transition-all text-center shadow-sm">
+<span class="font-headline-sm text-headline-sm text-on-surface block">30 min / day</span>
+<span class="font-label-sm text-label-sm text-primary block mt-1">Balanced (Recommended)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant block mt-1">1 core concept + 2 proofs</span>
+</div>
+</label>
+<label class="cursor-pointer">
+<input class="sr-only peer" name="cadence" type="radio" value="60"/>
+<div class="p-4 rounded-xl bg-surface-container-low peer-checked:bg-surface-container-high transition-all text-center">
+<span class="font-headline-sm text-headline-sm text-on-surface block">60+ min / day</span>
+<span class="font-label-sm text-label-sm text-tertiary block mt-1">Intensive Mastery</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant block mt-1">Deep synthesis sprint</span>
+</div>
+</label>
+</div>
+</div>
+</div>
+<!-- STEP 3: Privacy & Offline Mode (CURRENT ACTIVE) -->
+<div class="bg-surface-container p-6 sm:p-8 rounded-xl shadow-md space-y-6" id="step-panel-3">
+<div class="flex items-start justify-between">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">Section 03</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary/10 text-secondary">Offline-First Engine</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-1">Offline Engine &amp; Privacy Governance</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">ResilientLearn caches neural weights directly in IndexedDB. Select your local capacity quota.</p>
+</div>
+</div>
+<!-- Storage Allocation Slider -->
+<div class="bg-surface-container-low p-5 rounded-xl space-y-4">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+<div>
+<span class="font-label-md text-label-md text-on-surface font-semibold block">Local Cache Size Allocation</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Recommended for 1 quantized SLM (3B) + 500 document embeddings</span>
+</div>
+<div class="flex items-center gap-2 font-code-inline text-code-inline text-secondary bg-surface-container-high px-3 py-1.5 rounded-lg shrink-0">
+<span class="material-symbols-outlined text-[16px]">hard_drive</span>
+<span id="cache-size-val">4.0 GB</span>
+</div>
+</div>
+<!-- Custom Slider UI -->
+<div class="space-y-2">
+<input class="w-full accent-primary-container bg-surface-container-highest h-2 rounded-lg cursor-pointer" id="cache-slider" max="16.0" min="1.5" oninput="updateCacheVal(this.value)" step="0.5" type="range" value="4.0"/>
+<div class="flex justify-between font-code-inline text-code-inline text-on-surface-variant">
+<span>1.5 GB (Minimal)</span>
+<span>4.0 GB (Recommended)</span>
+<span>8.0 GB (Heavy Models)</span>
+<span>16.0 GB (Full Archive)</span>
+</div>
+</div>
+<!-- Disk Gauge Representation -->
+<div class="pt-2 flex items-center gap-4 text-xs text-on-surface-variant">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-primary-container"></span>
+<span>Weights (2.8 GB)</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-secondary"></span>
+<span>Vector Embeddings (0.9 GB)</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-sm bg-surface-bright"></span>
+<span>Headroom (0.3 GB)</span>
+</div>
+</div>
+</div>
+<!-- Cloud Sync Preferences -->
+<div class="space-y-3">
+<label class="font-label-md text-label-md text-on-surface block">Cloud Sync &amp; Fallback Rules</label>
+<div class="p-4 rounded-xl bg-surface-container-low flex items-start gap-4 transition-all">
+<input checked="" class="mt-1 accent-primary w-4 h-4 cursor-pointer" id="sync-hybrid" name="cloud-sync" type="radio"/>
+<label class="cursor-pointer" for="sync-hybrid">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Allow Cloud Fallback (Hybrid Mode)</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-primary/10 text-primary">Dynamic Routing</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Runs 90% queries on local NPU. Dispatches strictly anonymized token vectors to frontier models only when local entropy is high.</p>
+</label>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low flex items-start gap-4 transition-all">
+<input class="mt-1 accent-primary w-4 h-4 cursor-pointer" id="sync-isolated" name="cloud-sync" type="radio"/>
+<label class="cursor-pointer" for="sync-isolated">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Strict Zero-Egress Air-Gap</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary/10 text-secondary">Local Only</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Disable all outbound network requests. Pure WebGPU execution. Safe for classified codebases and offline environments.</p>
+</label>
+</div>
+</div>
+<!-- Anonymous Telemetry Toggle -->
+<div class="p-4 rounded-xl bg-surface-container-low flex items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-outline">
+<span class="material-symbols-outlined text-[20px]">troubleshoot</span>
+</div>
+<div>
+<span class="font-label-md text-label-md text-on-surface font-semibold block">Anonymous Engine Telemetry</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant block">Submit local inference latency benchmarks to improve open weights. Off by default.</span>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input class="sr-only peer" id="telemetry-toggle" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-on-surface after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+</div>
+<!-- STEP 4: Review & Initialize System -->
+<div class="hidden bg-surface-container p-6 sm:p-8 rounded-xl shadow-md space-y-6" id="step-panel-4">
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">Section 04</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-1">Review &amp; Initialize Architecture</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Confirm your neural allocation. All parameters are compiled into an immutable local configuration manifest.</p>
+</div>
+<!-- Visual Architecture Map Card -->
+<div class="p-5 rounded-xl bg-surface-container-low space-y-4">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Compiled Profile Snapshot</span>
+<span class="font-code-inline text-code-inline text-secondary">SHA256: 7f8a...c93b</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="bg-surface-container p-4 rounded-xl">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Curriculum Base</span>
+<span class="font-headline-sm text-headline-sm text-on-surface block mt-1">3 Disciplines</span>
+<span class="font-body-sm text-body-sm text-primary block mt-1">Research &amp; Derivation</span>
+</div>
+<div class="bg-surface-container p-4 rounded-xl">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Cadence Model</span>
+<span class="font-headline-sm text-headline-sm text-on-surface block mt-1">30m / Day</span>
+<span class="font-body-sm text-body-sm text-secondary block mt-1">Socratic Probing Loop</span>
+</div>
+<div class="bg-surface-container p-4 rounded-xl">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Storage Quota</span>
+<span class="font-headline-sm text-headline-sm text-on-surface block mt-1" id="review-cache-stat">4.0 GB</span>
+<span class="font-body-sm text-body-sm text-tertiary block mt-1">Hybrid Fallback Enabled</span>
+</div>
+</div>
+<!-- Terminal Manifest Preview -->
+<div class="p-3 bg-surface-container-lowest rounded-lg font-code-inline text-code-inline text-on-surface-variant overflow-x-auto space-y-1">
+<div class="text-secondary">$ resilient-engine --init --target-mode=edge</div>
+<div>[INFO] WebGPU Device: Apple M-Series / Vulkan Unified Engine</div>
+<div>[INFO] Indexing vector table: 500 shards allocated</div>
+<div>[READY] Local inference daemon initialized on port 8088</div>
+</div>
+</div>
+</div>
+<!-- Sticky Action & Navigation Footer -->
+<footer class="p-4 sm:p-5 bg-surface-container-low rounded-xl flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
+<div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-start">
+<button class="px-5 py-2.5 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md hover:bg-surface-variant transition-colors flex items-center gap-2" id="btn-back" onclick="navigateStep(-1)" type="button">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span>Back</span>
+</button>
+<button class="px-4 py-2.5 rounded-lg text-on-surface-variant font-label-md text-label-md hover:text-on-surface transition-colors" onclick="skipSetup()" type="button">
+              Skip Setup for Now
+            </button>
+</div>
+<div class="flex items-center gap-3 w-full sm:w-auto">
+<button class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md font-semibold hover:brightness-110 shadow-md transition-all flex items-center justify-center gap-2" id="btn-next" onclick="navigateStep(1)" type="button">
+<span id="btn-next-text">Next: Review &amp; Initialize</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</footer>
+</section>
+<!-- Contextual Summary & Architecture Diagnostics (4 Cols) -->
+<aside class="lg:col-span-4 space-y-6">
+<!-- Live Configuration Manifest Card -->
+<div class="bg-surface-container p-6 rounded-xl shadow-md space-y-5">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Configuration State</h3>
+<span class="font-code-inline text-code-inline px-2 py-0.5 bg-surface-container-high rounded text-on-surface-variant">LIVE DRAFT</span>
+</div>
+<!-- Parameter Summary Rows -->
+<div class="space-y-4">
+<div class="p-3 bg-surface-container-low rounded-lg space-y-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant block uppercase tracking-wider">Active Curriculum</span>
+<div class="flex flex-wrap gap-1.5 mt-1.5" id="summary-disciplines">
+<span class="px-2 py-0.5 rounded bg-surface-container-high font-body-sm text-body-sm text-on-surface">DSA</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high font-body-sm text-body-sm text-on-surface">Distributed Systems</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high font-body-sm text-body-sm text-on-surface">Machine Learning</span>
+</div>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg space-y-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant block uppercase tracking-wider">Cognitive Cadence</span>
+<div class="flex items-center justify-between text-on-surface font-body-sm text-body-sm">
+<span id="summary-paradigm">Socratic Guided Dialogue</span>
+<span class="text-primary font-semibold" id="summary-cadence">30m / day</span>
+</div>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg space-y-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant block uppercase tracking-wider">Security &amp; Network Stance</span>
+<div class="flex items-center justify-between text-on-surface font-body-sm text-body-sm">
+<span>Egress Governance</span>
+<span class="text-secondary font-semibold" id="summary-egress">Hybrid Fallback</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm pt-1">
+<span>Storage Buffer</span>
+<span class="font-code-inline text-code-inline" id="summary-storage">4.0 GB Allocation</span>
+</div>
+</div>
+</div>
+<!-- Micro Sparkline Vector Embedding Readiness Visualizer -->
+<div class="p-4 bg-surface-container-low rounded-lg space-y-2">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface-variant">Embedding Index Shards</span>
+<span class="text-secondary">94% Synthesized</span>
+</div>
+<!-- Inline SVG Sparkline -->
+<svg class="w-full h-8 text-secondary" fill="none" viewbox="0 0 200 40">
+<path d="M0 35 L20 30 L40 32 L60 20 L80 25 L100 12 L120 18 L140 8 L160 14 L180 4 L200 10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M0 35 L20 30 L40 32 L60 20 L80 25 L100 12 L120 18 L140 8 L160 14 L180 4 L200 10 L200 40 L0 40 Z" fill="currentColor" fill-opacity="0.08"></path>
+</svg>
+</div>
+</div>
+<!-- Hardware Capability Badge & Architectural Insight -->
+<div class="p-5 rounded-xl bg-surface-container-low space-y-3">
+<div class="flex items-center gap-2 text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[20px]">bolt</span>
+<span class="font-headline-sm text-headline-sm">Local Hardware Autodetect</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            Your host device supports Unified Memory Architecture with WebGPU FP16 acceleration. Local token generation will average ~42 tokens/sec without external network dependency.
+          </p>
+<div class="pt-2 flex items-center justify-between font-code-inline text-code-inline text-on-surface-variant">
+<span>Local Model: DeepSeek-Coder-1.3B</span>
+<span class="text-secondary">Optimal</span>
+</div>
+</div>
+</aside>
+</div>
+</div>
+<!-- Interactive State Controller Script -->
+<script>
+    let currentStep = 3;
+    const totalSteps = 4;
+
+    function updateStepUI() {
+      // Hide all panels
+      for (let i = 1; i <= totalSteps; i++) {
+        const panel = document.getElementById(`step-panel-${i}`);
+        const nav = document.getElementById(`step-nav-${i}`);
+        if (panel) panel.classList.add('hidden');
+        if (nav) {
+          nav.classList.remove('opacity-100');
+          nav.classList.add('opacity-60');
+        }
+      }
+
+      // Show active panel
+      const activePanel = document.getElementById(`step-panel-${currentStep}`);
+      if (activePanel) activePanel.classList.remove('hidden');
+
+      const activeNav = document.getElementById(`step-nav-${currentStep}`);
+      if (activeNav) {
+        activeNav.classList.remove('opacity-60');
+        activeNav.classList.add('opacity-100');
+      }
+
+      // Update progress bar
+      const progressPercent = (currentStep / totalSteps) * 100;
+      const bar = document.getElementById('wizard-progress-bar');
+      if (bar) bar.style.width = `${progressPercent}%`;
+
+      // Update CTA button state
+      const nextBtnText = document.getElementById('btn-next-text');
+      const backBtn = document.getElementById('btn-back');
+
+      if (backBtn) {
+        backBtn.style.visibility = currentStep === 1 ? 'hidden' : 'visible';
+      }
+
+      if (nextBtnText) {
+        if (currentStep === 4) {
+          nextBtnText.textContent = "Complete Setup & Launch Workspace";
+        } else if (currentStep === 3) {
+          nextBtnText.textContent = "Next: Review & Initialize";
+        } else {
+          nextBtnText.textContent = "Continue";
+        }
+      }
+    }
+
+    function switchStep(step) {
+      if (step >= 1 && step <= totalSteps) {
+        currentStep = step;
+        updateStepUI();
+      }
+    }
+
+    function navigateStep(delta) {
+      const target = currentStep + delta;
+      if (target >= 1 && target <= totalSteps) {
+        currentStep = target;
+        updateStepUI();
+      } else if (target > totalSteps) {
+        launchWorkspace();
+      }
+    }
+
+    function skipSetup() {
+      currentStep = 4;
+      updateStepUI();
+    }
+
+    function launchWorkspace() {
+      const nextBtn = document.getElementById('btn-next');
+      if (nextBtn) {
+        nextBtn.innerHTML = `
+          <span class="w-4 h-4 rounded-full border-2 border-on-primary-container border-t-transparent animate-spin mr-2"></span>
+          <span>Deploying Workspace...</span>
+        `;
+        setTimeout(() => {
+          alert("ResilientLearn Engine Ready! Local Workspace Initialized.");
+          window.location.reload();
+        }, 1200);
+      }
+    }
+
+    function updateCacheVal(val) {
+      const label = document.getElementById('cache-size-val');
+      const reviewStat = document.getElementById('review-cache-stat');
+      const summaryStorage = document.getElementById('summary-storage');
+      
+      const formatted = `${parseFloat(val).toFixed(1)} GB`;
+      if (label) label.textContent = formatted;
+      if (reviewStat) reviewStat.textContent = formatted;
+      if (summaryStorage) summaryStorage.textContent = `${formatted} Allocation`;
+    }
+
+    function toggleMulti(el, name) {
+      el.classList.toggle('active-chip');
+      el.classList.toggle('bg-surface-container-high');
+      el.classList.toggle('bg-surface-container-low');
+      const icon = el.querySelector('.material-symbols-outlined');
+      if (icon) {
+        icon.classList.toggle('text-secondary');
+        icon.classList.toggle('text-outline');
+      }
+    }
+
+    function selectMilestone(el, name) {
+      document.querySelectorAll('.milestone-pill').forEach(pill => {
+        pill.classList.remove('bg-surface-container-high');
+        pill.classList.add('bg-surface-container-low');
+        const icon = pill.querySelector('.material-symbols-outlined');
+        if (icon) icon.className = "material-symbols-outlined text-outline text-[18px]";
+      });
+      el.classList.add('bg-surface-container-high');
+      el.classList.remove('bg-surface-container-low');
+      const icon = el.querySelector('.material-symbols-outlined');
+      if (icon) icon.className = "material-symbols-outlined text-secondary text-[18px]";
+    }
+
+    function selectParadigm(el, name) {
+      document.querySelectorAll('.paradigm-card').forEach(card => {
+        card.classList.remove('bg-surface-container-high');
+        card.classList.add('bg-surface-container-low');
+      });
+      el.classList.add('bg-surface-container-high');
+      el.classList.remove('bg-surface-container-low');
+      const summary = document.getElementById('summary-paradigm');
+      if (summary) summary.textContent = name;
+    }
+
+    // Initialize layout to step 3 per instructions
+    document.addEventListener('DOMContentLoaded', () => {
+      updateStepUI();
+    });
+  </script>
+</div></main></body></html>

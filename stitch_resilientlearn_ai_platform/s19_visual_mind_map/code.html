@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-background":"#dae2fd","background":"#0b1326","primary-container":"#635bff","inverse-primary":"#4c42e9","on-tertiary":"#002e6a","on-surface-variant":"#c7c4d8","tertiary-fixed-dim":"#adc6ff","inverse-on-surface":"#283044","secondary-fixed-dim":"#4edea3","secondary":"#4edea3","surface-dim":"#0b1326","surface-container":"#171f33","tertiary-fixed":"#d8e2ff","on-secondary":"#003824","on-tertiary-fixed":"#001a42","tertiary-container":"#1f70e3","secondary-fixed":"#6ffbbe","primary-fixed-dim":"#c3c0ff","on-error-container":"#ffdad6","surface-bright":"#31394d","surface-tint":"#c3c0ff","primary":"#c3c0ff","surface-container-lowest":"#060e20","secondary-container":"#00a572","error-container":"#93000a","on-secondary-fixed-variant":"#005236","outline-variant":"#464555","on-primary-fixed-variant":"#321ed2","on-primary-fixed":"#0f0069","on-tertiary-fixed-variant":"#004395","surface-container-low":"#131b2e","tertiary":"#adc6ff","on-tertiary-container":"#fdfbff","on-secondary-container":"#00311f","error":"#ffb4ab","inverse-surface":"#dae2fd","on-error":"#690005","surface-container-high":"#222a3d","on-surface":"#dae2fd","on-primary-container":"#fefaff","surface":"#0b1326","on-secondary-fixed":"#002113","surface-container-highest":"#2d3449","primary-fixed":"#e2dfff","outline":"#918fa1","on-primary":"#1d00a5","surface-variant":"#2d3449"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"gutter-desktop":"1.5rem","margin":"1rem","margin-desktop":"2rem","space-xs":"0.25rem","space-2xl":"3rem","gutter":"1rem","space-xl":"2rem","space-lg":"1.5rem","space-sm":"0.5rem","margin-tablet":"1.5rem","space-md":"1rem"},fontFamily:{"display-lg-mobile":["Plus Jakarta Sans"],"code-inline":["Inter"],"headline-sm":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"body-sm":["Inter"],"label-md":["Inter"],"headline-lg-mobile":["Plus Jakarta Sans"],"display-lg":["Plus Jakarta Sans"],"label-sm":["Inter"],"body-lg":["Inter"],"body-md":["Inter"],"headline-lg":["Plus Jakarta Sans"]},fontSize:{"display-lg-mobile":["32px",{"lineHeight":"40px","fontWeight":"700"}],"code-inline":["12px",{"lineHeight":"16px","fontWeight":"500"}],"headline-sm":["18px",{"lineHeight":"26px","fontWeight":"600"}],"headline-md":["24px",{"lineHeight":"32px","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"label-md":["13px",{"lineHeight":"18px","fontWeight":"500"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","fontWeight":"600"}],"display-lg":["48px",{"lineHeight":"56px","fontWeight":"700"}],"label-sm":["11px",{"lineHeight":"16px","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"26px","fontWeight":"400"}],"body-md":["14px",{"lineHeight":"22px","fontWeight":"400"}],"headline-lg":["32px",{"lineHeight":"40px","fontWeight":"600"}]}}}}</script></head><body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen selection:bg-primary-container selection:text-on-primary-container"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col overflow-y-auto"><div class="h-16 px-space-md flex items-center justify-between gap-space-sm bg-surface-container sticky top-0 z-10"><div class="flex items-center gap-space-sm min-w-0"><img alt="ResilientLearn AI Brand Mark" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCk1SfqNXogjy6SEwCw_RvIzm-OG4SkP3vjw-tCUVwcQI3rJeWZh46ClsatbJ1d6RzRP-QddxF6UZwIlicKsAtHwWQ4qh7f7lnuPYoOQ6we1bZyD3DLBGf3JBhuD-5w4hdAS574ugjkzhLCYqd7DK7Zsxuq3Tx6z7_eCINbKo03GAc--LNKsDWu3ubc64tPsqlGLOpvEPcJyUFnMDtkH4dwx2itUcCq4MGWNBw21DXD"/><div class="flex flex-col min-w-0"><span class="font-headline-sm text-headline-sm text-on-surface truncate">ResilientLearn</span><span class="font-label-sm text-label-sm text-secondary truncate">v2.5 Roadmap • Edge AI</span></div></div><button aria-label="Collapse navigation" class="p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-space-md">keyboard_double_arrow_left</span></button></div><div class="px-space-md pt-space-sm pb-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline px-space-sm">Learning Workspace</span></div><nav class="flex flex-col gap-space-xs px-space-sm" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm"><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="dashboard" href="#">Dashboard</a><a aria-current="page" class="px-space-md py-space-sm rounded-lg transition-all bg-primary-container text-on-primary-container font-headline-sm" data-path="mindmap" href="#">Visual Mind Map</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="planner" href="#">Adaptive Study Planner</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="revision-queue" href="#">Smart Revision Queue</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="focus" href="#">Focus Study Mode</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="source-library" href="#">Source Library</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="interactive-ai-tutor" href="#">Interactive AI Tutor</a></nav><div class="px-space-md pt-space-md pb-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline px-space-sm">Assessment &amp; Evaluation</span></div><nav class="flex flex-col gap-space-xs px-space-sm" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm"><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="mock-exam" href="#">Mock Examination</a></nav><div class="px-space-md pt-space-md pb-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline px-space-sm">Analytics &amp; Mastery</span></div><nav class="flex flex-col gap-space-xs px-space-sm" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm"><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="analytics" href="#">Learning Analytics</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="knowledge-dna" href="#">Knowledge DNA &amp; Mastery</a></nav><div class="px-space-md pt-space-md pb-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline px-space-sm">System &amp; Infrastructure</span></div><nav class="flex flex-col gap-space-xs px-space-sm pb-space-sm" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm"><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="offline-center" href="#">Offline Learning Center</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="settings" href="#">Settings &amp; Privacy</a></nav></div><div class="p-space-md m-space-sm rounded-xl bg-surface-container flex flex-col gap-space-xs"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-on-surface-variant">Local NPU Cache</span><span class="font-code-inline text-code-inline text-secondary">4.2 GB / 8 GB</span></div><div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden"><div class="h-full bg-secondary rounded-full w-[52%]"></div></div><div class="flex items-center gap-space-xs pt-space-xs"><span class="w-2 h-2 rounded-full bg-secondary"></span><span class="font-label-sm text-label-sm text-on-surface-variant">Zero-Egress Execution Active</span></div></div></aside><div class="pl-72 flex flex-col min-h-screen"><header class="fixed top-0 left-72 right-0 z-40 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 w-full px-space-lg flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md flex-1 max-w-xl"><div class="flex items-center w-full gap-space-sm px-space-md py-space-xs rounded-lg bg-surface-container-low text-on-surface-variant focus-within:bg-surface-container"><span class="material-symbols-outlined text-space-md">search</span><span class="font-body-sm text-body-sm flex-1 truncate text-outline">Search sources, concepts, commands... ⌘K</span><kbd class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-code-inline text-code-inline">⌘K</kbd></div></div><div class="flex items-center gap-space-md"><div class="hidden md:flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-primary-container/20 text-primary border border-primary-container/40"><span class="material-symbols-outlined text-space-md text-primary">auto_awesome</span><span class="font-label-sm text-label-sm font-semibold">Future-Release Prototype • Illustrative v2.5 Concept</span></div><div class="hidden xl:flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container-low"><span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface-variant">Hybrid Mode: Online <span class="text-secondary font-code-inline">(Local AI: 14ms | Cloud Sync)</span></span></div><div class="flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container"><span class="material-symbols-outlined text-space-md text-secondary">shield</span><span class="font-label-sm text-label-sm text-on-surface">Device AI Locked</span></div><div class="flex items-center gap-space-sm pl-space-xs"><div class="flex flex-col text-right hidden lg:flex"><span class="font-label-md text-label-md text-on-surface font-semibold">Alex Rivera</span><span class="font-label-sm text-label-sm text-on-surface-variant">CS &amp; Machine Learning</span></div><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhtoiDh1prBteVugHhJ2xoueCwNJuIdFRAH1sL7jfDqyWbnPmq1j43ki5jTlhAEZDqZyvLj94JclQsVlN3RlzOmn1wlHTzvuTKx7VDUAamNQ0ga-2Nbjx9gydylWMjvLEc75t_xLSraf4a81tNpcUyOJZ-_JjTnIl9EAoZmVBNNDNW4w2TCzPVDa1LLnNCuSmKREa83fyKVmH7Dxo6wt1tfvkTImSdSlJqN7BMceY"/></div></div></div></header><main class="w-full pt-16 flex-1 bg-surface px-space-lg"><div class="flex flex-col w-full pb-space-2xl">
+<!-- Top Concept Banner -->
+<div class="w-full bg-surface-container-low px-space-lg py-space-sm rounded-xl mb-space-md flex flex-wrap items-center justify-between gap-space-sm shadow-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="flex items-center justify-center w-7 h-7 rounded-lg bg-primary-container/25 text-primary shrink-0">
+<span class="material-symbols-outlined text-space-md">network_intelligence</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary flex items-center gap-1 font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+          FUTURE-RELEASE CONCEPT (v2.5)
+        </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">
+          Planned Source-Grounded Knowledge Graph &amp; Interactive Mind Map Architecture
+        </span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs text-outline shrink-0">
+<span class="font-code-inline text-code-inline px-space-sm py-0.5 rounded bg-surface-container-high text-on-surface-variant">OPFS Vector Graph v0.9b</span>
+<span class="font-code-inline text-code-inline text-secondary bg-surface-container px-space-sm py-0.5 rounded">Local Latency &lt;4ms</span>
+</div>
+</div>
+<!-- Page Header & Action Toolbar -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md pb-space-lg">
+<div class="flex flex-col gap-space-xs">
+<nav class="flex items-center gap-space-xs text-outline font-label-sm text-label-sm">
+<span class="hover:text-on-surface transition-colors cursor-pointer">Learning Workspace</span>
+<span class="material-symbols-outlined text-space-xs text-outline-variant">chevron_right</span>
+<span class="hover:text-on-surface transition-colors cursor-pointer">Concepts &amp; Mind Maps</span>
+<span class="material-symbols-outlined text-space-xs text-outline-variant">chevron_right</span>
+<span class="text-primary font-medium">CS-408 Architecture Map</span>
+</nav>
+<div class="flex items-center gap-space-sm flex-wrap">
+<h1 class="font-headline-lg text-headline-lg text-on-surface font-semibold tracking-tight">
+          S19 — Visual Mind Map: Source-Grounded Concept Network
+        </h1>
+<span class="px-space-sm py-0.5 rounded-full bg-surface-container-high text-secondary font-label-sm text-label-sm flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+          Active Graph Synced
+        </span>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex items-center flex-wrap gap-space-xs">
+<button class="flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-all shadow-sm">
+<span class="material-symbols-outlined text-space-md text-secondary">file_download</span>
+<span>Export OPFS Graph</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-all shadow-sm">
+<span class="material-symbols-outlined text-space-md text-tertiary">hub</span>
+<span>Auto-Cluster by Cosine</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-all shadow-sm" id="viewToggleBtn" onclick="toggleListView()">
+<span class="material-symbols-outlined text-space-md" id="viewToggleIcon">view_agenda</span>
+<span id="viewToggleText">List View</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-primary-container text-on-primary-container hover:brightness-110 font-label-md text-label-md font-semibold transition-all shadow-md">
+<span class="material-symbols-outlined text-space-md">add_circle</span>
+<span>Add Concept Node</span>
+</button>
+</div>
+</div>
+<!-- Main Canvas + Inspector Grid -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-md w-full items-start">
+<!-- LEFT / CENTER: Interactive Mind Map Canvas (xl:col-span-8) -->
+<div class="xl:col-span-8 flex flex-col rounded-2xl bg-surface-container-lowest overflow-hidden shadow-xl relative min-h-[760px] select-none">
+<!-- Canvas Floating Top Toolbar -->
+<div class="absolute top-space-md left-space-md right-space-md z-20 flex flex-wrap items-center justify-between gap-space-sm pointer-events-none">
+<!-- Search filter pill -->
+<div class="pointer-events-auto flex items-center gap-space-xs px-space-md py-space-xs rounded-xl bg-surface-container-low/95 backdrop-blur-md shadow-md text-on-surface-variant min-w-[280px] max-w-md">
+<span class="material-symbols-outlined text-space-md text-outline">search</span>
+<input class="bg-transparent text-on-surface font-body-sm text-body-sm placeholder:text-outline outline-none w-full" id="nodeFilterInput" oninput="handleNodeSearch(this.value)" placeholder="Filter nodes by topic or keyword..." type="text"/>
+<span class="font-code-inline text-code-inline text-outline bg-surface-container px-1.5 py-0.5 rounded">/</span>
+</div>
+<!-- Mode Toggle & State Pill -->
+<div class="pointer-events-auto flex items-center gap-space-xs bg-surface-container-low/95 backdrop-blur-md px-space-xs py-space-xs rounded-xl shadow-md">
+<button class="flex items-center gap-1.5 px-space-sm py-1 rounded-lg bg-primary-container text-on-primary-container font-label-sm text-label-sm font-semibold transition-all">
+<span class="material-symbols-outlined text-space-md">pan_tool</span>
+            Explore
+          </button>
+<button class="flex items-center gap-1.5 px-space-sm py-1 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-sm text-label-sm transition-all">
+<span class="material-symbols-outlined text-space-md">gesture</span>
+            Edit Graph
+          </button>
+<div class="w-px h-4 bg-surface-container-high mx-1"></div>
+<button class="flex items-center gap-1 px-space-sm py-1 rounded-lg text-secondary bg-surface-container-high/60 font-label-sm text-label-sm transition-all" id="physicsToggle" onclick="togglePhysics()" title="Toggle local repulsion physics">
+<span class="material-symbols-outlined text-space-md" id="physicsIcon">lock</span>
+<span>Physics Locked</span>
+</button>
+</div>
+</div>
+<!-- Canvas SVG Vector Background & Interactive Graph Container -->
+<div class="relative w-full h-[760px] overflow-hidden flex items-center justify-center bg-surface-container-lowest" id="mindmapCanvasArea">
+<!-- Subtle Ambient Grid Background -->
+<div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: radial-gradient(#635bff 1px, transparent 1px); background-size: 28px 28px;"></div>
+<!-- Live SVG Connection Edges -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<lineargradient id="primaryEdgeGrad" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#635bff" stop-opacity="0.8"></stop>
+<stop offset="100%" stop-color="#4edea3" stop-opacity="0.8"></stop>
+</lineargradient>
+<lineargradient id="warningEdgeGrad" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#635bff" stop-opacity="0.7"></stop>
+<stop offset="100%" stop-color="#ffb4ab" stop-opacity="0.9"></stop>
+</lineargradient>
+<lineargradient id="neutralEdgeGrad" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#635bff" stop-opacity="0.5"></stop>
+<stop offset="100%" stop-color="#adc6ff" stop-opacity="0.7"></stop>
+</lineargradient>
+</defs>
+<!-- Branch 1: Scaled Dot-Product Attention (Active / Selected) -->
+<path d="M 390 380 C 310 380, 270 250, 185 240" fill="none" stroke="url(#primaryEdgeGrad)" stroke-dasharray="none" stroke-width="2.5"></path>
+<!-- Subnodes of Scaled Dot-Product -->
+<path d="M 185 240 C 130 230, 110 150, 80 145" fill="none" stroke="#4edea3" stroke-opacity="0.6" stroke-width="1.5"></path>
+<path d="M 185 240 C 120 250, 95 245, 60 250" fill="none" stroke="#4edea3" stroke-opacity="0.6" stroke-width="1.5"></path>
+<path d="M 185 240 C 130 270, 100 330, 75 340" fill="none" stroke="#4edea3" stroke-opacity="0.6" stroke-width="1.5"></path>
+<!-- Branch 2: Multi-Head Attention Projections -->
+<path d="M 390 380 C 430 270, 520 220, 600 230" fill="none" stroke="url(#neutralEdgeGrad)" stroke-width="2"></path>
+<!-- Subnodes of Multi-Head -->
+<path d="M 600 230 C 660 210, 690 150, 730 150" fill="none" stroke="#adc6ff" stroke-opacity="0.5" stroke-width="1.5"></path>
+<path d="M 600 230 C 670 240, 700 235, 745 245" fill="none" stroke="#adc6ff" stroke-opacity="0.5" stroke-width="1.5"></path>
+<!-- Branch 3: Positional Encodings (Needs Review) -->
+<path d="M 390 380 C 320 470, 260 520, 195 530" fill="none" stroke="url(#warningEdgeGrad)" stroke-dasharray="4 3" stroke-width="2"></path>
+<!-- Subnodes of Positional Encodings -->
+<path d="M 195 530 C 140 540, 115 500, 75 490" fill="none" stroke="#ffb4ab" stroke-opacity="0.5" stroke-width="1.5"></path>
+<path d="M 195 530 C 140 560, 110 600, 70 610" fill="none" stroke="#ffb4ab" stroke-opacity="0.5" stroke-width="1.5"></path>
+<!-- Branch 4: LayerNorm & Residual Invariants -->
+<path d="M 390 380 C 460 470, 530 520, 595 515" fill="none" stroke="url(#neutralEdgeGrad)" stroke-width="2"></path>
+<!-- Subnodes of LayerNorm -->
+<path d="M 595 515 C 660 500, 690 460, 730 455" fill="none" stroke="#adc6ff" stroke-opacity="0.5" stroke-width="1.5"></path>
+<path d="M 595 515 C 665 535, 695 575, 735 580" fill="none" stroke="#adc6ff" stroke-opacity="0.5" stroke-width="1.5"></path>
+</svg>
+<!-- Interactive Node Layer -->
+<div class="relative w-full h-full" id="canvasNodesLayer">
+<!-- 1. ROOT NODE (Center) -->
+<div class="absolute z-10 -translate-x-1/2 -translate-y-1/2 group cursor-pointer" style="top: 345px; left: 330px;">
+<div class="p-space-md rounded-2xl bg-surface-container-high/90 backdrop-blur-xl shadow-2xl flex flex-col gap-1 w-64 transition-transform hover:scale-105">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary flex items-center gap-1 font-semibold uppercase tracking-wider">
+<span class="material-symbols-outlined text-space-md text-secondary" style="font-variation-settings: 'FILL' 1;">stars</span>
+                  Root Concept
+                </span>
+<span class="px-space-xs py-0.5 rounded bg-secondary/15 text-secondary font-code-inline text-code-inline font-semibold">88% Mastered</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold leading-tight">
+                Attention Mechanisms &amp; Transformers
+              </h2>
+<div class="flex items-center justify-between pt-space-xs text-outline font-label-sm text-label-sm">
+<span>CS-408 Architecture</span>
+<span class="font-code-inline text-code-inline text-primary">12 Connected Subnodes</span>
+</div>
+</div>
+</div>
+<!-- 2. BRANCH NODE: Scaled Dot-Product Attention (SELECTED) -->
+<div class="absolute z-10 -translate-x-1/2 -translate-y-1/2 cursor-pointer group" style="top: 220px; left: 185px;">
+<div class="p-space-md rounded-xl bg-surface-container shadow-2xl flex flex-col gap-1 w-60 relative transition-transform hover:scale-105 ring-2 ring-primary-container/80">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary flex items-center gap-1 font-semibold">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+                  Mastered (92%)
+                </span>
+<span class="font-code-inline text-code-inline text-tertiary bg-surface-container-low px-1.5 py-0.5 rounded">3 Citations</span>
+</div>
+<h3 class="font-body-lg text-body-lg text-on-surface font-semibold leading-snug">
+                Scaled Dot-Product Attention
+              </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-1">
+                Softmax scaling by inverse square root of key dim.
+              </p>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm text-primary font-medium flex items-center gap-0.5">
+<span class="material-symbols-outlined text-space-sm">verified</span>
+                  Vaswani §3.2
+                </span>
+<span class="material-symbols-outlined text-space-md text-primary">check_circle</span>
+</div>
+</div>
+</div>
+<!-- Scaled Dot-Product Subnodes -->
+<div class="absolute z-0 -translate-x-1/2 -translate-y-1/2 cursor-pointer" style="top: 140px; left: 80px;">
+<div class="px-space-md py-space-xs rounded-lg bg-surface-container-low/95 text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-sm text-label-sm shadow-md flex items-center gap-space-xs transition-transform hover:scale-105">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>Queries, Keys, Values Matrix</span>
+</div>
+</div>
+<div class="absolute z-0 -translate-x-1/2 -translate-y-1/2 cursor-pointer" style="top: 245px; left: 60px;">
+<div class="px-space-md py-space-xs rounded-lg bg-surface-container-low/95 text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-sm text-label-sm shadow-md flex items-center gap-space-xs transition-transform hover:scale-105">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>Variance Scaling (1/√d_k)</span>
+</div>
+</div>
+<div class="absolute z-0 -translate-x-1/2 -translate-y-1/2 cursor-pointer" style="top: 335px; left: 75px;">
+<div class="px-space-md py-space-xs rounded-lg bg-surface-container-low/95 text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-sm text-label-sm shadow-md flex items-center gap-space-xs transition-transform hover:scale-105">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>Softmax Normalization</span>
+</div>
+</div>
+<!-- 3. BRANCH NODE: Multi-Head Attention Projections -->
+<div class="absolute z-10 -translate-x-1/2 -translate-y-1/2 cursor-pointer group" style="top: 215px; left: 600px;">
+<div class="p-space-md rounded-xl bg-surface-container/90 backdrop-blur shadow-xl flex flex-col gap-1 w-60 transition-transform hover:scale-105">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary flex items-center gap-1 font-semibold">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+                  In Progress (78%)
+                </span>
+<span class="font-code-inline text-code-inline text-tertiary bg-surface-container-low px-1.5 py-0.5 rounded">2 Citations</span>
+</div>
+<h3 class="font-body-lg text-body-lg text-on-surface font-semibold leading-snug">
+                Multi-Head Projections
+              </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-1">
+                h distinct parameter projections in parallel.
+              </p>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm text-outline font-medium">Vaswani §3.2.2</span>
+<span class="material-symbols-outlined text-space-md text-outline">unfold_more</span>
+</div>
+</div>
+</div>
+<!-- Multi-Head Subnodes -->
+<div class="absolute z-0 -translate-x-1/2 -translate-y-1/2 cursor-pointer" style="top: 145px; left: 730px;">
+<div class="px-space-md py-space-xs rounded-lg bg-surface-container-low/95 text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-sm text-label-sm shadow-md flex items-center gap-space-xs transition-transform hover:scale-105">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>Linear Projections W_q, W_k, W_v</span>
+</div>
+</div>
+<div class="absolute z-0 -translate-x-1/2 -translate-y-1/2 cursor-pointer" style="top: 240px; left: 745px;">
+<div class="px-space-md py-space-xs rounded-lg bg-surface-container-low/95 text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-sm text-label-sm shadow-md flex items-center gap-space-xs transition-transform hover:scale-105">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>Concatenation &amp; Output W_o</span>
+</div>
+</div>
+<!-- 4. BRANCH NODE: Positional Encodings (Needs Review) -->
+<div class="absolute z-10 -translate-x-1/2 -translate-y-1/2 cursor-pointer group" style="top: 520px; left: 195px;">
+<div class="p-space-md rounded-xl bg-surface-container/90 backdrop-blur shadow-xl flex flex-col gap-1 w-60 transition-transform hover:scale-105">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-error flex items-center gap-1 font-semibold">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+                  Needs Review (58%)
+                </span>
+<span class="font-code-inline text-code-inline text-error bg-error-container/30 px-1.5 py-0.5 rounded">Drill Due</span>
+</div>
+<h3 class="font-body-lg text-body-lg text-on-surface font-semibold leading-snug">
+                Positional Encodings
+              </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-1">
+                Injecting sequence ordering without recurrence.
+              </p>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm text-outline">Su et al. (RoPE)</span>
+<span class="material-symbols-outlined text-space-md text-error">priority_high</span>
+</div>
+</div>
+</div>
+<!-- Positional Subnodes -->
+<div class="absolute z-0 -translate-x-1/2 -translate-y-1/2 cursor-pointer" style="top: 485px; left: 75px;">
+<div class="px-space-md py-space-xs rounded-lg bg-surface-container-low/95 text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-sm text-label-sm shadow-md flex items-center gap-space-xs transition-transform hover:scale-105">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+<span>Sinusoidal Functions</span>
+</div>
+</div>
+<div class="absolute z-0 -translate-x-1/2 -translate-y-1/2 cursor-pointer" style="top: 605px; left: 70px;">
+<div class="px-space-md py-space-xs rounded-lg bg-surface-container-low/95 text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-sm text-label-sm shadow-md flex items-center gap-space-xs transition-transform hover:scale-105">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+<span>RoPE (Rotary Position Embeddings)</span>
+</div>
+</div>
+<!-- 5. BRANCH NODE: LayerNorm & Residual Invariants -->
+<div class="absolute z-10 -translate-x-1/2 -translate-y-1/2 cursor-pointer group" style="top: 510px; left: 595px;">
+<div class="p-space-md rounded-xl bg-surface-container/90 backdrop-blur shadow-xl flex flex-col gap-1 w-60 transition-transform hover:scale-105">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary flex items-center gap-1 font-semibold">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+                  Mastered (89%)
+                </span>
+<span class="font-code-inline text-code-inline text-tertiary bg-surface-container-low px-1.5 py-0.5 rounded">2 Citations</span>
+</div>
+<h3 class="font-body-lg text-body-lg text-on-surface font-semibold leading-snug">
+                LayerNorm &amp; Residual Invariants
+              </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-1">
+                Stabilizing internal representation flow.
+              </p>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm text-outline">Ba et al. (2016)</span>
+<span class="material-symbols-outlined text-space-md text-secondary">check</span>
+</div>
+</div>
+</div>
+<!-- LayerNorm Subnodes -->
+<div class="absolute z-0 -translate-x-1/2 -translate-y-1/2 cursor-pointer" style="top: 450px; left: 730px;">
+<div class="px-space-md py-space-xs rounded-lg bg-surface-container-low/95 text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-sm text-label-sm shadow-md flex items-center gap-space-xs transition-transform hover:scale-105">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>Pre-LN vs Post-LN</span>
+</div>
+</div>
+<div class="absolute z-0 -translate-x-1/2 -translate-y-1/2 cursor-pointer" style="top: 575px; left: 735px;">
+<div class="px-space-md py-space-xs rounded-lg bg-surface-container-low/95 text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-sm text-label-sm shadow-md flex items-center gap-space-xs transition-transform hover:scale-105">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>RMSNorm Invariant</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Canvas Floating Bottom Controls & Legend -->
+<div class="absolute bottom-space-md left-space-md right-space-md z-20 flex flex-wrap items-center justify-between gap-space-sm pointer-events-none">
+<!-- Legend Pill -->
+<div class="pointer-events-auto flex items-center gap-space-md px-space-md py-space-xs rounded-xl bg-surface-container-low/95 backdrop-blur-md shadow-md text-label-sm font-label-sm">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<span class="text-on-surface-variant">Mastered (&gt;80%)</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span>
+<span class="text-on-surface-variant">In Progress</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-error"></span>
+<span class="text-on-surface-variant">Needs Review</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-outline"></span>
+<span class="text-on-surface-variant">Unexplored</span>
+</div>
+</div>
+<!-- Zoom & Viewport Controls -->
+<div class="pointer-events-auto flex items-center gap-space-xs bg-surface-container-low/95 backdrop-blur-md px-space-xs py-space-xs rounded-xl shadow-md">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" title="Zoom in">
+<span class="material-symbols-outlined text-space-md">add</span>
+</button>
+<span class="font-code-inline text-code-inline text-on-surface px-1">100%</span>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" title="Zoom out">
+<span class="material-symbols-outlined text-space-md">remove</span>
+</button>
+<div class="w-px h-4 bg-surface-container-high mx-0.5"></div>
+<button class="flex items-center gap-1 px-space-sm py-1 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-sm text-label-sm transition-all" title="Fit graph to canvas view">
+<span class="material-symbols-outlined text-space-md">filter_center_focus</span>
+<span>Fit Canvas</span>
+</button>
+</div>
+</div>
+</div>
+<!-- RIGHT INSPECTOR PANEL ("Node Details & Grounding") (xl:col-span-4) -->
+<div class="xl:col-span-4 flex flex-col gap-space-md">
+<!-- Panel Header Tabs: Inspector vs Hierarchical List View -->
+<div class="p-1 bg-surface-container-low rounded-xl flex items-center gap-1 shadow-sm">
+<button class="flex-1 py-space-xs px-space-sm rounded-lg font-label-md text-label-md font-semibold text-center transition-all bg-surface-container text-primary shadow-sm flex items-center justify-center gap-1.5" id="tabInspectorBtn" onclick="switchInspectorTab('inspector')">
+<span class="material-symbols-outlined text-space-md">info</span>
+          Node Inspector
+        </button>
+<button class="flex-1 py-space-xs px-space-sm rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface text-center transition-all flex items-center justify-center gap-1.5" id="tabListBtn" onclick="switchInspectorTab('list')">
+<span class="material-symbols-outlined text-space-md">account_tree</span>
+          Hierarchical List
+        </button>
+</div>
+<!-- TAB CONTENT A: Node Inspector -->
+<div class="flex flex-col gap-space-md" id="inspectorTabContent">
+<!-- Selected Node Profile Card -->
+<div class="rounded-2xl bg-surface-container-low p-space-lg flex flex-col gap-space-md shadow-md">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-space-xs">
+<span class="px-space-xs py-0.5 rounded bg-secondary/15 text-secondary font-code-inline text-code-inline font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                  Active Node
+                </span>
+<span class="font-label-sm text-label-sm text-outline">Level 2 Branch</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold pt-1">
+                Scaled Dot-Product Attention
+              </h3>
+</div>
+<button class="p-1.5 rounded-lg bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors" title="Bookmark concept">
+<span class="material-symbols-outlined text-space-md">bookmark</span>
+</button>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            A core attention mechanism in the Transformer architecture that computes query-key affinity normalized by the square root of projection dimension to prevent gradient vanishing in large dimensions.
+          </p>
+<!-- Metrics Row -->
+<div class="grid grid-cols-2 gap-space-sm pt-space-xs">
+<div class="p-space-sm rounded-xl bg-surface-container flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-outline">Concept Mastery</span>
+<div class="flex items-baseline gap-1.5">
+<span class="font-headline-sm text-headline-sm text-secondary font-semibold">92%</span>
+<span class="font-label-sm text-label-sm text-secondary">Verified</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden mt-1">
+<div class="h-full bg-secondary rounded-full w-[92%]"></div>
+</div>
+</div>
+<div class="p-space-sm rounded-xl bg-surface-container flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-outline">Retention Interval</span>
+<div class="flex items-baseline gap-1.5">
+<span class="font-headline-sm text-headline-sm text-primary font-semibold">2d ago</span>
+<span class="font-label-sm text-label-sm text-outline">Reviewed</span>
+</div>
+<span class="font-code-inline text-code-inline text-outline-variant mt-1">Next: in 5 days</span>
+</div>
+</div>
+<!-- Micro Stats Badges -->
+<div class="flex flex-wrap items-center gap-space-xs text-on-surface-variant font-label-sm text-label-sm pt-1">
+<span class="px-space-sm py-1 rounded-lg bg-surface-container flex items-center gap-1">
+<span class="material-symbols-outlined text-space-sm text-primary">style</span>
+              4 Linked Flashcards
+            </span>
+<span class="px-space-sm py-1 rounded-lg bg-surface-container flex items-center gap-1">
+<span class="material-symbols-outlined text-space-sm text-secondary">quiz</span>
+              2 Completed Quizzes
+            </span>
+<span class="px-space-sm py-1 rounded-lg bg-surface-container flex items-center gap-1">
+<span class="material-symbols-outlined text-space-sm text-tertiary">memory</span>
+              Local Vector ID: #9842
+            </span>
+</div>
+</div>
+<!-- Grounded Source Excerpt Card (Vaswani et al. Citation) -->
+<div class="rounded-2xl bg-surface-container-low p-space-lg flex flex-col gap-space-sm shadow-md">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary flex items-center gap-1 font-semibold">
+<span class="material-symbols-outlined text-space-md text-secondary" style="font-variation-settings: 'FILL' 1;">verified</span>
+              Grounded Source Excerpt
+            </span>
+<a class="font-label-sm text-label-sm text-primary hover:underline flex items-center gap-0.5" href="#">
+<span>Vaswani et al. (2017)</span>
+<span class="material-symbols-outlined text-space-xs">open_in_new</span>
+</a>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-lowest flex flex-col gap-space-xs">
+<div class="flex items-center justify-between text-outline font-label-sm text-label-sm">
+<span>Section 3.2 • Page 3, Equation 1</span>
+<span class="font-code-inline text-code-inline text-tertiary">SHA-256 Verified</span>
+</div>
+<!-- Mathematical Snippet Display -->
+<div class="py-space-sm px-space-md rounded-lg bg-surface-container/60 my-1 font-mono text-center text-primary-fixed-dim text-body-md overflow-x-auto">
+              Attention(Q, K, V) = softmax((QKᵀ) / √dₖ) V
+            </div>
+<p class="font-body-sm text-body-sm text-on-surface-variant italic leading-relaxed pt-1">
+              "We compute the attention function on a set of queries simultaneously, packed together into a matrix Q. The keys and values are also packed into matrices K and V. We suspect that for large values of d_k, the dot products grow large in magnitude, pushing the softmax function into regions where it has extremely small gradients."
+            </p>
+</div>
+<div class="flex items-center justify-between text-outline font-label-sm text-label-sm pt-space-xs">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-space-md text-secondary">lock</span>
+              Zero-Egress Document Cache
+            </span>
+<span class="font-code-inline text-code-inline text-outline-variant">Chunk #14-B</span>
+</div>
+</div>
+<!-- Node Editing & Knowledge Operations -->
+<div class="rounded-2xl bg-surface-container-low p-space-lg flex flex-col gap-space-sm shadow-md">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Knowledge Operations</span>
+<div class="flex flex-col gap-space-xs">
+<button class="w-full flex items-center justify-between px-space-md py-space-sm rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-all">
+<span class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-space-md text-primary">edit_note</span>
+<span>Edit Node Title / Description</span>
+</span>
+<span class="material-symbols-outlined text-space-md text-outline">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between px-space-md py-space-sm rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-all">
+<span class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-space-md text-secondary">link</span>
+<span>Link Additional Source Document</span>
+</span>
+<span class="material-symbols-outlined text-space-md text-outline">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between px-space-md py-space-sm rounded-xl bg-primary-container/20 hover:bg-primary-container/30 text-primary font-label-md text-label-md transition-all">
+<span class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-space-md text-primary">psychology_alt</span>
+<span>Create Socratic Drill for Node</span>
+</span>
+<span class="material-symbols-outlined text-space-md text-primary">bolt</span>
+</button>
+<button class="w-full flex items-center justify-between px-space-md py-space-sm rounded-xl bg-surface-container hover:bg-surface-container-high text-outline hover:text-error transition-all font-label-md text-label-md">
+<span class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-space-md">call_split</span>
+<span>Detach / Reparent Node</span>
+</span>
+<span class="material-symbols-outlined text-space-md">drag_indicator</span>
+</button>
+</div>
+</div>
+</div>
+<!-- TAB CONTENT B: Full Hierarchical List View (Accessible Tree) -->
+<div class="hidden flex-col gap-space-sm rounded-2xl bg-surface-container-low p-space-lg shadow-md" id="listTabContent">
+<div class="flex items-center justify-between pb-space-xs">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Hierarchy Navigator</span>
+<span class="font-code-inline text-code-inline text-outline">13 Nodes Total</span>
+</div>
+<!-- Tree View -->
+<div class="flex flex-col gap-space-xs font-body-sm text-body-sm text-on-surface-variant">
+<!-- Root -->
+<div class="p-space-sm rounded-lg bg-surface-container flex items-center justify-between text-on-surface font-semibold">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-space-md text-primary">expand_more</span>
+<span>1. Attention Mechanisms &amp; Transformers</span>
+</div>
+<span class="text-secondary font-code-inline text-code-inline">88%</span>
+</div>
+<!-- Level 1 Branch A -->
+<div class="pl-space-md flex flex-col gap-1">
+<div class="p-space-xs rounded-lg bg-surface-container-high/60 flex items-center justify-between text-on-surface font-medium">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-space-md text-secondary">expand_more</span>
+<span>1.1 Scaled Dot-Product Attention</span>
+</div>
+<span class="text-secondary font-code-inline text-code-inline">92%</span>
+</div>
+<!-- Subnodes -->
+<div class="pl-space-lg flex flex-col gap-1 text-outline">
+<div class="py-1 px-space-xs hover:text-on-surface flex items-center justify-between cursor-pointer">
+<span>1.1.1 Queries, Keys, Values Matrix</span>
+<span class="text-secondary font-code-inline text-code-inline">95%</span>
+</div>
+<div class="py-1 px-space-xs hover:text-on-surface flex items-center justify-between cursor-pointer">
+<span>1.1.2 Variance Scaling (1/√d_k)</span>
+<span class="text-secondary font-code-inline text-code-inline">90%</span>
+</div>
+<div class="py-1 px-space-xs hover:text-on-surface flex items-center justify-between cursor-pointer">
+<span>1.1.3 Softmax Normalization</span>
+<span class="text-secondary font-code-inline text-code-inline">91%</span>
+</div>
+</div>
+</div>
+<!-- Level 1 Branch B -->
+<div class="pl-space-md flex flex-col gap-1">
+<div class="p-space-xs rounded-lg hover:bg-surface-container flex items-center justify-between text-on-surface font-medium cursor-pointer">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-space-md text-tertiary">chevron_right</span>
+<span>1.2 Multi-Head Attention Projections</span>
+</div>
+<span class="text-tertiary font-code-inline text-code-inline">78%</span>
+</div>
+</div>
+<!-- Level 1 Branch C -->
+<div class="pl-space-md flex flex-col gap-1">
+<div class="p-space-xs rounded-lg hover:bg-surface-container flex items-center justify-between text-on-surface font-medium cursor-pointer">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-space-md text-error">chevron_right</span>
+<span>1.3 Positional Encodings (RoPE &amp; Sinusoids)</span>
+</div>
+<span class="text-error font-code-inline text-code-inline">58%</span>
+</div>
+</div>
+<!-- Level 1 Branch D -->
+<div class="pl-space-md flex flex-col gap-1">
+<div class="p-space-xs rounded-lg hover:bg-surface-container flex items-center justify-between text-on-surface font-medium cursor-pointer">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-space-md text-secondary">chevron_right</span>
+<span>1.4 LayerNorm &amp; Residual Invariants</span>
+</div>
+<span class="text-secondary font-code-inline text-code-inline">89%</span>
+</div>
+</div>
+</div>
+<button class="mt-space-md w-full py-space-sm px-space-md rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md text-center transition-all" onclick="switchInspectorTab('inspector')">
+          Return to Selected Node Details
+        </button>
+</div>
+</div>
+</div>
+<!-- Bottom Conceptual Disclaimer Note -->
+<div class="w-full pt-space-lg flex items-center justify-center">
+<div class="flex items-center gap-space-xs text-outline font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-space-sm">info</span>
+<span>ResilientLearn AI • v2.5 Conceptual Design Specification • All nodes and metrics are illustrative design representations.</span>
+</div>
+</div>
+<!-- Micro-Interactivity Client Script -->
+<script>
+    function switchInspectorTab(tab) {
+      const inspectorContent = document.getElementById('inspectorTabContent');
+      const listContent = document.getElementById('listTabContent');
+      const inspectorBtn = document.getElementById('tabInspectorBtn');
+      const listBtn = document.getElementById('tabListBtn');
+
+      if (tab === 'inspector') {
+        inspectorContent.classList.remove('hidden');
+        inspectorContent.classList.add('flex');
+        listContent.classList.add('hidden');
+        listContent.classList.remove('flex');
+        
+        inspectorBtn.className = "flex-1 py-space-xs px-space-sm rounded-lg font-label-md text-label-md font-semibold text-center transition-all bg-surface-container text-primary shadow-sm flex items-center justify-center gap-1.5";
+        listBtn.className = "flex-1 py-space-xs px-space-sm rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface text-center transition-all flex items-center justify-center gap-1.5";
+      } else {
+        listContent.classList.remove('hidden');
+        listContent.classList.add('flex');
+        inspectorContent.classList.add('hidden');
+        inspectorContent.classList.remove('flex');
+
+        listBtn.className = "flex-1 py-space-xs px-space-sm rounded-lg font-label-md text-label-md font-semibold text-center transition-all bg-surface-container text-primary shadow-sm flex items-center justify-center gap-1.5";
+        inspectorBtn.className = "flex-1 py-space-xs px-space-sm rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface text-center transition-all flex items-center justify-center gap-1.5";
+      }
+    }
+
+    function toggleListView() {
+      const listContent = document.getElementById('listTabContent');
+      if (listContent.classList.contains('hidden')) {
+        switchInspectorTab('list');
+      } else {
+        switchInspectorTab('inspector');
+      }
+    }
+
+    let isPhysicsLocked = true;
+    function togglePhysics() {
+      isPhysicsLocked = !isPhysicsLocked;
+      const toggle = document.getElementById('physicsToggle');
+      const icon = document.getElementById('physicsIcon');
+      if (isPhysicsLocked) {
+        toggle.className = "flex items-center gap-1 px-space-sm py-1 rounded-lg text-secondary bg-surface-container-high/60 font-label-sm text-label-sm transition-all";
+        toggle.innerHTML = '<span class="material-symbols-outlined text-space-md">lock</span><span>Physics Locked</span>';
+      } else {
+        toggle.className = "flex items-center gap-1 px-space-sm py-1 rounded-lg text-tertiary bg-surface-container-high/60 font-label-sm text-label-sm transition-all";
+        toggle.innerHTML = '<span class="material-symbols-outlined text-space-md">lock_open</span><span>Physics Floating</span>';
+      }
+    }
+
+    function handleNodeSearch(query) {
+      const term = query.toLowerCase().trim();
+      const nodeLayer = document.getElementById('canvasNodesLayer');
+      if (!nodeLayer) return;
+      
+      const nodes = nodeLayer.children;
+      for (let i = 0; i < nodes.length; i++) {
+        const text = nodes[i].innerText.toLowerCase();
+        if (!term || text.includes(term)) {
+          nodes[i].style.opacity = '1';
+          nodes[i].style.filter = 'none';
+        } else {
+          nodes[i].style.opacity = '0.25';
+          nodes[i].style.filter = 'grayscale(1)';
+        }
+      }
+    }
+  </script>
+</div></main><footer class="w-full py-space-sm px-space-lg bg-surface-container-lowest text-outline text-center font-label-sm text-label-sm">ResilientLearn AI • Local Model: Phi-3-Mini / Llama-3.2-3B • v2.5 Concept Shell • All telemetry illustrative.</footer></div></body></html>

@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-background":"#dae2fd","background":"#0b1326","primary-container":"#635bff","inverse-primary":"#4c42e9","on-tertiary":"#002e6a","on-surface-variant":"#c7c4d8","tertiary-fixed-dim":"#adc6ff","inverse-on-surface":"#283044","secondary-fixed-dim":"#4edea3","secondary":"#4edea3","surface-dim":"#0b1326","surface-container":"#171f33","tertiary-fixed":"#d8e2ff","on-secondary":"#003824","on-tertiary-fixed":"#001a42","tertiary-container":"#1f70e3","secondary-fixed":"#6ffbbe","primary-fixed-dim":"#c3c0ff","on-error-container":"#ffdad6","surface-bright":"#31394d","surface-tint":"#c3c0ff","primary":"#c3c0ff","surface-container-lowest":"#060e20","secondary-container":"#00a572","error-container":"#93000a","on-secondary-fixed-variant":"#005236","outline-variant":"#464555","on-primary-fixed-variant":"#321ed2","on-primary-fixed":"#0f0069","on-tertiary-fixed-variant":"#004395","surface-container-low":"#131b2e","tertiary":"#adc6ff","on-tertiary-container":"#fdfbff","on-secondary-container":"#00311f","error":"#ffb4ab","inverse-surface":"#dae2fd","on-error":"#690005","surface-container-high":"#222a3d","on-surface":"#dae2fd","on-primary-container":"#fefaff","surface":"#0b1326","on-secondary-fixed":"#002113","surface-container-highest":"#2d3449","primary-fixed":"#e2dfff","outline":"#918fa1","on-primary":"#1d00a5","surface-variant":"#2d3449"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"gutter-desktop":"1.5rem","margin":"1rem","margin-desktop":"2rem","space-xs":"0.25rem","space-2xl":"3rem","gutter":"1rem","space-xl":"2rem","space-lg":"1.5rem","space-sm":"0.5rem","margin-tablet":"1.5rem","space-md":"1rem"},fontFamily:{"display-lg-mobile":["Plus Jakarta Sans"],"code-inline":["Inter"],"headline-sm":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"body-sm":["Inter"],"label-md":["Inter"],"headline-lg-mobile":["Plus Jakarta Sans"],"display-lg":["Plus Jakarta Sans"],"label-sm":["Inter"],"body-lg":["Inter"],"body-md":["Inter"],"headline-lg":["Plus Jakarta Sans"]},fontSize:{"display-lg-mobile":["32px",{"lineHeight":"40px","fontWeight":"700"}],"code-inline":["12px",{"lineHeight":"16px","fontWeight":"500"}],"headline-sm":["18px",{"lineHeight":"26px","fontWeight":"600"}],"headline-md":["24px",{"lineHeight":"32px","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"label-md":["13px",{"lineHeight":"18px","fontWeight":"500"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","fontWeight":"600"}],"display-lg":["48px",{"lineHeight":"56px","fontWeight":"700"}],"label-sm":["11px",{"lineHeight":"16px","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"26px","fontWeight":"400"}],"body-md":["14px",{"lineHeight":"22px","fontWeight":"400"}],"headline-lg":["32px",{"lineHeight":"40px","fontWeight":"600"}]}}}}</script></head><body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen selection:bg-primary-container selection:text-on-primary-container"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col overflow-y-auto"><div class="h-16 px-space-md flex items-center justify-between gap-space-sm bg-surface-container sticky top-0 z-10"><div class="flex items-center gap-space-sm min-w-0"><img alt="ResilientLearn AI Brand Mark" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCk1SfqNXogjy6SEwCw_RvIzm-OG4SkP3vjw-tCUVwcQI3rJeWZh46ClsatbJ1d6RzRP-QddxF6UZwIlicKsAtHwWQ4qh7f7lnuPYoOQ6we1bZyD3DLBGf3JBhuD-5w4hdAS574ugjkzhLCYqd7DK7Zsxuq3Tx6z7_eCINbKo03GAc--LNKsDWu3ubc64tPsqlGLOpvEPcJyUFnMDtkH4dwx2itUcCq4MGWNBw21DXD"/><div class="flex flex-col min-w-0"><span class="font-headline-sm text-headline-sm text-on-surface truncate">ResilientLearn</span><span class="font-label-sm text-label-sm text-secondary truncate">v2.5 Roadmap • Edge AI</span></div></div><button aria-label="Collapse navigation" class="p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-space-md">keyboard_double_arrow_left</span></button></div><div class="px-space-md pt-space-sm pb-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline px-space-sm">Learning Workspace</span></div><nav class="flex flex-col gap-space-xs px-space-sm" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm"><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="dashboard" href="#">Dashboard</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="mindmap" href="#">Visual Mind Map</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="planner" href="#">Adaptive Study Planner</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="revision-queue" href="#">Smart Revision Queue</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="focus" href="#">Focus Study Mode</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="source-library" href="#">Source Library</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="interactive-ai-tutor" href="#">Interactive AI Tutor</a></nav><div class="px-space-md pt-space-md pb-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline px-space-sm">Assessment &amp; Evaluation</span></div><nav class="flex flex-col gap-space-xs px-space-sm" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm"><a aria-current="page" class="px-space-md py-space-sm rounded-lg transition-all bg-primary-container text-on-primary-container font-headline-sm" data-path="mock-exam" href="#">Mock Examination</a></nav><div class="px-space-md pt-space-md pb-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline px-space-sm">Analytics &amp; Mastery</span></div><nav class="flex flex-col gap-space-xs px-space-sm" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm"><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="analytics" href="#">Learning Analytics</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="knowledge-dna" href="#">Knowledge DNA &amp; Mastery</a></nav><div class="px-space-md pt-space-md pb-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline px-space-sm">System &amp; Infrastructure</span></div><nav class="flex flex-col gap-space-xs px-space-sm pb-space-sm" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm"><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="offline-center" href="#">Offline Learning Center</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="settings" href="#">Settings &amp; Privacy</a></nav></div><div class="p-space-md m-space-sm rounded-xl bg-surface-container flex flex-col gap-space-xs"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-on-surface-variant">Local NPU Cache</span><span class="font-code-inline text-code-inline text-secondary">4.2 GB / 8 GB</span></div><div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden"><div class="h-full bg-secondary rounded-full w-[52%]"></div></div><div class="flex items-center gap-space-xs pt-space-xs"><span class="w-2 h-2 rounded-full bg-secondary"></span><span class="font-label-sm text-label-sm text-on-surface-variant">Zero-Egress Execution Active</span></div></div></aside><div class="pl-72 flex flex-col min-h-screen"><header class="fixed top-0 left-72 right-0 z-40 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 w-full px-space-lg flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md flex-1 max-w-xl"><div class="flex items-center w-full gap-space-sm px-space-md py-space-xs rounded-lg bg-surface-container-low text-on-surface-variant focus-within:bg-surface-container"><span class="material-symbols-outlined text-space-md">search</span><span class="font-body-sm text-body-sm flex-1 truncate text-outline">Search sources, concepts, commands... ⌘K</span><kbd class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-code-inline text-code-inline">⌘K</kbd></div></div><div class="flex items-center gap-space-md"><div class="hidden md:flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-primary-container/20 text-primary border border-primary-container/40"><span class="material-symbols-outlined text-space-md text-primary">auto_awesome</span><span class="font-label-sm text-label-sm font-semibold">Future-Release Prototype • Illustrative v2.5 Concept</span></div><div class="hidden xl:flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container-low"><span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface-variant">Hybrid Mode: Online <span class="text-secondary font-code-inline">(Local AI: 14ms | Cloud Sync)</span></span></div><div class="flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container"><span class="material-symbols-outlined text-space-md text-secondary">shield</span><span class="font-label-sm text-label-sm text-on-surface">Device AI Locked</span></div><div class="flex items-center gap-space-sm pl-space-xs"><div class="flex flex-col text-right hidden lg:flex"><span class="font-label-md text-label-md text-on-surface font-semibold">Alex Rivera</span><span class="font-label-sm text-label-sm text-on-surface-variant">CS &amp; Machine Learning</span></div><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhtoiDh1prBteVugHhJ2xoueCwNJuIdFRAH1sL7jfDqyWbnPmq1j43ki5jTlhAEZDqZyvLj94JclQsVlN3RlzOmn1wlHTzvuTKx7VDUAamNQ0ga-2Nbjx9gydylWMjvLEc75t_xLSraf4a81tNpcUyOJZ-_JjTnIl9EAoZmVBNNDNW4w2TCzPVDa1LLnNCuSmKREa83fyKVmH7Dxo6wt1tfvkTImSdSlJqN7BMceY"/></div></div></div></header><main class="w-full pt-16 flex-1 bg-surface px-space-lg"><div class="flex flex-col w-full pb-space-2xl gap-space-lg">
+<!-- Concept Banner -->
+<div class="relative overflow-hidden rounded-xl bg-surface-container-high px-space-md py-space-sm flex flex-wrap items-center justify-between gap-space-sm shadow-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="inline-flex items-center justify-center p-1 rounded bg-primary-container text-on-primary-container">
+<span class="material-symbols-outlined text-space-md" style="font-variation-settings: 'FILL' 1;">terminal</span>
+</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-semibold truncate">
+          FUTURE-RELEASE CONCEPT (v2.5) — High-Stakes Proctored Simulation &amp; Rigorous Assessment Engine
+        </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">
+          Deterministic local grading model cached in WebGPU execution context. Zero data leakage guarantee.
+        </span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs shrink-0">
+<span class="px-space-xs py-0.5 rounded bg-surface-container-lowest text-secondary font-code-inline text-code-inline flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span> SECURE AIR-GAP HARNESS
+      </span>
+</div>
+</div>
+<!-- Breadcrumbs & Screen Title -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-sm">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs text-outline font-label-sm text-label-sm">
+<span>Assessment &amp; Evaluation</span>
+<span class="material-symbols-outlined text-space-sm">chevron_right</span>
+<span>Mock Examination</span>
+<span class="material-symbols-outlined text-space-sm">chevron_right</span>
+<span class="text-on-surface font-medium">Simulation Environment</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+        S21 — Mock Examination Simulation: CS-408 Comprehensive Final
+      </h1>
+</div>
+<!-- Integrity Status Pills -->
+<div class="flex items-center gap-space-sm shrink-0">
+<div class="flex items-center gap-space-xs px-space-sm py-1 rounded-lg bg-surface-container-low text-on-surface-variant">
+<span class="material-symbols-outlined text-space-md text-secondary">database</span>
+<span class="font-code-inline text-code-inline text-on-surface">OPFS Local WAL Encryption Active • 0 B Egress</span>
+</div>
+<div class="flex items-center gap-space-xs px-space-sm py-1 rounded-lg bg-surface-container-low text-on-surface-variant">
+<span class="material-symbols-outlined text-space-md text-primary">cloud_off</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Autosaved 4s ago <span class="text-outline">(Passage 14 of 40)</span></span>
+</div>
+</div>
+</div>
+<!-- Pre-Flight & Test Instruction Bar -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md items-center bg-surface-container-low p-space-md rounded-xl shadow-md">
+<!-- Timer & Strict Protocol Block -->
+<div class="lg:col-span-4 flex items-center gap-space-md bg-surface-container rounded-lg p-space-sm">
+<div class="flex items-center justify-center w-12 h-12 rounded-lg bg-error-container/20 text-error shrink-0">
+<span class="material-symbols-outlined text-headline-sm">hourglass_top</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Timed Assessment Protocol</span>
+<span class="px-1.5 py-0.2 rounded bg-error-container text-on-error-container font-label-sm text-label-sm">STRICT MODE</span>
+</div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-md text-headline-md text-on-surface font-bold tracking-tight" id="examTimer">01:18:42</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">/ 90:00 Total</span>
+</div>
+<span class="font-code-inline text-code-inline text-error flex items-center gap-1">
+<span class="material-symbols-outlined text-space-sm">lock</span> Pause prohibited by policy
+        </span>
+</div>
+</div>
+<!-- Section Switch Tabs -->
+<div class="lg:col-span-8 flex flex-wrap gap-space-xs bg-surface-container-lowest p-1 rounded-xl">
+<button class="flex-1 py-space-sm px-space-md rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all flex items-center justify-center gap-space-xs">
+<span>Section 1: Theoretical Foundations</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-outline text-label-sm font-code-inline">15/15</span>
+</button>
+<button class="flex-1 py-space-sm px-space-md rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-headline-sm shadow-sm flex items-center justify-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-semibold">Section 2: Mathematical Proofs &amp; Invariants</span>
+<span class="px-1.5 py-0.5 rounded bg-on-primary-container/20 text-on-primary-container text-label-sm font-code-inline">8/15</span>
+</button>
+<button class="flex-1 py-space-sm px-space-md rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all flex items-center justify-center gap-space-xs">
+<span>Section 3: System Design &amp; Scaling</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-outline text-label-sm font-code-inline">0/10</span>
+</button>
+</div>
+</div>
+<!-- Primary Dynamic Workspace: Canvas + Question Matrix -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg items-start">
+<!-- Central Examination Player Canvas (8 cols) -->
+<div class="xl:col-span-8 flex flex-col gap-space-md">
+<div class="bg-surface-container rounded-xl shadow-md p-space-lg flex flex-col gap-space-lg">
+<!-- Question Header Meta -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pb-space-sm border-b border-surface-container-highest">
+<div class="flex items-center gap-space-sm">
+<span class="px-space-sm py-1 rounded bg-surface-container-high text-primary font-headline-sm text-headline-sm font-bold">
+              Q 08
+            </span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">
+                Section 2 • Question 08 of 15
+              </span>
+<span class="font-code-inline text-code-inline text-outline">
+                Global Index: Q23/40 • Points: 5.0 • Max Deductions: -1.25
+              </span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="px-space-sm py-1 rounded-full bg-tertiary-container/30 text-tertiary font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-space-sm">school</span> Rigor: Graduate Research
+            </span>
+<span class="px-space-sm py-1 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm">
+              Single Select + Proof Derivation
+            </span>
+</div>
+</div>
+<!-- Problem Statement Canvas with LaTeX Math Notation -->
+<div class="flex flex-col gap-space-md bg-surface-container-low p-space-lg rounded-xl">
+<div class="flex items-center gap-space-xs text-outline font-label-sm text-label-sm tracking-wider uppercase">
+<span class="material-symbols-outlined text-space-md text-primary">functions</span>
+<span>Mathematical Formalism &amp; Context</span>
+</div>
+<div class="font-body-lg text-body-lg text-on-surface space-y-space-sm leading-relaxed">
+<p>
+              Consider a multi-head self-attention layer with projection matrices <span class="font-code-inline text-primary bg-surface-container px-1 rounded">W_q, W_k \in \mathbb{R}^{d_{model} \times d_k}</span>.
+              The normalized attention map matrix <span class="font-code-inline text-primary bg-surface-container px-1 rounded">A \in \mathbb{R}^{N \times N}</span> is computed via:
+            </p>
+<!-- Centered Formula Box -->
+<div class="my-space-sm py-space-md px-space-lg bg-surface-container-lowest rounded-lg flex flex-col items-center justify-center text-center overflow-x-auto">
+<div class="font-display-lg text-headline-lg text-tertiary tracking-wide font-serif">
+                A = \text{softmax}\left(\frac{Q K^T}{\tau}\right)
+              </div>
+<span class="font-label-sm text-label-sm text-outline mt-space-xs">
+                where each component <span class="font-code-inline text-secondary">q_i, k_j \sim \mathcal{N}(0, \sigma^2 \mathbf{I}_{d_k})</span> are mutually independent vectors.
+              </span>
+</div>
+<p>
+<strong>Task:</strong> Prove why choosing an unscaled temperature parameter <span class="font-code-inline text-primary bg-surface-container px-1 rounded">\tau = 1</span> causes the gradient of the softmax function with respect to input logits <span class="font-code-inline text-primary bg-surface-container px-1 rounded">Z = Q K^T</span> to vanish exponentially as sequence dimension <span class="font-code-inline text-secondary bg-surface-container px-1 rounded">d_k \to \infty</span>.
+            </p>
+</div>
+</div>
+<!-- Part A: Multiple Choice Lemma Selector -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-on-surface">
+              Step 1 of 2: Preliminary Lemma Identification
+            </span>
+<span class="font-label-sm text-label-sm text-outline">Weight: 2.0 Pts</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Select the invariant describing the distribution of inner product logit components <span class="font-code-inline text-primary">z_{ij} = q_i^T k_j</span> prior to temperature scaling:
+          </p>
+<div class="grid grid-cols-1 gap-space-xs mt-space-xs">
+<label class="group flex items-start gap-space-md p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container-high transition-colors cursor-pointer">
+<input class="mt-1 w-4 h-4 accent-primary-container text-primary-container bg-surface-container" name="lemma_choice" type="radio"/>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">
+<strong>Option A:</strong> <span class="font-code-inline">z_{ij} \sim \mathcal{N}(0, d_k \sigma^4)</span>, yielding standard deviation <span class="font-code-inline">\text{Std}(z_{ij}) = \sigma^2 \sqrt{d_k}</span>
+</span>
+<span class="font-label-sm text-label-sm text-outline">Sum of <span class="font-code-inline">d_k</span> independent zero-mean products with variance <span class="font-code-inline">\sigma^4</span>.</span>
+</div>
+</label>
+<label class="group flex items-start gap-space-md p-space-md rounded-xl bg-primary-container/10 ring-1 ring-primary/40 p-space-md rounded-xl transition-colors cursor-pointer">
+<input checked="" class="mt-1 w-4 h-4 accent-primary-container text-primary-container bg-surface-container" name="lemma_choice" type="radio"/>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="font-body-md text-body-md text-primary font-medium">
+<strong>Option B:</strong> <span class="font-code-inline">\mathbb{E}[z_{ij}] = 0</span>, and <span class="font-code-inline">\text{Var}(z_{ij}) = d_k \sigma^4</span>, producing logit divergence into extreme saturation regimes
+                  </span>
+<span class="px-1.5 py-0.5 rounded bg-primary-container text-on-primary-container text-label-sm font-semibold">Active Selection</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Softmax outputs collapse to one-hot vectors, forcing Jacobian elements <span class="font-code-inline">\frac{\partial A_i}{\partial Z_j} \to 0</span>.</span>
+</div>
+</label>
+<label class="group flex items-start gap-space-md p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container-high transition-colors cursor-pointer">
+<input class="mt-1 w-4 h-4 accent-primary-container text-primary-container bg-surface-container" name="lemma_choice" type="radio"/>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">
+<strong>Option C:</strong> <span class="font-code-inline">z_{ij} \sim \chi^2(d_k)</span> with non-zero strictly positive expectation <span class="font-code-inline">\mathbb{E}[z_{ij}] = d_k \sigma</span>
+</span>
+<span class="font-label-sm text-label-sm text-outline">Invalid premise due to bilinear sign variance under symmetric Gaussian projection.</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Part B: LaTeX Scratchpad & Short Answer Derivation Box -->
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-on-surface">
+                Step 2 of 2: Formal Derivation Scratchpad
+              </span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high font-label-sm text-label-sm text-secondary">
+                WebGPU Math Engine Active
+              </span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-sm py-1 rounded bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-space-sm">format_quote</span> Cite Definition
+              </button>
+<button class="px-space-sm py-1 rounded bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-space-sm">draw</span> Stylus Canvas
+              </button>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-sm">
+<!-- Raw LaTeX Editor -->
+<div class="flex flex-col rounded-xl bg-surface-container-lowest p-space-sm">
+<div class="flex items-center justify-between pb-space-xs text-outline font-label-sm text-label-sm">
+<span>LaTeX Input / Code Proof:</span>
+<span class="font-code-inline text-code-inline">412 Tokens • 1,280 bytes</span>
+</div>
+<textarea class="w-full bg-transparent text-on-surface font-code-inline text-code-inline resize-none focus:outline-none leading-relaxed selection:bg-primary-container selection:text-on-primary-container" rows="7" spellcheck="false">% Analytical gradient proof for softmax jacobian
+Let S_i = \text{softmax}(z_i) = \frac{e^{z_i}}{\sum_j e^{z_j}}.
+The partial derivative matrix is given by:
+\frac{\partial S_i}{\partial z_j} = S_i (\delta_{ij} - S_j).
+
+When \tau = 1, Var(z_k) = d_k \sigma^4 \implies \max(Z) - \text{mean}(Z) \propto \sqrt{2 \ln N} \cdot \sigma^2 \sqrt{d_k}.
+As d_k \to \infty, \exists m \text{ s.t. } S_m \to 1 \text{ and } \forall k \neq m, S_k \to 0.
+Thus: \lim_{d_k \to \infty} \frac{\partial S_i}{\partial z_j} = 0 \quad \forall i, j.</textarea>
+</div>
+<!-- Real-time Mathematical Preview Canvas -->
+<div class="flex flex-col rounded-xl bg-surface-container-low p-space-md">
+<div class="flex items-center justify-between pb-space-xs text-secondary font-label-sm text-label-sm">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-space-sm">visibility</span> Instant Rendering Preview
+                </span>
+<span class="font-code-inline text-code-inline text-outline">LaTeX 3.2.0 • Local Render</span>
+</div>
+<div class="p-space-sm bg-surface-container-lowest rounded-lg flex flex-col gap-space-xs text-on-surface font-serif text-body-md overflow-y-auto max-h-44">
+<div class="text-tertiary italic">
+                  Let <span class="font-sans font-normal text-on-surface">S<sub>i</sub> = softmax(z<sub>i</sub>) = e<sup>z<sub>i</sub></sup> / ∑ e<sup>z<sub>j</sub></sup></span>.
+                </div>
+<div class="text-on-surface">
+                  Jacobian: <span class="font-sans font-normal">∂S<sub>i</sub> / ∂z<sub>j</sub> = S<sub>i</sub> (δ<sub>ij</sub> - S<sub>j</sub>)</span>.
+                </div>
+<div class="text-on-surface text-body-sm leading-relaxed mt-1">
+                  When <span class="text-primary font-mono">τ = 1</span>, the logit variance expands as <span class="text-secondary font-mono">Var(z<sub>k</sub>) = d<sub>k</sub> σ<sup>4</sup></span>. The maximum logit dominates exponentially, forcing the vector onto the simplex boundary:
+                </div>
+<div class="text-center font-bold text-headline-sm text-primary py-1 font-sans">
+                  lim<sub>d<sub>k</sub> → ∞</sub> [∂S<sub>i</sub> / ∂z<sub>j</sub>] = 0
+                </div>
+<div class="text-label-sm text-outline italic">
+                  ∴ Rescaling by τ = √d<sub>k</sub> ensures Var(z / τ) = σ<sup>4</sup> independent of embedding dimension.
+                </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive Examination Bottom Control Toolbar -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pt-space-md border-t border-surface-container-highest">
+<div class="flex items-center gap-space-xs">
+<button class="px-space-md py-space-sm rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md flex items-center gap-space-xs transition-colors">
+<span class="material-symbols-outlined text-space-md text-error">flag</span>
+<span>Flag for Review <span class="text-outline font-code-inline">(⌥F)</span></span>
+</button>
+<button class="px-space-md py-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container-high text-outline hover:text-on-surface font-label-md text-label-md transition-colors">
+              Clear Selection
+            </button>
+<button class="px-space-md py-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center gap-space-xs transition-colors">
+<span class="material-symbols-outlined text-space-md">draw</span>
+<span>Scratchpad / Rough Sheet</span>
+</button>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-md py-space-sm rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md flex items-center gap-space-xs transition-colors">
+<span class="material-symbols-outlined text-space-md">arrow_back</span>
+<span>Previous Question</span>
+</button>
+<button class="px-space-lg py-space-sm rounded-lg bg-primary-container text-on-primary-container hover:brightness-110 font-headline-sm text-headline-sm font-semibold flex items-center gap-space-xs transition-all shadow-md">
+<span>Save &amp; Next Question</span>
+<kbd class="px-1.5 py-0.5 rounded bg-on-primary-container/20 text-on-primary-container text-label-sm font-code-inline font-normal">Enter</kbd>
+<span class="material-symbols-outlined text-space-md">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Real-time Exam Telemetry Monitor Bar -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-sm p-space-md bg-surface-container-low rounded-xl">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline">Response Buffer</span>
+<span class="font-headline-sm text-headline-sm text-secondary font-bold">Synchronized</span>
+<span class="font-code-inline text-code-inline text-on-surface-variant">SQLite-Wasm v3.45</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline">Focus Violations</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">0 Detected</span>
+<span class="font-code-inline text-code-inline text-secondary">Proctor Strict Pass</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline">Average Speed</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">1m 42s / Q</span>
+<span class="font-code-inline text-code-inline text-primary">On Schedule (+8m buffer)</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline">Offline Neural Invalidator</span>
+<span class="font-headline-sm text-headline-sm text-tertiary font-bold">Model Ready</span>
+<span class="font-code-inline text-code-inline text-outline">Host WebGPU 16-Core</span>
+</div>
+</div>
+</div>
+<!-- Right Question Matrix & Navigation Pane (4 cols) -->
+<div class="xl:col-span-4 flex flex-col gap-space-md">
+<!-- Question Navigation Grid -->
+<div class="bg-surface-container rounded-xl shadow-md p-space-md flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-space-md text-primary">grid_view</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Question Matrix</span>
+</div>
+<span class="font-code-inline text-code-inline text-outline">40 TOTAL ITEMS</span>
+</div>
+<!-- Status Legend -->
+<div class="grid grid-cols-2 gap-space-xs text-label-sm font-label-sm pb-space-xs border-b border-surface-container-highest">
+<div class="flex items-center gap-space-xs text-on-surface-variant">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<span>Answered (22)</span>
+</div>
+<div class="flex items-center gap-space-xs text-on-surface-variant">
+<span class="w-2.5 h-2.5 rounded-full bg-error"></span>
+<span>Marked / Flagged (3)</span>
+</div>
+<div class="flex items-center gap-space-xs text-on-surface-variant">
+<span class="w-2.5 h-2.5 rounded-full bg-primary ring-2 ring-primary/40"></span>
+<span>Current Question (Q23)</span>
+</div>
+<div class="flex items-center gap-space-xs text-on-surface-variant">
+<span class="w-2.5 h-2.5 rounded-full bg-surface-container-highest"></span>
+<span>Unanswered (15)</span>
+</div>
+</div>
+<!-- Section 1 Pills -->
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-outline uppercase font-semibold">Section 1: Foundations (15 Qs)</span>
+<div class="grid grid-cols-5 gap-space-xs">
+<button class="h-9 rounded-lg bg-secondary/20 text-secondary font-code-inline text-code-inline font-bold hover:brightness-120">01</button>
+<button class="h-9 rounded-lg bg-secondary/20 text-secondary font-code-inline text-code-inline font-bold hover:brightness-120">02</button>
+<button class="h-9 rounded-lg bg-secondary/20 text-secondary font-code-inline text-code-inline font-bold hover:brightness-120">03</button>
+<button class="h-9 rounded-lg bg-secondary/20 text-secondary font-code-inline text-code-inline font-bold hover:brightness-120">04</button>
+<button class="h-9 rounded-lg bg-secondary/20 text-secondary font-code-inline text-code-inline font-bold hover:brightness-120">05</button>
+<button class="h-9 rounded-lg bg-secondary/20 text-secondary font-code-inline text-code-inline font-bold hover:brightness-120">06</button>
+<button class="h-9 rounded-lg bg-secondary/20 text-secondary font-code-inline text-code-inline font-bold hover:brightness-120">07</button>
+<button class="h-9 rounded-lg bg-error/20 text-error font-code-inline text-code-inline font-bold relative hover:brightness-120">
+              08
+              <span class="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-error"></span>
+</button>
+<button class="h-9 rounded-lg bg-secondary/20 text-secondary font-code-inline text-code-inline font-bold hover:brightness-120">09</button>
+<button class="h-9 rounded-lg bg-secondary/20 text-secondary font-code-inline text-code-inline font-bold hover:brightness-120">10</button>
+<button class="h-9 rounded-lg bg-secondary/20 text-secondary font-code-inline text-code-inline font-bold hover:brightness-120">11</button>
+<button class="h-9 rounded-lg bg-secondary/20 text-secondary font-code-inline text-code-inline font-bold hover:brightness-120">12</button>
+<button class="h-9 rounded-lg bg-secondary/20 text-secondary font-code-inline text-code-inline font-bold hover:brightness-120">13</button>
+<button class="h-9 rounded-lg bg-secondary/20 text-secondary font-code-inline text-code-inline font-bold hover:brightness-120">14</button>
+<button class="h-9 rounded-lg bg-secondary/20 text-secondary font-code-inline text-code-inline font-bold hover:brightness-120">15</button>
+</div>
+</div>
+<!-- Section 2 Pills (Active Section) -->
+<div class="flex flex-col gap-space-xs pt-space-xs">
+<span class="font-label-sm text-label-sm text-primary uppercase font-semibold">Section 2: Proofs &amp; Invariants (15 Qs)</span>
+<div class="grid grid-cols-5 gap-space-xs">
+<button class="h-9 rounded-lg bg-secondary/20 text-secondary font-code-inline text-code-inline font-bold hover:brightness-120">16</button>
+<button class="h-9 rounded-lg bg-secondary/20 text-secondary font-code-inline text-code-inline font-bold hover:brightness-120">17</button>
+<button class="h-9 rounded-lg bg-secondary/20 text-secondary font-code-inline text-code-inline font-bold hover:brightness-120">18</button>
+<button class="h-9 rounded-lg bg-error/20 text-error font-code-inline text-code-inline font-bold relative hover:brightness-120">
+              19
+              <span class="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-error"></span>
+</button>
+<button class="h-9 rounded-lg bg-secondary/20 text-secondary font-code-inline text-code-inline font-bold hover:brightness-120">20</button>
+<button class="h-9 rounded-lg bg-secondary/20 text-secondary font-code-inline text-code-inline font-bold hover:brightness-120">21</button>
+<button class="h-9 rounded-lg bg-secondary/20 text-secondary font-code-inline text-code-inline font-bold hover:brightness-120">22</button>
+<!-- Current Pill Q23 (Section 2 Q08) -->
+<button class="h-9 rounded-lg bg-primary-container text-on-primary-container font-code-inline text-code-inline font-bold ring-2 ring-primary shadow-lg shadow-primary/30">
+              23
+            </button>
+<button class="h-9 rounded-lg bg-error/20 text-error font-code-inline text-code-inline font-bold relative hover:brightness-120">
+              24
+              <span class="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-error"></span>
+</button>
+<button class="h-9 rounded-lg bg-surface-container-highest text-on-surface-variant font-code-inline text-code-inline hover:bg-surface-bright">25</button>
+<button class="h-9 rounded-lg bg-surface-container-highest text-on-surface-variant font-code-inline text-code-inline hover:bg-surface-bright">26</button>
+<button class="h-9 rounded-lg bg-surface-container-highest text-on-surface-variant font-code-inline text-code-inline hover:bg-surface-bright">27</button>
+<button class="h-9 rounded-lg bg-surface-container-highest text-on-surface-variant font-code-inline text-code-inline hover:bg-surface-bright">28</button>
+<button class="h-9 rounded-lg bg-surface-container-highest text-on-surface-variant font-code-inline text-code-inline hover:bg-surface-bright">29</button>
+<button class="h-9 rounded-lg bg-surface-container-highest text-on-surface-variant font-code-inline text-code-inline hover:bg-surface-bright">30</button>
+</div>
+</div>
+<!-- Section 3 Pills -->
+<div class="flex flex-col gap-space-xs pt-space-xs">
+<span class="font-label-sm text-label-sm text-outline uppercase font-semibold">Section 3: System Design (10 Qs)</span>
+<div class="grid grid-cols-5 gap-space-xs">
+<button class="h-9 rounded-lg bg-surface-container-highest text-outline font-code-inline text-code-inline hover:bg-surface-bright">31</button>
+<button class="h-9 rounded-lg bg-surface-container-highest text-outline font-code-inline text-code-inline hover:bg-surface-bright">32</button>
+<button class="h-9 rounded-lg bg-surface-container-highest text-outline font-code-inline text-code-inline hover:bg-surface-bright">33</button>
+<button class="h-9 rounded-lg bg-surface-container-highest text-outline font-code-inline text-code-inline hover:bg-surface-bright">34</button>
+<button class="h-9 rounded-lg bg-surface-container-highest text-outline font-code-inline text-code-inline hover:bg-surface-bright">35</button>
+<button class="h-9 rounded-lg bg-surface-container-highest text-outline font-code-inline text-code-inline hover:bg-surface-bright">36</button>
+<button class="h-9 rounded-lg bg-surface-container-highest text-outline font-code-inline text-code-inline hover:bg-surface-bright">37</button>
+<button class="h-9 rounded-lg bg-surface-container-highest text-outline font-code-inline text-code-inline hover:bg-surface-bright">38</button>
+<button class="h-9 rounded-lg bg-surface-container-highest text-outline font-code-inline text-code-inline hover:bg-surface-bright">39</button>
+<button class="h-9 rounded-lg bg-surface-container-highest text-outline font-code-inline text-code-inline hover:bg-surface-bright">40</button>
+</div>
+</div>
+<!-- Finish & Submit Exam Trigger Button -->
+<div class="pt-space-sm border-t border-surface-container-highest">
+<button class="w-full py-space-sm px-space-md rounded-xl bg-error-container text-on-error-container hover:brightness-110 font-headline-sm text-headline-sm font-semibold flex items-center justify-center gap-space-xs transition-all shadow-sm" id="openSubmitModal">
+<span class="material-symbols-outlined text-space-md">check_circle</span>
+<span>Finish &amp; Submit Exam</span>
+</button>
+</div>
+</div>
+<!-- Mock Exam Rules & Integrity Panel -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center gap-space-xs text-on-surface">
+<span class="material-symbols-outlined text-space-md text-secondary">verified_user</span>
+<span class="font-headline-sm text-headline-sm font-semibold">Integrity &amp; Rigor Protocol</span>
+</div>
+<ul class="flex flex-col gap-space-xs font-body-sm text-body-sm text-on-surface-variant">
+<li class="flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-space-md text-secondary shrink-0">check</span>
+<span><strong>Zero Internet Access:</strong> Exam execution and mathematical proofs process strictly in-memory without external lookups.</span>
+</li>
+<li class="flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-space-md text-secondary shrink-0">check</span>
+<span><strong>Deterministic Grading:</strong> Rubric matching occurs via locally compiled WebAssembly rule-engine for zero variance.</span>
+</li>
+<li class="flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-space-md text-secondary shrink-0">check</span>
+<span><strong>No Hint Policy:</strong> Copilot tutoring and conceptual graph lookups are completely suspended during high-stakes simulation.</span>
+</li>
+</ul>
+</div>
+<!-- Context Visual Reference Placeholder -->
+<div class="rounded-xl overflow-hidden bg-surface-container-low relative flex flex-col p-space-md gap-space-xs">
+<span class="font-label-sm text-label-sm text-outline uppercase">Assessed Reference Diagram</span>
+<div class="w-full h-36 rounded-lg bg-surface-container-lowest overflow-hidden flex items-center justify-center relative">
+<!-- Inline Minimal Visual Representation of Scaled Dot-Product Attention -->
+<svg class="w-full h-full p-2 text-on-surface" fill="none" viewbox="0 0 320 120">
+<rect class="fill-surface-container-high" height="24" rx="4" width="60" x="20" y="20"></rect>
+<text class="fill-primary font-code-inline" font-size="10" text-anchor="middle" x="50" y="36">Q • K^T</text>
+<path d="M80 32 H120" stroke="currentColor" stroke-dasharray="2 2"></path>
+<rect class="fill-surface-container-high" height="24" rx="4" width="70" x="120" y="20"></rect>
+<text class="fill-secondary font-code-inline" font-size="10" text-anchor="middle" x="155" y="36">/ τ (Scale)</text>
+<path d="M190 32 H230" stroke="currentColor"></path>
+<rect class="fill-primary-container" height="24" rx="4" width="70" x="230" y="20"></rect>
+<text class="fill-on-primary-container font-code-inline" font-size="10" font-weight="bold" text-anchor="middle" x="265" y="36">Softmax</text>
+<path d="M265 44 V75" stroke="currentColor"></path>
+<rect class="fill-surface-container-high" height="24" rx="4" width="70" x="230" y="75"></rect>
+<text class="fill-tertiary font-code-inline" font-size="10" text-anchor="middle" x="265" y="91">× V (Values)</text>
+</svg>
+</div>
+<span class="font-label-sm text-label-sm text-outline italic">Figure 2.1: Standard Transformer Scaled Dot-Product Execution Topology</span>
+</div>
+</div>
+</div>
+<!-- Post-Examination Analysis Preview Widget (Docked Preview) -->
+<div class="bg-surface-container rounded-xl shadow-md p-space-md flex flex-col gap-space-md">
+<div class="flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="p-2 rounded-lg bg-tertiary-container/30 text-tertiary">
+<span class="material-symbols-outlined text-headline-sm">analytics</span>
+</span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">
+            Post-Examination Diagnostic Breakdown (Preview)
+          </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">
+            Telemetry calculated instantly upon submission by local Phi-3 assessment model.
+          </span>
+</div>
+</div>
+<span class="px-space-sm py-1 rounded bg-surface-container-high font-code-inline text-code-inline text-outline">
+        DIAGNOSTIC PIPELINE v2.5 STAGED
+      </span>
+</div>
+<!-- Diagnostic Mock Data Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-space-md">
+<!-- 1. Expected Distribution -->
+<div class="flex flex-col gap-space-xs p-space-md rounded-xl bg-surface-container-low">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase">Projected Score Range</span>
+<span class="material-symbols-outlined text-space-md text-secondary">trending_up</span>
+</div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-md text-headline-md text-on-surface font-bold">88.5%</span>
+<span class="font-body-sm text-body-sm text-secondary font-medium">± 3.2% confidence</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1.5 rounded-full overflow-hidden mt-space-xs">
+<div class="bg-secondary h-full rounded-full" style="width: 88%"></div>
+</div>
+<span class="font-code-inline text-code-inline text-outline pt-1">Percentile: 94th against baseline cohort</span>
+</div>
+<!-- 2. Pacing Analysis -->
+<div class="flex flex-col gap-space-xs p-space-md rounded-xl bg-surface-container-low">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase">Timing Cadence</span>
+<span class="material-symbols-outlined text-space-md text-primary">speed</span>
+</div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-md text-headline-md text-on-surface font-bold">Fast</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Optimal variance</span>
+</div>
+<!-- Sparkline Pacing SVG -->
+<svg class="w-full h-5 text-primary mt-space-xs" fill="none" viewbox="0 0 100 20">
+<path d="M0 15 Q 15 5, 30 12 T 60 4 T 90 14 T 100 8" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+<span class="font-code-inline text-code-inline text-outline pt-1">Section 1: -6m • Section 2: On pace</span>
+</div>
+<!-- 3. Misconception Engine -->
+<div class="flex flex-col gap-space-xs p-space-md rounded-xl bg-surface-container-low">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase">Misconception Detection</span>
+<span class="material-symbols-outlined text-space-md text-tertiary">psychology</span>
+</div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-md text-headline-md text-on-surface font-bold">1 Flag</span>
+<span class="font-body-sm text-body-sm text-tertiary">Q19: Trace Invariance</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs line-clamp-1">
+          Possible confusion between cyclic trace permutation and full matrix commutativity.
+        </span>
+<span class="font-code-inline text-code-inline text-tertiary pt-1">Automated remediation flashcards queued</span>
+</div>
+<!-- 4. Syllabus Mapping -->
+<div class="flex flex-col gap-space-xs p-space-md rounded-xl bg-surface-container-low">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase">Mastery Alignment</span>
+<span class="material-symbols-outlined text-space-md text-secondary">verified</span>
+</div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-md text-headline-md text-on-surface font-bold">5 / 6 Units</span>
+<span class="font-body-sm text-body-sm text-secondary">Certified</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">
+          Attention Mechanism, RoPE Embeddings &amp; KV Cache optimization verified.
+        </span>
+<span class="font-code-inline text-code-inline text-secondary pt-1">Final accreditation ready upon submit</span>
+</div>
+</div>
+</div>
+<!-- Confirmation Modal (Hidden by default, toggled via JS) -->
+<div class="fixed inset-0 z-50 bg-background/80 backdrop-blur-sm hidden items-center justify-center p-space-md" id="submitModal">
+<div class="max-w-md w-full bg-surface-container-high rounded-xl p-space-lg flex flex-col gap-space-md shadow-2xl">
+<div class="flex items-center gap-space-sm text-error">
+<span class="material-symbols-outlined text-headline-md">warning</span>
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Unanswered Questions Remaining</h2>
+</div>
+<div class="font-body-md text-body-md text-on-surface-variant flex flex-col gap-space-xs">
+<p>You still have <strong class="text-error">5 questions unmarked</strong> in <strong>Section 3: System Design &amp; Scaling</strong>.</p>
+<p class="text-body-sm text-outline">Once submitted, strict proctor mode finalizes your exam partition into the immutable local knowledge ledger. No revisions can be made.</p>
+</div>
+<div class="flex items-center justify-end gap-space-sm pt-space-xs">
+<button class="px-space-md py-space-sm rounded-lg bg-surface-container text-on-surface hover:bg-surface-bright font-label-md text-label-md" id="cancelModal">
+          Return to Exam
+        </button>
+<button class="px-space-md py-space-sm rounded-lg bg-error-container text-on-error-container hover:brightness-110 font-label-md text-label-md font-semibold" id="confirmSubmit">
+          Confirm Final Submission
+        </button>
+</div>
+</div>
+</div>
+<!-- Inline Script for Micro-Interactions: Timer and Confirmation Modal -->
+<script>
+    (function() {
+      // Countdown Timer simulation
+      let totalSeconds = 78 * 60 + 42;
+      const timerEl = document.getElementById('examTimer');
+      if (timerEl) {
+        setInterval(() => {
+          if (totalSeconds > 0) {
+            totalSeconds--;
+            const hrs = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+            const mins = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+            const secs = String(totalSeconds % 60).padStart(2, '0');
+            timerEl.textContent = `${hrs}:${mins}:${secs}`;
+          }
+        }, 1000);
+      }
+
+      // Modal Controls
+      const openBtn = document.getElementById('openSubmitModal');
+      const closeBtn = document.getElementById('cancelModal');
+      const modal = document.getElementById('submitModal');
+      const confirmBtn = document.getElementById('confirmSubmit');
+
+      if (openBtn && modal) {
+        openBtn.addEventListener('click', () => {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        });
+      }
+      if (closeBtn && modal) {
+        closeBtn.addEventListener('click', () => {
+          modal.classList.remove('flex');
+          modal.classList.add('hidden');
+        });
+      }
+      if (confirmBtn && modal) {
+        confirmBtn.addEventListener('click', () => {
+          modal.classList.remove('flex');
+          modal.classList.add('hidden');
+          alert('Mock Examination finalized and locked into OPFS store.');
+        });
+      }
+    })();
+  </script>
+</div></main><footer class="w-full py-space-sm px-space-lg bg-surface-container-lowest text-outline text-center font-label-sm text-label-sm">ResilientLearn AI • Local Model: Phi-3-Mini / Llama-3.2-3B • v2.5 Concept Shell • All telemetry illustrative.</footer></div></body></html>

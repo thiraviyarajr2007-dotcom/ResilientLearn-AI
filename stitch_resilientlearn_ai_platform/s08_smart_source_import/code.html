@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-background":"#dae2fd","background":"#0b1326","primary-container":"#635bff","inverse-primary":"#4c42e9","on-tertiary":"#002e6a","on-surface-variant":"#c7c4d8","tertiary-fixed-dim":"#adc6ff","inverse-on-surface":"#283044","secondary-fixed-dim":"#4edea3","secondary":"#4edea3","surface-dim":"#0b1326","surface-container":"#171f33","tertiary-fixed":"#d8e2ff","on-secondary":"#003824","on-tertiary-fixed":"#001a42","tertiary-container":"#1f70e3","secondary-fixed":"#6ffbbe","primary-fixed-dim":"#c3c0ff","on-error-container":"#ffdad6","surface-bright":"#31394d","surface-tint":"#c3c0ff","primary":"#c3c0ff","surface-container-lowest":"#060e20","secondary-container":"#00a572","error-container":"#93000a","on-secondary-fixed-variant":"#005236","outline-variant":"#464555","on-primary-fixed-variant":"#321ed2","on-primary-fixed":"#0f0069","on-tertiary-fixed-variant":"#004395","surface-container-low":"#131b2e","tertiary":"#adc6ff","on-tertiary-container":"#fdfbff","on-secondary-container":"#00311f","error":"#ffb4ab","inverse-surface":"#dae2fd","on-error":"#690005","surface-container-high":"#222a3d","on-surface":"#dae2fd","on-primary-container":"#fefaff","surface":"#0b1326","on-secondary-fixed":"#002113","surface-container-highest":"#2d3449","primary-fixed":"#e2dfff","outline":"#918fa1","on-primary":"#1d00a5","surface-variant":"#2d3449"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"gutter-desktop":"1.5rem","margin":"1rem","margin-desktop":"2rem","space-xs":"0.25rem","space-2xl":"3rem","gutter":"1rem","space-xl":"2rem","space-lg":"1.5rem","space-sm":"0.5rem","margin-tablet":"1.5rem","space-md":"1rem"},fontFamily:{"display-lg-mobile":["Plus Jakarta Sans"],"code-inline":["Inter"],"headline-sm":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"body-sm":["Inter"],"label-md":["Inter"],"headline-lg-mobile":["Plus Jakarta Sans"],"display-lg":["Plus Jakarta Sans"],"label-sm":["Inter"],"body-lg":["Inter"],"body-md":["Inter"],"headline-lg":["Plus Jakarta Sans"]},fontSize:{"display-lg-mobile":["32px",{"lineHeight":"40px","fontWeight":"700"}],"code-inline":["12px",{"lineHeight":"16px","fontWeight":"500"}],"headline-sm":["18px",{"lineHeight":"26px","fontWeight":"600"}],"headline-md":["24px",{"lineHeight":"32px","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"label-md":["13px",{"lineHeight":"18px","fontWeight":"500"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","fontWeight":"600"}],"display-lg":["48px",{"lineHeight":"56px","fontWeight":"700"}],"label-sm":["11px",{"lineHeight":"16px","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"26px","fontWeight":"400"}],"body-md":["14px",{"lineHeight":"22px","fontWeight":"400"}],"headline-lg":["32px",{"lineHeight":"40px","fontWeight":"600"}]}}}}</script></head><body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen selection:bg-primary-container selection:text-on-primary-container"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col"><div class="h-16 px-space-md flex items-center justify-between gap-space-sm bg-surface-container"><div class="flex items-center gap-space-sm min-w-0"><img alt="ResilientLearn AI Brand Mark" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCk1SfqNXogjy6SEwCw_RvIzm-OG4SkP3vjw-tCUVwcQI3rJeWZh46ClsatbJ1d6RzRP-QddxF6UZwIlicKsAtHwWQ4qh7f7lnuPYoOQ6we1bZyD3DLBGf3JBhuD-5w4hdAS574ugjkzhLCYqd7DK7Zsxuq3Tx6z7_eCINbKo03GAc--LNKsDWu3ubc64tPsqlGLOpvEPcJyUFnMDtkH4dwx2itUcCq4MGWNBw21DXD"/><div class="flex flex-col min-w-0"><span class="font-headline-sm text-headline-sm text-on-surface truncate">ResilientLearn</span><span class="font-label-sm text-label-sm text-secondary truncate">v2.4 Core • Local Neural OS</span></div></div><button aria-label="Collapse navigation" class="p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-space-md">keyboard_double_arrow_left</span></button></div><div class="px-space-md py-space-sm"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline px-space-sm">Learning Workspace</span></div><nav class="flex flex-col gap-space-xs px-space-sm" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm"><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="dashboard" href="#">Dashboard</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="subjects" href="#">Subjects</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="source-library" href="#">Source Library</a><a aria-current="page" class="px-space-md py-space-sm rounded-lg transition-all bg-primary-container text-on-primary-container font-headline-sm" data-path="smart-import" href="#">Smart Import</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="interactive-ai-tutor" href="#">Interactive AI Tutor</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="active-recall-practice" href="#">Active Recall &amp; Practice</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="device-local-ai" href="#">Device &amp; Local AI</a></nav></div><div class="p-space-md m-space-sm rounded-xl bg-surface-container flex flex-col gap-space-xs"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-on-surface-variant">Local NPU Cache</span><span class="font-code-inline text-code-inline text-secondary">4.2 GB / 8 GB</span></div><div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden"><div class="h-full bg-secondary rounded-full w-[52%]"></div></div><div class="flex items-center gap-space-xs pt-space-xs"><span class="w-2 h-2 rounded-full bg-secondary"></span><span class="font-label-sm text-label-sm text-on-surface-variant">Zero-Egress Execution Active</span></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 z-40 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 w-full px-space-lg flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md flex-1 max-w-xl"><div class="flex items-center w-full gap-space-sm px-space-md py-space-xs rounded-lg bg-surface-container-low text-on-surface-variant focus-within:bg-surface-container"><span class="material-symbols-outlined text-space-md">search</span><span class="font-body-sm text-body-sm flex-1 truncate text-outline">Search sources, concepts, commands... ⌘K</span><kbd class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-code-inline text-code-inline">⌘K</kbd></div></div><div class="flex items-center gap-space-md"><div class="hidden xl:flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container-low"><span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface-variant">Hybrid Mode: Online <span class="text-secondary font-code-inline">(Local AI: 14ms | Cloud Sync)</span></span></div><div class="flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container"><span class="material-symbols-outlined text-space-md text-secondary">shield</span><span class="font-label-sm text-label-sm text-on-surface">Device AI Locked</span></div><div class="flex items-center gap-space-sm pl-space-xs"><div class="flex flex-col text-right hidden lg:flex"><span class="font-label-md text-label-md text-on-surface font-semibold">Alex Rivera</span><span class="font-label-sm text-label-sm text-on-surface-variant">CS &amp; Machine Learning</span></div><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhtoiDh1prBteVugHhJ2xoueCwNJuIdFRAH1sL7jfDqyWbnPmq1j43ki5jTlhAEZDqZyvLj94JclQsVlN3RlzOmn1wlHTzvuTKx7VDUAamNQ0ga-2Nbjx9gydylWMjvLEc75t_xLSraf4a81tNpcUyOJZ-_JjTnIl9EAoZmVBNNDNW4w2TCzPVDa1LLnNCuSmKREa83fyKVmH7Dxo6wt1tfvkTImSdSlJqN7BMceY"/></div></div></div></header><main class="w-full pt-16 bg-surface min-h-screen px-space-lg"><div class="flex flex-col w-full pb-space-2xl">
+<!-- Stepper Pipeline Header -->
+<div class="w-full py-space-lg mb-space-md">
+<div class="flex flex-col gap-space-sm mb-space-lg">
+<div class="flex items-center gap-space-xs text-secondary font-code-inline text-code-inline uppercase tracking-widest">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+        Zero-Egress Ingestion Pipeline // Step 01 of 04
+      </div>
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-md">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Smart Source Import</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mt-space-xs">
+            Ingest technical papers, slide decks, and lecture recordings into your isolated local knowledge base with verifiable on-device embeddings.
+          </p>
+</div>
+<div class="flex items-center gap-space-sm self-start lg:self-auto">
+<span class="px-space-sm py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1.5 shadow-sm">
+<span class="material-symbols-outlined text-[15px] text-secondary">memory</span>
+            NPU Accelerators: Active (WebGPU)
+          </span>
+<span class="px-space-sm py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1.5 shadow-sm">
+<span class="material-symbols-outlined text-[15px] text-tertiary">lock</span>
+            Encrypted OPFS
+          </span>
+</div>
+</div>
+</div>
+<!-- Stepper Visualizer -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-sm">
+<!-- Step 1 (Active) -->
+<div class="bg-surface-container rounded-xl p-space-md shadow-sm relative overflow-hidden">
+<div class="absolute top-0 left-0 right-0 h-1 bg-primary-container"></div>
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-wider">Step 01</span>
+<span class="material-symbols-outlined text-[18px] text-primary" style="font-variation-settings: 'FILL' 1;">cloud_upload</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface">Upload &amp; Input</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Multi-modal source ingestion</p>
+</div>
+<!-- Step 2 -->
+<div class="bg-surface-container-low rounded-xl p-space-md shadow-sm opacity-90">
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-sm text-label-sm text-outline uppercase font-bold tracking-wider">Step 02</span>
+<span class="material-symbols-outlined text-[18px] text-outline">document_scanner</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface-variant">Content &amp; Local OCR</div>
+<p class="font-body-sm text-body-sm text-outline mt-1">Layout parsing &amp; formula audit</p>
+</div>
+<!-- Step 3 -->
+<div class="bg-surface-container-low rounded-xl p-space-md shadow-sm opacity-90">
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-sm text-label-sm text-outline uppercase font-bold tracking-wider">Step 03</span>
+<span class="material-symbols-outlined text-[18px] text-outline">tune</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface-variant">Metadata &amp; Storage</div>
+<p class="font-body-sm text-body-sm text-outline mt-1">Tags, hierarchy &amp; zero-egress</p>
+</div>
+<!-- Step 4 -->
+<div class="bg-surface-container-low rounded-xl p-space-md shadow-sm opacity-90">
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-sm text-label-sm text-outline uppercase font-bold tracking-wider">Step 04</span>
+<span class="material-symbols-outlined text-[18px] text-outline">hub</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface-variant">Vector Indexing</div>
+<p class="font-body-sm text-body-sm text-outline mt-1">High-dim semantic vector sync</p>
+</div>
+</div>
+</div>
+<!-- Main Work Surface: Tabbed Ingestion & Dropzone -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg mb-space-xl">
+<!-- Left 7 Cols: Source Input Hub -->
+<div class="xl:col-span-7 flex flex-col gap-space-md">
+<!-- Ingestion Tabs -->
+<div class="bg-surface-container-low p-1.5 rounded-xl flex flex-wrap gap-1 shadow-sm">
+<button class="flex items-center gap-space-xs px-space-md py-space-xs rounded-lg bg-surface-container text-on-surface font-label-md text-label-md shadow-sm transition-all">
+<span class="material-symbols-outlined text-[18px] text-primary">description</span>
+<span>File Upload (PDF, EPUB, TXT)</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md py-space-xs rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-all">
+<span class="material-symbols-outlined text-[18px]">terminal</span>
+<span>Paste Raw Text / Markdown</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md py-space-xs rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-all">
+<span class="material-symbols-outlined text-[18px]">photo_camera</span>
+<span>Lecture Slides / Notes (OCR)</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md py-space-xs rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-all">
+<span class="material-symbols-outlined text-[18px]">mic</span>
+<span>Audio Lecture (Whisper STT)</span>
+</button>
+</div>
+<!-- Dropzone Component -->
+<div class="relative bg-surface-container rounded-2xl p-space-xl flex flex-col items-center justify-center text-center shadow-md overflow-hidden group">
+<!-- Ambient Dropzone Background Decor -->
+<div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-primary-container/10 blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-secondary/10 blur-3xl pointer-events-none"></div>
+<!-- Drop Graphic / Icon Frame -->
+<div class="w-20 h-20 rounded-2xl bg-surface-container-high flex items-center justify-center mb-space-md shadow-inner group-hover:scale-105 transition-transform duration-300">
+<span class="material-symbols-outlined text-[36px] text-primary">upload_file</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-space-xs">
+          Drag and drop learning materials here, or
+          <label class="text-primary hover:text-primary-fixed cursor-pointer underline underline-offset-4 ml-1">
+            browse files
+            <input accept=".pdf,.txt,.md,.png,.jpg,.webp,.epub" class="hidden" type="file"/>
+</label>
+</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-md mb-space-lg">
+          Supported file types: PDF, TXT, MD, PNG, JPG, WEBP. Maximum file size: 50MB per document batch.
+        </p>
+<!-- Staged Document Micro-Card (Preview of Selected File) -->
+<div class="w-full max-w-lg bg-surface-container-lowest/80 backdrop-blur-md rounded-xl p-space-sm flex items-center justify-between gap-space-sm shadow-sm mb-space-md">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-lg bg-error-container/40 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px] text-error">picture_as_pdf</span>
+</div>
+<div class="flex flex-col text-left min-w-0">
+<span class="font-label-md text-label-md text-on-surface truncate font-medium">DeepSeek_V3_Technical_Report.pdf</span>
+<span class="font-code-inline text-code-inline text-outline truncate">24.8 MB • 54 Pages • Staged locally</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs shrink-0">
+<span class="px-space-xs py-0.5 rounded bg-secondary-container/20 text-secondary font-code-inline text-code-inline flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Ready
+            </span>
+<button class="p-1 rounded hover:bg-surface-container-high text-outline hover:text-on-surface" title="Remove file">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+<div class="flex items-center gap-space-md text-outline font-label-sm text-label-sm">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-secondary">verified</span>
+            Zero Cloud Upload
+          </span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-secondary">memory</span>
+            On-device WebGPU
+          </span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-secondary">lock</span>
+            Private Sandbox
+          </span>
+</div>
+</div>
+<!-- Architectural Constraint Banner -->
+<div class="bg-surface-container-low rounded-xl p-space-md shadow-sm flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-[22px] text-tertiary shrink-0 mt-0.5">info</span>
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Honest Hybrid Architecture Notice</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            ResilientLearn processes standard PDFs, Markdown files, and clear OCR images directly on-device with zero server egress. Audio inputs utilize a quantized local Whisper model. Unsupported formats (such as DRM-protected ebooks, encrypted enterprise PDFs, or severely damaged scans) cannot be parsed locally.
+          </p>
+</div>
+</div>
+</div>
+<!-- Right 5 Cols: Source Configuration & Storage Panel -->
+<div class="xl:col-span-5 flex flex-col gap-space-md">
+<div class="bg-surface-container rounded-2xl p-space-lg shadow-md flex flex-col gap-space-md">
+<div class="flex items-center justify-between pb-space-xs">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Source Configuration</h2>
+<span class="font-code-inline text-code-inline px-space-xs py-0.5 rounded bg-surface-container-highest text-secondary">
+            OPFS Ready
+          </span>
+</div>
+<!-- Title Input -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Source Title</label>
+<div class="flex items-center bg-surface-container-lowest rounded-lg px-space-md py-space-xs text-on-surface focus-within:bg-surface-container-high transition-colors">
+<input class="bg-transparent border-0 outline-none w-full font-body-md text-body-md text-on-surface" type="text" value="DeepSeek-V3 Technical Architecture Overview"/>
+</div>
+</div>
+<!-- Target Subject Selector -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Target Subject Workspace</label>
+<div class="relative">
+<select class="w-full bg-surface-container-lowest rounded-lg px-space-md py-2.5 text-on-surface font-body-md text-body-md appearance-none cursor-pointer focus:bg-surface-container-high outline-none">
+<option selected="">Artificial Intelligence &amp; ML</option>
+<option>Distributed Systems &amp; Consensus</option>
+<option>Design &amp; Analysis of Algorithms</option>
+<option>+ Create New Subject Workspace...</option>
+</select>
+<span class="material-symbols-outlined text-[20px] text-outline absolute right-3 top-2.5 pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Tags Input -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Semantic Topic Tags</label>
+<div class="bg-surface-container-lowest rounded-lg p-space-sm flex flex-wrap gap-1.5 items-center">
+<span class="px-space-xs py-0.5 rounded bg-surface-container text-primary font-code-inline text-code-inline flex items-center gap-1">
+              #LLM
+              <button class="hover:text-on-surface"><span class="material-symbols-outlined text-[14px]">close</span></button>
+</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container text-primary font-code-inline text-code-inline flex items-center gap-1">
+              #MoE
+              <button class="hover:text-on-surface"><span class="material-symbols-outlined text-[14px]">close</span></button>
+</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container text-primary font-code-inline text-code-inline flex items-center gap-1">
+              #Attention
+              <button class="hover:text-on-surface"><span class="material-symbols-outlined text-[14px]">close</span></button>
+</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container text-primary font-code-inline text-code-inline flex items-center gap-1">
+              #Architecture
+              <button class="hover:text-on-surface"><span class="material-symbols-outlined text-[14px]">close</span></button>
+</span>
+<input class="bg-transparent border-0 outline-none font-code-inline text-code-inline text-outline flex-1 min-w-[70px] px-1" placeholder="+ Add tag" type="text"/>
+</div>
+</div>
+<!-- Offline Preference Radios -->
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant font-semibold">Offline Storage &amp; Embedding Preference</label>
+<!-- Radio 1: Local Default -->
+<label class="flex items-start gap-space-sm p-space-sm rounded-xl bg-surface-container-high/60 hover:bg-surface-container-high cursor-pointer transition-colors">
+<input checked="" class="mt-1 w-4 h-4 accent-primary-container" name="storage-preference" type="radio"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold flex items-center gap-1.5">
+                Local OPFS &amp; On-Device NPU
+                <span class="px-1.5 py-0.2 rounded text-[10px] bg-secondary-container/20 text-secondary font-code-inline">RECOMMENDED</span>
+</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                100% private, zero cloud egress. Embeddings computed in WebGPU buffer using quantized bge-micro.
+              </span>
+</div>
+</label>
+<!-- Radio 2: Cloud Hybrid -->
+<label class="flex items-start gap-space-sm p-space-sm rounded-xl bg-surface-container-lowest/60 hover:bg-surface-container-high cursor-pointer transition-colors">
+<input class="mt-1 w-4 h-4 accent-primary-container" name="storage-preference" type="radio"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Cloud Accelerated Parsing</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                Firebase AI Gateway routing. Best for ultra-large 200+ page scanned treatises with heavy LaTeX equations.
+              </span>
+</div>
+</label>
+</div>
+<!-- Micro Storage Meter -->
+<div class="bg-surface-container-lowest rounded-xl p-space-sm flex flex-col gap-1.5 mt-space-xs">
+<div class="flex justify-between items-center text-label-sm font-label-sm">
+<span class="text-on-surface-variant">Allocated Browser OPFS Storage</span>
+<span class="font-code-inline text-secondary">1.82 GB / 10.0 GB</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 18.2%;"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Real-time Parsing Progress & Live Extracted Text Preview -->
+<div class="bg-surface-container rounded-2xl p-space-lg shadow-md mb-space-xl">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between pb-space-md gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px] text-secondary">terminal</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Real-Time Ingestion Console &amp; Text Preview</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Live streaming extraction from local client worker thread</p>
+</div>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="px-space-sm py-1 rounded-full bg-surface-container-highest font-code-inline text-code-inline text-secondary flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary animate-ping"></span>
+          Thread 0: WebGPU Inference (18ms/chunk)
+        </span>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md">
+<!-- Parser Pipeline Stages (5 cols) -->
+<div class="lg:col-span-5 bg-surface-container-lowest rounded-xl p-space-md flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-space-sm">
+<div class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Pipeline Stage Status</div>
+<!-- Stage 1 -->
+<div class="flex items-start gap-space-sm p-space-xs rounded-lg bg-surface-container-high/40">
+<span class="material-symbols-outlined text-[20px] text-secondary mt-0.5" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Stage 1: Document Structure Analysis</span>
+<span class="font-code-inline text-code-inline text-outline">PDF headers, layout tree &amp; bounding boxes parsed</span>
+</div>
+</div>
+<!-- Stage 2 -->
+<div class="flex items-start gap-space-sm p-space-xs rounded-lg bg-surface-container-high/40">
+<span class="material-symbols-outlined text-[20px] text-secondary mt-0.5" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Stage 2: Tokenization &amp; OCR Layout</span>
+<span class="font-code-inline text-code-inline text-secondary">Completed • 4,820 semantic tokens extracted</span>
+</div>
+</div>
+<!-- Stage 3 (Running) -->
+<div class="flex items-start gap-space-sm p-space-xs rounded-lg bg-surface-container-high/80">
+<span class="material-symbols-outlined text-[20px] text-primary mt-0.5 animate-spin">progress_activity</span>
+<div class="flex flex-col min-w-0 w-full">
+<div class="flex justify-between items-center pr-1">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Stage 3: Vector Embedding</span>
+<span class="font-code-inline text-code-inline text-primary">72%</span>
+</div>
+<span class="font-code-inline text-code-inline text-outline mb-1.5">Generating 768-dim embeddings on local NPU</span>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 72%;"></div>
+</div>
+</div>
+</div>
+<!-- Stage 4 (Queued) -->
+<div class="flex items-start gap-space-sm p-space-xs rounded-lg opacity-60">
+<span class="material-symbols-outlined text-[20px] text-outline mt-0.5">radio_button_unchecked</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface">Stage 4: Semantic Graph Linkage</span>
+<span class="font-code-inline text-code-inline text-outline">Waiting on vector index finalization...</span>
+</div>
+</div>
+</div>
+<!-- Telemetry Data Strip -->
+<div class="grid grid-cols-3 gap-space-xs pt-space-xs bg-surface-container-high/30 rounded-lg p-space-xs">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline">Latency</span>
+<span class="font-code-inline text-code-inline text-secondary">18ms/chk</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline">Chunks</span>
+<span class="font-code-inline text-code-inline text-on-surface">38 / 52</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline">GPU VRAM</span>
+<span class="font-code-inline text-code-inline text-tertiary">380 MB</span>
+</div>
+</div>
+</div>
+<!-- Live Stream Extracted Text (7 cols) -->
+<div class="lg:col-span-7 bg-surface-container-lowest rounded-xl p-space-md flex flex-col">
+<div class="flex items-center justify-between pb-space-xs mb-space-sm">
+<div class="flex items-center gap-space-xs text-outline font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>Extracted Content Preview (First 500 Words)</span>
+</div>
+<span class="font-code-inline text-code-inline text-secondary px-space-xs py-0.5 rounded bg-surface-container">
+            Parsed: Page 1 of 54
+          </span>
+</div>
+<!-- Document Viewer Flow -->
+<div class="font-body-sm text-body-sm text-on-surface-variant flex flex-col gap-space-sm overflow-y-auto max-h-72 pr-space-xs">
+<p class="font-headline-sm text-headline-sm text-on-surface leading-snug">
+            DeepSeek-V3 Technical Report: Architecture &amp; Multi-Head Latent Attention
+          </p>
+<p>
+            In this work, we present <span class="bg-primary/20 text-primary-fixed px-1 rounded font-code-inline">DeepSeek-V3</span>, a strong Mixture-of-Experts (MoE) language model with 671B total parameters with 37B activated for each token. To achieve high inference efficiency and training stability, DeepSeek-V3 adopts Multi-Head Latent Attention (<span class="text-secondary font-code-inline">MLA</span>) and DeepSeekMoE architecture with auxiliary-loss-free load balancing.
+          </p>
+<!-- Equation Callout Mock -->
+<div class="bg-surface-container p-space-sm rounded-lg flex flex-col gap-1 shadow-inner">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Identified Equation [Eq. 4: Low-rank KV Compression]</span>
+<div class="font-code-inline text-code-inline text-secondary">
+              c_t^{KV} = W^{DKV} h_t \quad \text{where} \quad W^{DKV} \in \mathbb{R}^{d_c \times d}
+            </div>
+</div>
+<p>
+            Compared to conventional Multi-Head Attention (MHA), MLA compresses key-value vectors into a low-dimensional latent space during inference, dramatically minimizing the KV cache footprint on memory-constrained devices. This architecture directly enables high-speed context synthesis within resilient edge execution environments.
+          </p>
+<!-- Citation Anchor Mock -->
+<div class="flex items-center gap-space-xs text-outline font-code-inline text-code-inline">
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-tertiary">[Vaswani et al., 2017]</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-tertiary">[Dai et al., 2024]</span>
+<span>2 Citation Anchors Indexed</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Error, Warning & Edge Cases Showcase Grid -->
+<div class="mb-space-xl">
+<div class="flex items-center justify-between mb-space-sm">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Ingestion Resilience &amp; Fault Handling Matrix</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Live telemetry simulations showing how local parsing handles format anomalies and constraints</p>
+</div>
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">4 Edge Cases Covered</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-space-sm">
+<!-- Card 1: Unsupported Format -->
+<div class="bg-surface-container rounded-xl p-space-md shadow-sm flex flex-col justify-between gap-space-sm">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="px-space-xs py-0.5 rounded bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold">
+              Format Error
+            </span>
+<span class="material-symbols-outlined text-[20px] text-error">cancel</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Unsupported Format (.docx)</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Uploaded document contains proprietary binary macros. ResilientLearn cannot decompress raw Word binary locally.
+          </p>
+</div>
+<div class="bg-surface-container-low p-space-xs rounded-lg font-code-inline text-code-inline text-error">
+          → Please convert to clean PDF or paste markdown text.
+        </div>
+</div>
+<!-- Card 2: File Size Limit Exceeded -->
+<div class="bg-surface-container rounded-xl p-space-md shadow-sm flex flex-col justify-between gap-space-sm">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="px-space-xs py-0.5 rounded bg-error-container/80 text-on-error-container font-label-sm text-label-sm font-semibold">
+              Limit Exceeded
+            </span>
+<span class="material-symbols-outlined text-[20px] text-error">warning</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Buffer Overflow (&gt;50MB)</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            File is 114MB, which exceeds the on-device OPFS buffer allocation limit of 50MB per single parsing session.
+          </p>
+</div>
+<div class="bg-surface-container-low p-space-xs rounded-lg font-code-inline text-code-inline text-outline">
+          → Split into book chapters or use Firebase Cloud Gateway.
+        </div>
+</div>
+<!-- Card 3: OCR Extraction Degradation -->
+<div class="bg-surface-container rounded-xl p-space-md shadow-sm flex flex-col justify-between gap-space-sm">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="px-space-xs py-0.5 rounded bg-tertiary-container/30 text-tertiary font-label-sm text-label-sm font-semibold">
+              Degraded Quality
+            </span>
+<span class="material-symbols-outlined text-[20px] text-tertiary">troubleshoot</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Low-Confidence OCR Scan</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Low contrast handwriting detected on Page 4. Local OCR engine confidence dropped to 62%.
+          </p>
+</div>
+<div class="bg-surface-container-low p-space-xs rounded-lg font-code-inline text-code-inline text-tertiary">
+          → Flagged for manual review post-import.
+        </div>
+</div>
+<!-- Card 4: Duplicate Document Detected -->
+<div class="bg-surface-container rounded-xl p-space-md shadow-sm flex flex-col justify-between gap-space-sm">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="px-space-xs py-0.5 rounded bg-surface-container-highest text-secondary font-label-sm text-label-sm font-semibold">
+              Hash Conflict
+            </span>
+<span class="material-symbols-outlined text-[20px] text-secondary">content_copy</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Duplicate Document Detected</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            SHA-256 match found: <code class="text-on-surface font-code-inline">Attention_Is_All_You_Need.pdf</code> already exists in AI &amp; ML.
+          </p>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="flex-1 px-space-xs py-1 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-sm text-label-sm transition-colors text-center">
+            Overwrite
+          </button>
+<button class="flex-1 px-space-xs py-1 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-sm text-label-sm transition-colors text-center">
+            New Rev v2
+          </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Action Footer Controls -->
+<div class="bg-surface-container-low rounded-2xl p-space-md shadow-lg flex flex-col sm:flex-row items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm w-full sm:w-auto">
+<button class="px-space-lg py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors w-full sm:w-auto text-center shadow-sm">
+        Cancel Import
+      </button>
+<button class="px-space-lg py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors w-full sm:w-auto text-center shadow-sm">
+        Save as Draft
+      </button>
+</div>
+<div class="flex items-center gap-space-md w-full sm:w-auto justify-end">
+<div class="hidden md:flex flex-col text-right">
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Ready for Vector Storage</span>
+<span class="font-code-inline text-code-inline text-secondary">Local Execution: 0 Cloud Egress</span>
+</div>
+<button class="px-space-xl py-2.5 rounded-lg bg-primary-container hover:brightness-110 text-on-primary-container font-label-md text-label-md font-semibold transition-all flex items-center justify-center gap-2 w-full sm:w-auto shadow-md" id="import-btn" onclick="simulateIngest()">
+<span class="material-symbols-outlined text-[18px]">neurology</span>
+<span>Confirm &amp; Index Source</span>
+</button>
+</div>
+</div>
+<!-- Micro Footer Line -->
+<div class="mt-space-md text-center">
+<p class="font-label-sm text-label-sm text-outline">
+      ResilientLearn AI Smart Ingestion Pipeline • All analytics and file states are illustrative design representations.
+    </p>
+</div>
+</div>
+<script>
+  function simulateIngest() {
+    const btn = document.getElementById('import-btn');
+    if (!btn) return;
+    btn.innerHTML = `
+      <span class="material-symbols-outlined text-[18px] animate-spin">sync</span>
+      <span>Writing Vectors to OPFS...</span>
+    `;
+    btn.classList.add('opacity-80', 'pointer-events-none');
+
+    setTimeout(() => {
+      btn.innerHTML = `
+        <span class="material-symbols-outlined text-[18px] text-secondary">check_circle</span>
+        <span>Source Successfully Indexed</span>
+      `;
+      btn.classList.remove('bg-primary-container', 'text-on-primary-container');
+      btn.classList.add('bg-secondary-container', 'text-on-secondary');
+    }, 1800);
+  }
+</script></main></div></body></html>

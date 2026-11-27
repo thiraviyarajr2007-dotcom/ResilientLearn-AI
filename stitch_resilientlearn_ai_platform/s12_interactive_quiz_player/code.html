@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-background":"#dae2fd","background":"#0b1326","primary-container":"#635bff","inverse-primary":"#4c42e9","on-tertiary":"#002e6a","on-surface-variant":"#c7c4d8","tertiary-fixed-dim":"#adc6ff","inverse-on-surface":"#283044","secondary-fixed-dim":"#4edea3","secondary":"#4edea3","surface-dim":"#0b1326","surface-container":"#171f33","tertiary-fixed":"#d8e2ff","on-secondary":"#003824","on-tertiary-fixed":"#001a42","tertiary-container":"#1f70e3","secondary-fixed":"#6ffbbe","primary-fixed-dim":"#c3c0ff","on-error-container":"#ffdad6","surface-bright":"#31394d","surface-tint":"#c3c0ff","primary":"#c3c0ff","surface-container-lowest":"#060e20","secondary-container":"#00a572","error-container":"#93000a","on-secondary-fixed-variant":"#005236","outline-variant":"#464555","on-primary-fixed-variant":"#321ed2","on-primary-fixed":"#0f0069","on-tertiary-fixed-variant":"#004395","surface-container-low":"#131b2e","tertiary":"#adc6ff","on-tertiary-container":"#fdfbff","on-secondary-container":"#00311f","error":"#ffb4ab","inverse-surface":"#dae2fd","on-error":"#690005","surface-container-high":"#222a3d","on-surface":"#dae2fd","on-primary-container":"#fefaff","surface":"#0b1326","on-secondary-fixed":"#002113","surface-container-highest":"#2d3449","primary-fixed":"#e2dfff","outline":"#918fa1","on-primary":"#1d00a5","surface-variant":"#2d3449"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"gutter-desktop":"1.5rem","margin":"1rem","margin-desktop":"2rem","space-xs":"0.25rem","space-2xl":"3rem","gutter":"1rem","space-xl":"2rem","space-lg":"1.5rem","space-sm":"0.5rem","margin-tablet":"1.5rem","space-md":"1rem"},fontFamily:{"display-lg-mobile":["Plus Jakarta Sans"],"code-inline":["Inter"],"headline-sm":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"body-sm":["Inter"],"label-md":["Inter"],"headline-lg-mobile":["Plus Jakarta Sans"],"display-lg":["Plus Jakarta Sans"],"label-sm":["Inter"],"body-lg":["Inter"],"body-md":["Inter"],"headline-lg":["Plus Jakarta Sans"]},fontSize:{"display-lg-mobile":["32px",{"lineHeight":"40px","fontWeight":"700"}],"code-inline":["12px",{"lineHeight":"16px","fontWeight":"500"}],"headline-sm":["18px",{"lineHeight":"26px","fontWeight":"600"}],"headline-md":["24px",{"lineHeight":"32px","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"label-md":["13px",{"lineHeight":"18px","fontWeight":"500"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","fontWeight":"600"}],"display-lg":["48px",{"lineHeight":"56px","fontWeight":"700"}],"label-sm":["11px",{"lineHeight":"16px","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"26px","fontWeight":"400"}],"body-md":["14px",{"lineHeight":"22px","fontWeight":"400"}],"headline-lg":["32px",{"lineHeight":"40px","fontWeight":"600"}]}}}}</script></head><body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen selection:bg-primary-container selection:text-on-primary-container"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col"><div class="h-16 px-space-md flex items-center justify-between gap-space-sm bg-surface-container"><div class="flex items-center gap-space-sm min-w-0"><img alt="ResilientLearn AI Brand Mark" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCk1SfqNXogjy6SEwCw_RvIzm-OG4SkP3vjw-tCUVwcQI3rJeWZh46ClsatbJ1d6RzRP-QddxF6UZwIlicKsAtHwWQ4qh7f7lnuPYoOQ6we1bZyD3DLBGf3JBhuD-5w4hdAS574ugjkzhLCYqd7DK7Zsxuq3Tx6z7_eCINbKo03GAc--LNKsDWu3ubc64tPsqlGLOpvEPcJyUFnMDtkH4dwx2itUcCq4MGWNBw21DXD"/><div class="flex flex-col min-w-0"><span class="font-headline-sm text-headline-sm text-on-surface truncate">ResilientLearn</span><span class="font-label-sm text-label-sm text-secondary truncate">v2.4 Core • Local Neural OS</span></div></div><button aria-label="Collapse navigation" class="p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-space-md">keyboard_double_arrow_left</span></button></div><div class="px-space-md py-space-sm"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline px-space-sm">Learning Workspace</span></div><nav class="flex flex-col gap-space-xs px-space-sm" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm"><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="dashboard" href="#">Dashboard</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="subjects" href="#">Subjects</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="source-library" href="#">Source Library</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="smart-import" href="#">Smart Import</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="interactive-ai-tutor" href="#">Interactive AI Tutor</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="active-recall-practice" href="#">Active Recall &amp; Practice</a><a class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="device-local-ai" href="#">Device &amp; Local AI</a></nav></div><div class="p-space-md m-space-sm rounded-xl bg-surface-container flex flex-col gap-space-xs"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-on-surface-variant">Local NPU Cache</span><span class="font-code-inline text-code-inline text-secondary">4.2 GB / 8 GB</span></div><div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden"><div class="h-full bg-secondary rounded-full w-[52%]"></div></div><div class="flex items-center gap-space-xs pt-space-xs"><span class="w-2 h-2 rounded-full bg-secondary"></span><span class="font-label-sm text-label-sm text-on-surface-variant">Zero-Egress Execution Active</span></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 z-40 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 w-full px-space-lg flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md flex-1 max-w-xl"><div class="flex items-center w-full gap-space-sm px-space-md py-space-xs rounded-lg bg-surface-container-low text-on-surface-variant focus-within:bg-surface-container"><span class="material-symbols-outlined text-space-md">search</span><span class="font-body-sm text-body-sm flex-1 truncate text-outline">Search sources, concepts, commands... ⌘K</span><kbd class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-code-inline text-code-inline">⌘K</kbd></div></div><div class="flex items-center gap-space-md"><div class="hidden xl:flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container-low"><span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface-variant">Hybrid Mode: Online <span class="text-secondary font-code-inline">(Local AI: 14ms | Cloud Sync)</span></span></div><div class="flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container"><span class="material-symbols-outlined text-space-md text-secondary">shield</span><span class="font-label-sm text-label-sm text-on-surface">Device AI Locked</span></div><div class="flex items-center gap-space-sm pl-space-xs"><div class="flex flex-col text-right hidden lg:flex"><span class="font-label-md text-label-md text-on-surface font-semibold">Alex Rivera</span><span class="font-label-sm text-label-sm text-on-surface-variant">CS &amp; Machine Learning</span></div><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhtoiDh1prBteVugHhJ2xoueCwNJuIdFRAH1sL7jfDqyWbnPmq1j43ki5jTlhAEZDqZyvLj94JclQsVlN3RlzOmn1wlHTzvuTKx7VDUAamNQ0ga-2Nbjx9gydylWMjvLEc75t_xLSraf4a81tNpcUyOJZ-_JjTnIl9EAoZmVBNNDNW4w2TCzPVDa1LLnNCuSmKREa83fyKVmH7Dxo6wt1tfvkTImSdSlJqN7BMceY"/></div></div></div></header><main class="w-full pt-16 bg-surface min-h-screen px-space-lg"><div class="flex flex-col w-full pb-space-2xl">
+<!-- Persistent Ambient Light Substrate -->
+<div class="relative w-full">
+<div class="absolute -top-12 left-1/4 w-96 h-96 bg-primary-container/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
+<div class="absolute top-48 right-10 w-80 h-80 bg-secondary/5 rounded-full blur-3xl pointer-events-none -z-10"></div>
+</div>
+<!-- Assessment Top Chrome & High-Level Telemetry Bar -->
+<header class="w-full bg-surface-container-low rounded-2xl p-space-md shadow-xl flex flex-col xl:flex-row items-start xl:items-center justify-between gap-space-md mb-space-lg">
+<!-- Left: Assessment Metadata & Operating Mode -->
+<div class="flex flex-col sm:flex-row items-start sm:items-center gap-space-md min-w-0">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-xl bg-primary-container/20 text-primary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: 'FILL' 1;">quiz</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">Adaptive Quiz #04</span>
+<span class="font-body-sm text-body-sm text-outline">•</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Transformer Self-Attention &amp; Softmax Invariants</span>
+</div>
+<div class="flex items-center gap-space-xs mt-0.5">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-tertiary-container/20 text-tertiary font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>
+              Practice Mode • Instant Feedback Active
+            </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Center: Question Progress & Timer Micro-Dashboard -->
+<div class="flex items-center gap-space-lg w-full xl:w-auto justify-between xl:justify-center bg-surface-container py-space-xs px-space-md rounded-xl">
+<!-- Progress Segments -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between gap-space-md">
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Question 4 of 10</span>
+<span class="font-code-inline text-code-inline text-secondary">30% Answered</span>
+</div>
+<!-- 10 Question Micro Segments -->
+<div class="flex items-center gap-1">
+<!-- Q1 Done -->
+<div class="w-4 h-1.5 rounded-full bg-secondary"></div>
+<!-- Q2 Done -->
+<div class="w-4 h-1.5 rounded-full bg-secondary"></div>
+<!-- Q3 Done -->
+<div class="w-4 h-1.5 rounded-full bg-secondary"></div>
+<!-- Q4 Active -->
+<div class="w-6 h-1.5 rounded-full bg-primary-container shadow-sm"></div>
+<!-- Q5 Flagged -->
+<div class="w-4 h-1.5 rounded-full bg-amber-400"></div>
+<!-- Q6-10 Pending -->
+<div class="w-4 h-1.5 rounded-full bg-surface-container-highest"></div>
+<div class="w-4 h-1.5 rounded-full bg-surface-container-highest"></div>
+<div class="w-4 h-1.5 rounded-full bg-surface-container-highest"></div>
+<div class="w-4 h-1.5 rounded-full bg-surface-container-highest"></div>
+<div class="w-4 h-1.5 rounded-full bg-surface-container-highest"></div>
+</div>
+</div>
+<div class="h-8 w-px bg-surface-container-high hidden sm:block"></div>
+<!-- Countdown Timer with Circular Gauge -->
+<div class="flex items-center gap-space-sm">
+<div class="relative w-8 h-8 flex items-center justify-center">
+<svg class="w-8 h-8 -rotate-90" viewbox="0 0 36 36">
+<circle class="text-surface-container-highest stroke-current" cx="18" cy="18" fill="none" r="14" stroke-width="3"></circle>
+<circle class="text-primary stroke-current" cx="18" cy="18" fill="none" r="14" stroke-dasharray="88" stroke-dashoffset="26" stroke-linecap="round" stroke-width="3"></circle>
+</svg>
+<span class="material-symbols-outlined text-[14px] text-on-surface absolute">schedule</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">11:24</span>
+<button aria-label="Pause timer" class="text-outline hover:text-on-surface transition-colors p-0.5 rounded">
+<span class="material-symbols-outlined text-[16px]">pause_circle</span>
+</button>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant -mt-1">Remaining</span>
+</div>
+</div>
+</div>
+<!-- Right: Local Zero-Egress Status & Flow Actions -->
+<div class="flex items-center gap-space-sm w-full xl:w-auto justify-end flex-wrap">
+<!-- Autosave Badge -->
+<div class="hidden 2xl:flex items-center gap-2 px-space-sm py-1.5 rounded-lg bg-surface-container text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface leading-tight">Autosaved to OPFS</span>
+<span class="font-code-inline text-[10px] text-secondary">Zero Egress • 14ms NPU</span>
+</div>
+</div>
+<button class="px-space-md py-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors font-label-md text-label-md flex items-center gap-1.5 shadow-sm" id="saveExitBtn">
+<span class="material-symbols-outlined text-[16px]">bookmark_border</span>
+<span>Save &amp; Exit</span>
+</button>
+<button class="px-space-md py-2 rounded-lg bg-primary-container hover:brightness-110 text-on-primary-container transition-all font-label-md text-label-md font-semibold flex items-center gap-1.5 shadow-md" id="submitQuizBtn">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span>Submit Quiz</span>
+</button>
+</div>
+</header>
+<!-- Main Distraction-Free Workspace Grid (75% Question Canvas / 25% Intelligence Panel) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- LEFT / MAIN CENTER WORKSPACE (Col 8/12 = approx 67-75% on standard ultra-wide layouts) -->
+<section class="lg:col-span-8 flex flex-col gap-space-md">
+<!-- Primary Card: Question Canvas -->
+<article class="bg-surface-container-low rounded-2xl p-space-lg md:p-space-xl shadow-xl relative overflow-hidden flex flex-col gap-space-lg">
+<!-- Visual Subtle Ambient Edge Accent -->
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-primary-container rounded-l-2xl"></div>
+<!-- 1. Question Meta Badges & Quick Action Tray -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pb-space-sm">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="px-2.5 py-1 rounded-md bg-primary-container/20 text-primary font-code-inline text-code-inline font-bold">
+              Q04 / 10
+            </span>
+<span class="px-2.5 py-1 rounded-md bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+              Single Choice
+            </span>
+<span class="px-2.5 py-1 rounded-md bg-surface-container-high text-amber-300 font-label-sm text-label-sm flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+              Rigorous / Graduate
+            </span>
+<span class="px-2.5 py-1 rounded-md bg-surface-container text-secondary font-label-sm text-label-sm">
+              Softmax Gradient Saturation
+            </span>
+</div>
+<!-- Micro Quick Tools -->
+<div class="flex items-center gap-space-xs self-end sm:self-auto">
+<button class="flex items-center gap-1.5 px-space-sm py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-amber-400 font-label-sm text-label-sm transition-colors" id="flagReviewBtn" title="Toggle flag for review (⌥F)">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+<span>Flagged (⌥F)</span>
+</button>
+<button class="p-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-outline hover:text-on-surface transition-colors" title="Report Discrepancy">
+<span class="material-symbols-outlined text-[18px]">flag</span>
+</button>
+</div>
+</div>
+<!-- Grounding Reference Pill -->
+<div class="flex items-center gap-space-xs px-space-md py-1.5 rounded-lg bg-surface-container text-on-surface-variant w-fit">
+<span class="material-symbols-outlined text-[16px] text-tertiary">menu_book</span>
+<span class="font-body-sm text-body-sm">
+            Grounded in: <strong class="text-on-surface font-medium">Vaswani et al. (2017) §3.2, p.3</strong>
+</span>
+</div>
+<!-- 2. Rich LaTeX Prompt Area -->
+<div class="flex flex-col gap-space-md">
+<p class="font-body-lg text-body-lg text-on-surface leading-relaxed">
+            In the canonical scaled dot-product attention formulation:
+          </p>
+<!-- Math Display Block -->
+<div class="bg-surface-container-lowest p-space-md md:p-space-lg rounded-xl shadow-inner flex flex-col items-center justify-center gap-2 overflow-x-auto">
+<div class="font-headline-md text-headline-md text-primary tracking-wide select-all text-center">
+              $$\text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V$$
+            </div>
+<span class="font-code-inline text-[11px] text-outline">Formula representation 4.1 • Tensor dimensions: Q, K, V ∈ ℝ^{n × d_k}</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface leading-relaxed">
+            Assuming the component scalars of query vector <span class="font-code-inline text-code-inline text-secondary font-semibold">q</span> and key vector <span class="font-code-inline text-code-inline text-secondary font-semibold">k</span> are mutually independent random variables each distributed with mean <span class="font-code-inline text-code-inline text-on-surface">μ = 0</span> and variance <span class="font-code-inline text-code-inline text-on-surface">σ² = 1</span>, why does scaling their inner product by the factor <span class="font-code-inline text-code-inline text-primary bg-surface-container px-1 py-0.5 rounded">&amp;frac11√d_k</span> prevent catastrophic backpropagation failure as projection dimensionality <span class="font-code-inline text-code-inline text-on-surface">d_k</span> grows arbitrarily large?
+          </p>
+</div>
+<!-- 3. Interactive Answer Options -->
+<fieldset aria-label="Question 4 Answer Choices" class="flex flex-col gap-space-sm pt-space-xs">
+<legend class="sr-only">Select one answer choice</legend>
+<!-- Option A -->
+<label class="group relative flex items-start gap-space-md p-space-md rounded-xl bg-surface-container hover:bg-surface-container-high transition-all cursor-pointer shadow-sm">
+<input class="sr-only peer" name="quiz_q4" type="radio" value="A"/>
+<div class="w-7 h-7 rounded-lg bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-code-inline text-code-inline font-bold shrink-0 mt-0.5 peer-checked:bg-primary-container peer-checked:text-on-primary-container group-hover:scale-105 transition-transform">
+              1
+            </div>
+<div class="flex-1 flex flex-col">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline font-semibold mb-0.5">OPTION A</span>
+<span class="font-code-inline text-[11px] text-outline opacity-0 group-hover:opacity-100 transition-opacity">Shortcut: [1]</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-normal">
+                It reduces the algorithmic time complexity of matrix multiplication from <span class="font-code-inline text-code-inline text-on-surface">O(n² d)</span> to <span class="font-code-inline text-code-inline text-on-surface">O(n √d)</span> across token sequence lengths.
+              </p>
+</div>
+<!-- Custom Radio Ring Simulation -->
+<div class="w-5 h-5 rounded-full bg-surface-container-highest flex items-center justify-center shrink-0 mt-1">
+<div class="w-2 h-2 rounded-full bg-transparent peer-checked:bg-primary transition-colors"></div>
+</div>
+</label>
+<!-- Option B (Selected State) -->
+<label class="group relative flex items-start gap-space-md p-space-md rounded-xl bg-surface-container-high transition-all cursor-pointer shadow-md ring-2 ring-primary-container">
+<input checked="" class="sr-only peer" name="quiz_q4" type="radio" value="B"/>
+<div class="w-7 h-7 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center font-code-inline text-code-inline font-bold shrink-0 mt-0.5 shadow-sm group-hover:scale-105 transition-transform">
+              2
+            </div>
+<div class="flex-1 flex flex-col">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-primary font-bold mb-0.5 flex items-center gap-1.5">
+                  OPTION B
+                  <span class="px-1.5 py-0.2 rounded bg-primary-container/30 text-[10px] text-primary">Your Selected Choice</span>
+</span>
+<span class="font-code-inline text-[11px] text-primary">Shortcut: [2]</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-normal font-medium">
+                It maintains the variance of the dot product at 1, preventing the dot products from growing excessively large in magnitude where the softmax function saturates into regions with vanishingly small gradients.
+              </p>
+</div>
+<!-- Checked Indicator -->
+<div class="w-5 h-5 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0 mt-1 shadow-sm">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+</label>
+<!-- Option C -->
+<label class="group relative flex items-start gap-space-md p-space-md rounded-xl bg-surface-container hover:bg-surface-container-high transition-all cursor-pointer shadow-sm">
+<input class="sr-only peer" name="quiz_q4" type="radio" value="C"/>
+<div class="w-7 h-7 rounded-lg bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-code-inline text-code-inline font-bold shrink-0 mt-0.5 peer-checked:bg-primary-container peer-checked:text-on-primary-container group-hover:scale-105 transition-transform">
+              3
+            </div>
+<div class="flex-1 flex flex-col">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline font-semibold mb-0.5">OPTION C</span>
+<span class="font-code-inline text-[11px] text-outline opacity-0 group-hover:opacity-100 transition-opacity">Shortcut: [3]</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-normal">
+                It enforces strict orthogonality between query and key projection subspaces, eliminating multi-collinearity during multi-head concatenation.
+              </p>
+</div>
+<div class="w-5 h-5 rounded-full bg-surface-container-highest flex items-center justify-center shrink-0 mt-1">
+<div class="w-2 h-2 rounded-full bg-transparent peer-checked:bg-primary transition-colors"></div>
+</div>
+</label>
+<!-- Option D -->
+<label class="group relative flex items-start gap-space-md p-space-md rounded-xl bg-surface-container hover:bg-surface-container-high transition-all cursor-pointer shadow-sm">
+<input class="sr-only peer" name="quiz_q4" type="radio" value="D"/>
+<div class="w-7 h-7 rounded-lg bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-code-inline text-code-inline font-bold shrink-0 mt-0.5 peer-checked:bg-primary-container peer-checked:text-on-primary-container group-hover:scale-105 transition-transform">
+              4
+            </div>
+<div class="flex-1 flex flex-col">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline font-semibold mb-0.5">OPTION D</span>
+<span class="font-code-inline text-[11px] text-outline opacity-0 group-hover:opacity-100 transition-opacity">Shortcut: [4]</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-normal">
+                It acts as an <span class="font-code-inline text-code-inline text-on-surface">L²</span> regularization penalty on the attention weight matrix to prevent over-fitting when training on small sequence windows.
+              </p>
+</div>
+<div class="w-5 h-5 rounded-full bg-surface-container-highest flex items-center justify-center shrink-0 mt-1">
+<div class="w-2 h-2 rounded-full bg-transparent peer-checked:bg-primary transition-colors"></div>
+</div>
+</label>
+</fieldset>
+<!-- 4. Practice Mode Socratic Scaffolding & Scratchpad Section -->
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<!-- Accordion Controls -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<button class="flex items-center gap-2 px-space-md py-2 rounded-xl bg-surface-container hover:bg-surface-container-high text-primary font-label-md text-label-md font-semibold transition-all" id="toggleHintBtn">
+<span class="material-symbols-outlined text-[18px] text-primary">lightbulb</span>
+<span>Need a hint? (Stage 1 Scaffolding)</span>
+<span class="material-symbols-outlined text-[16px] transition-transform duration-200" id="hintChevron">expand_more</span>
+</button>
+<button class="flex items-center gap-2 px-space-md py-2 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-md text-label-md transition-all" id="toggleScratchpadBtn">
+<span class="material-symbols-outlined text-[18px]">draw</span>
+<span>Open Derivation Scratchpad</span>
+</button>
+</div>
+<!-- Revealed Hint Panel -->
+<div class="hidden bg-surface-container p-space-md rounded-xl flex items-start gap-space-sm animate-fadeIn" id="hintContent">
+<span class="material-symbols-outlined text-secondary text-headline-sm shrink-0 mt-0.5">psychology</span>
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-secondary font-bold uppercase tracking-wider">Socratic Guidance • Local Model</span>
+<p class="font-body-md text-body-md text-on-surface">
+<strong>Hint:</strong> Consider the dot product as a sum: <span class="font-code-inline text-code-inline text-secondary">q · k = ∑_{i=1}^{d_k} q_i k_i</span>. If each <span class="font-code-inline text-code-inline">q_i, k_i</span> is independent with variance 1, the product <span class="font-code-inline text-code-inline">q_i k_i</span> has mean 0 and variance 1. What is the variance of a sum of <span class="font-code-inline text-code-inline">d_k</span> independent random variables? How does that affect extreme softmax inputs?
+              </p>
+</div>
+</div>
+<!-- Interactive Scratchpad Container -->
+<div class="hidden bg-surface-container p-space-md rounded-xl flex flex-col gap-space-xs animate-fadeIn" id="scratchpadContent">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline font-semibold uppercase tracking-wider">Quick Math Scratchpad</span>
+<button class="text-error font-label-sm text-label-sm hover:underline" id="clearScratchpad">Clear Notes</button>
+</div>
+<textarea class="w-full bg-surface-container-lowest text-on-surface font-code-inline text-code-inline p-space-sm rounded-lg focus:outline-none focus:ring-1 focus:ring-primary-container resize-y" id="scratchpadArea" placeholder="Jot down quick tensor variance proofs or derivations here..." rows="3"></textarea>
+</div>
+</div>
+<!-- 5. Navigation & Action Footer -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-space-md pt-space-md bg-surface-container-low">
+<!-- Keyboard Helper Tray -->
+<div class="flex items-center gap-space-xs text-outline font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">keyboard</span>
+<span>Keys <strong>1-4</strong> select • <strong>⌥F</strong> flag • <strong>⌘← / ⌘→</strong> navigate</span>
+</div>
+<!-- Nav Buttons -->
+<div class="flex items-center gap-space-sm w-full sm:w-auto justify-end">
+<button class="flex items-center gap-1.5 px-space-md py-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span>Previous Question</span>
+</button>
+<button class="flex items-center gap-1.5 px-space-lg py-2.5 rounded-xl bg-primary-container hover:brightness-110 text-on-primary-container font-label-md text-label-md font-semibold transition-all shadow-md">
+<span>Next Question</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Bottom Card: Cognitive Target & Confidence Assessment Self-Rating -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col sm:flex-row items-center justify-between gap-space-md shadow-sm">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-headline-md">speed</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Self-Assessed Confidence on Q04</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Calibrates active-recall spacing weights</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-colors">
+            1 • Uncertain
+          </button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-colors">
+            2 • Moderate
+          </button>
+<button class="px-3 py-1.5 rounded-lg bg-secondary/20 text-secondary font-label-sm text-label-sm font-semibold transition-colors">
+            3 • High Certainty
+          </button>
+</div>
+</div>
+</section>
+<!-- RIGHT / COLLAPSIBLE QUESTION DRAWER & KNOWLEDGE PROVENANCE (Col 4/12 = approx 33% desktop) -->
+<aside class="lg:col-span-4 flex flex-col gap-space-md">
+<!-- 1. Question Navigator Grid -->
+<div class="bg-surface-container-low rounded-2xl p-space-md shadow-lg flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-headline-sm">grid_view</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Question Map</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">10 Total</span>
+</div>
+<!-- 10 Question Tiles Grid -->
+<div class="grid grid-cols-5 gap-2">
+<!-- Q1 Answered -->
+<button class="h-11 rounded-xl bg-secondary/15 text-secondary flex flex-col items-center justify-center relative hover:scale-105 transition-all" title="Q1: Answered">
+<span class="font-code-inline text-code-inline font-bold">1</span>
+<span class="material-symbols-outlined text-[12px] leading-none">check</span>
+</button>
+<!-- Q2 Answered -->
+<button class="h-11 rounded-xl bg-secondary/15 text-secondary flex flex-col items-center justify-center relative hover:scale-105 transition-all" title="Q2: Answered">
+<span class="font-code-inline text-code-inline font-bold">2</span>
+<span class="material-symbols-outlined text-[12px] leading-none">check</span>
+</button>
+<!-- Q3 Answered -->
+<button class="h-11 rounded-xl bg-secondary/15 text-secondary flex flex-col items-center justify-center relative hover:scale-105 transition-all" title="Q3: Answered">
+<span class="font-code-inline text-code-inline font-bold">3</span>
+<span class="material-symbols-outlined text-[12px] leading-none">check</span>
+</button>
+<!-- Q4 Current Active -->
+<button class="h-11 rounded-xl bg-primary-container text-on-primary-container shadow-md flex flex-col items-center justify-center relative ring-2 ring-primary scale-105" title="Q4: Current Question">
+<span class="font-code-inline text-code-inline font-bold">4</span>
+<span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+</button>
+<!-- Q5 Flagged for Review -->
+<button class="h-11 rounded-xl bg-amber-400/20 text-amber-300 flex flex-col items-center justify-center relative hover:scale-105 transition-all" title="Q5: Flagged for Review">
+<span class="font-code-inline text-code-inline font-bold">5</span>
+<span class="material-symbols-outlined text-[12px] leading-none" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+</button>
+<!-- Q6 Unanswered -->
+<button class="h-11 rounded-xl bg-surface-container text-outline hover:text-on-surface flex flex-col items-center justify-center relative hover:scale-105 transition-all" title="Q6: Unanswered">
+<span class="font-code-inline text-code-inline font-bold">6</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+</button>
+<!-- Q7 Unanswered -->
+<button class="h-11 rounded-xl bg-surface-container text-outline hover:text-on-surface flex flex-col items-center justify-center relative hover:scale-105 transition-all" title="Q7: Unanswered">
+<span class="font-code-inline text-code-inline font-bold">7</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+</button>
+<!-- Q8 Unanswered -->
+<button class="h-11 rounded-xl bg-surface-container text-outline hover:text-on-surface flex flex-col items-center justify-center relative hover:scale-105 transition-all" title="Q8: Unanswered">
+<span class="font-code-inline text-code-inline font-bold">8</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+</button>
+<!-- Q9 Unanswered -->
+<button class="h-11 rounded-xl bg-surface-container text-outline hover:text-on-surface flex flex-col items-center justify-center relative hover:scale-105 transition-all" title="Q9: Unanswered">
+<span class="font-code-inline text-code-inline font-bold">9</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+</button>
+<!-- Q10 Unanswered -->
+<button class="h-11 rounded-xl bg-surface-container text-outline hover:text-on-surface flex flex-col items-center justify-center relative hover:scale-105 transition-all" title="Q10: Unanswered">
+<span class="font-code-inline text-code-inline font-bold">10</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+</button>
+</div>
+<!-- Legend -->
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm pt-space-xs border-t border-surface-container">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<span>Answered (3)</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+<span>Flagged (1)</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-surface-container-highest"></span>
+<span>Left (6)</span>
+</div>
+</div>
+</div>
+<!-- 2. Grounded Reference Snippet Card -->
+<div class="bg-surface-container-low rounded-2xl p-space-md shadow-lg flex flex-col gap-space-sm relative">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5 text-tertiary">
+<span class="material-symbols-outlined text-[18px]">find_in_page</span>
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider">Live Source Citation</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container text-[11px] font-code-inline text-outline">Section 3.2</span>
+</div>
+<!-- Blockquote Citation Excerpt -->
+<blockquote class="bg-surface-container p-space-sm rounded-xl text-on-surface-variant font-body-sm text-body-sm italic leading-relaxed border-l-2 border-tertiary">
+          “We suspect that for large values of d_k, the dot products grow large in magnitude, pushing the softmax function into regions that have extremely small gradients. To counteract this effect, we scale the dot products by 1/√d_k.”
+        </blockquote>
+<div class="flex items-center justify-between text-[11px] font-label-sm text-outline">
+<span>— Vaswani et al. (NeurIPS 2017)</span>
+<a class="text-tertiary hover:underline flex items-center gap-0.5" href="#">
+<span>View PDF</span>
+<span class="material-symbols-outlined text-[12px]">open_in_new</span>
+</a>
+</div>
+</div>
+<!-- 3. Local Neural Engine Health Card -->
+<div class="bg-surface-container-low rounded-2xl p-space-md shadow-lg flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">memory</span>
+            Device Local AI Health
+          </span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary/15 text-secondary font-code-inline text-[10px]">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+            14ms Ready
+          </span>
+</div>
+<!-- Telemetry Attributes -->
+<div class="flex flex-col gap-1.5 bg-surface-container p-space-sm rounded-xl font-label-sm text-label-sm">
+<div class="flex items-center justify-between">
+<span class="text-outline">Engine Architecture:</span>
+<span class="text-on-surface font-code-inline text-code-inline">WebGPU FP16 (Apple M3)</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-outline">Inference Latency:</span>
+<span class="text-secondary font-code-inline text-code-inline">14.2 ms ± 0.8ms</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-outline">Power / Battery Impact:</span>
+<span class="text-on-surface">Minimal (&lt; 1.2W)</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-outline">Offline Resilience:</span>
+<span class="text-secondary font-semibold">100% Autonomous</span>
+</div>
+</div>
+</div>
+<!-- 4. Quick Drawer Finish Action -->
+<button class="w-full py-space-sm px-space-md rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-all flex items-center justify-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">checklist</span>
+<span>Review All 10 Answers</span>
+</button>
+<!-- Visual Context Placeholder: Mini Attention Matrix Heatmap -->
+<div class="bg-surface-container-low rounded-2xl p-space-md shadow-lg flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">Attention Map Reference</span>
+<span class="text-[10px] font-code-inline text-secondary">Normalized</span>
+</div>
+<div class="relative w-full h-32 rounded-xl overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity" data-alt="Micro heatmap visualization showing scaled dot-product attention scores distribution between token queries and keys in dark deep navy and glowing neon indigo emerald cells" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1O4uPp5ZjwZrKUo0GUx4wXNsif90m2RDwifor0ZKLn5Ag41mdbtrWS6nrLjVDVB23OEL5pNs5MKurmiErjDjbtKDLCUyHn-bxC5pPRIQG5lbB4xE7JEofTFMa_tEaEHW240hbCGXns4S2ShxlboW7TZsX77ajXgYIHe4u-5WagLiE_n7Z_wfyzhIQi9Bmig4zeT0AtJC01ossgBh3tezraDzf75u-hvSpCPnTVAY"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low to-transparent"></div>
+<div class="absolute bottom-2 left-2 right-2 flex items-center justify-between text-[10px] font-code-inline text-on-surface">
+<span>Softmax Scale Factor: 1/√64</span>
+<span class="text-secondary">σ² = 1.0</span>
+</div>
+</div>
+</div>
+</aside>
+</div>
+<!-- Distraction-Free Disclaimer Footer -->
+<footer class="mt-space-xl pt-space-md flex flex-col sm:flex-row items-center justify-between gap-space-sm text-outline font-label-sm text-label-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-secondary">security</span>
+<span>ResilientLearn AI Assessment Player • Zero external cloud telemetry collected during practice.</span>
+</div>
+<div class="font-code-inline text-[11px]">
+      Session Key: RL-ADAPT-2025-Q4-LNP
+    </div>
+</footer>
+<!-- Modal Component: Submit Confirmation Modal (Triggered via submit button) -->
+<div aria-labelledby="modalTitle" aria-modal="true" class="fixed inset-0 z-50 flex items-center justify-center bg-surface-container-lowest/80 backdrop-blur-sm hidden" id="submitModal" role="dialog">
+<div class="bg-surface-container rounded-2xl p-space-xl max-w-md w-full mx-4 shadow-2xl flex flex-col gap-space-md">
+<div class="flex items-center gap-space-sm text-amber-400">
+<span class="material-symbols-outlined text-headline-lg">warning</span>
+<h3 class="font-headline-md text-headline-md text-on-surface" id="modalTitle">Submit Assessment?</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+        You have answered <strong class="text-secondary font-semibold">4 of 10 questions</strong>. Question 5 is currently flagged for review, and 6 questions remain unanswered.
+      </p>
+<div class="bg-surface-container-high p-space-sm rounded-xl text-on-surface font-body-sm text-body-sm">
+        All responses are cryptographically signed locally and cached in your browser OPFS storage.
+      </div>
+<div class="flex items-center justify-end gap-space-sm pt-space-xs">
+<button class="px-space-md py-2 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md hover:bg-surface-container-highest transition-colors" id="cancelSubmitBtn">
+          Continue Practice
+        </button>
+<button class="px-space-md py-2 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md font-semibold hover:brightness-110 transition-all shadow-md" id="confirmSubmitBtn">
+          Confirm &amp; Submit
+        </button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Interactive micro-interactions for Quiz Experience
+  document.addEventListener('DOMContentLoaded', () => {
+    // 1. Socratic Scaffolding Accordion
+    const toggleHintBtn = document.getElementById('toggleHintBtn');
+    const hintContent = document.getElementById('hintContent');
+    const hintChevron = document.getElementById('hintChevron');
+
+    if (toggleHintBtn && hintContent) {
+      toggleHintBtn.addEventListener('click', () => {
+        const isHidden = hintContent.classList.contains('hidden');
+        if (isHidden) {
+          hintContent.classList.remove('hidden');
+          hintChevron.classList.add('rotate-180');
+        } else {
+          hintContent.classList.add('hidden');
+          hintChevron.classList.remove('rotate-180');
+        }
+      });
+    }
+
+    // 2. Scratchpad toggle
+    const toggleScratchpadBtn = document.getElementById('toggleScratchpadBtn');
+    const scratchpadContent = document.getElementById('scratchpadContent');
+    const clearScratchpad = document.getElementById('clearScratchpad');
+    const scratchpadArea = document.getElementById('scratchpadArea');
+
+    if (toggleScratchpadBtn && scratchpadContent) {
+      toggleScratchpadBtn.addEventListener('click', () => {
+        scratchpadContent.classList.toggle('hidden');
+        if (!scratchpadContent.classList.contains('hidden')) {
+          scratchpadArea.focus();
+        }
+      });
+    }
+
+    if (clearScratchpad && scratchpadArea) {
+      clearScratchpad.addEventListener('click', () => {
+        scratchpadArea.value = '';
+      });
+    }
+
+    // 3. Flag for review toggle
+    const flagBtn = document.getElementById('flagReviewBtn');
+    let isFlagged = true;
+    if (flagBtn) {
+      flagBtn.addEventListener('click', () => {
+        isFlagged = !isFlagged;
+        if (isFlagged) {
+          flagBtn.classList.remove('text-outline');
+          flagBtn.classList.add('text-amber-400');
+          flagBtn.querySelector('span:last-child').textContent = 'Flagged (⌥F)';
+        } else {
+          flagBtn.classList.remove('text-amber-400');
+          flagBtn.classList.add('text-outline');
+          flagBtn.querySelector('span:last-child').textContent = 'Flag (⌥F)';
+        }
+      });
+    }
+
+    // 4. Submit confirmation modal interactions
+    const submitBtn = document.getElementById('submitQuizBtn');
+    const submitModal = document.getElementById('submitModal');
+    const cancelModal = document.getElementById('cancelSubmitBtn');
+    const confirmModal = document.getElementById('confirmSubmitBtn');
+
+    if (submitBtn && submitModal) {
+      submitBtn.addEventListener('click', () => {
+        submitModal.classList.remove('hidden');
+      });
+    }
+
+    if (cancelModal && submitModal) {
+      cancelModal.addEventListener('click', () => {
+        submitModal.classList.add('hidden');
+      });
+    }
+
+    if (confirmModal && submitModal) {
+      confirmModal.addEventListener('click', () => {
+        submitModal.classList.add('hidden');
+        alert('Assessment submitted successfully to local NPU evaluation harness!');
+      });
+    }
+
+    // 5. Global Hotkeys (1-4 for answers)
+    window.addEventListener('keydown', (e) => {
+      // Don't trigger if user is typing in scratchpad textarea
+      if (e.target && e.target.tagName === 'TEXTAREA') return;
+
+      if (['1', '2', '3', '4'].includes(e.key)) {
+        const indexMap = { '1': 'A', '2': 'B', '3': 'C', '4': 'D' };
+        const radio = document.querySelector(`input[name="quiz_q4"][value="${indexMap[e.key]}"]`);
+        if (radio) {
+          radio.checked = true;
+          // Trigger visual feedback
+          radio.dispatchEvent(new Event('change'));
+        }
+      }
+
+      // Option + F for Flagging
+      if (e.altKey && (e.key === 'f' || e.key === 'F')) {
+        e.preventDefault();
+        flagBtn?.click();
+      }
+    });
+  });
+</script></main></div></body></html>
