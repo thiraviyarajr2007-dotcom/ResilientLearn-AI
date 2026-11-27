@@ -25,8 +25,16 @@ const CONCEPTS = [
 
 export function S11QuizConfigPage() {
   const navigate = useNavigate();
-  const { sources, selectedSourceIds, toggleSourceSelection, executionMode, setExecutionMode, resetQuiz } =
-    useAppState();
+  const {
+    sources,
+    selectedSourceIds,
+    toggleSourceSelection,
+    executionMode,
+    setExecutionMode,
+    startGeneratedQuiz,
+    subjectsById,
+    activeSubjectId,
+  } = useAppState();
   const [selectedConcepts, setSelectedConcepts] = useState<string[]>(['c1', 'c2', 'c3', 'c4']);
   const [questionCount, setQuestionCount] = useState<5 | 10 | 15 | 25>(10);
   const [depth, setDepth] = useState<'Foundational' | 'Rigorous / Graduate' | 'Frontier / Research'>(
@@ -350,11 +358,18 @@ export function S11QuizConfigPage() {
               className="w-full"
               iconLeft={<Play className="w-4 h-4" aria-hidden="true" />}
               onClick={() => {
-                resetQuiz();
-                navigate('/quiz/q-04');
+                const subject = subjectsById.get(activeSubjectId);
+                const durationSec = timeLimit === 'none' ? 3600 : timeLimit === '30m' ? 1800 : 900;
+                const session = startGeneratedQuiz({
+                  title: `${subject?.code ?? 'Study'} Adaptive Quiz (${questionCount} Qs)`,
+                  difficulty: depth,
+                  questionCount,
+                  durationSec,
+                });
+                navigate(`/quiz/${session.id}`);
               }}
             >
-              Launch Sample Quiz Player
+              Generate & Start Quiz
             </Button>
           </Card>
         </aside>

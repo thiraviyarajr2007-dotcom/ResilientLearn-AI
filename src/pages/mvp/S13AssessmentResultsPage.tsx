@@ -27,11 +27,13 @@ import { ROUTES, VALID_QUIZ_IDS } from '../../routes/registry';
 export function S13AssessmentResultsPage() {
   const navigate = useNavigate();
   const { id } = useParams<{ id: string }>();
-  const { quizState, resetQuiz, reducedMotion, pushToast } = useAppState();
+  const { quizState, generatedQuizzes, resetQuiz, reducedMotion, pushToast } = useAppState();
   const [filter, setFilter] = useState<'all' | 'incorrect' | 'flagged' | 'correct'>('all');
   const [previewEmpty, setPreviewEmpty] = useState(false);
 
-  if (!id || !VALID_QUIZ_IDS.has(id)) {
+  const activeQuiz = id ? generatedQuizzes[id] : undefined;
+  const isValidQuiz = Boolean(id && (activeQuiz || VALID_QUIZ_IDS.has(id)));
+  if (!isValidQuiz) {
     return (
       <ErrorState
         title="Assessment Report Not Found"

@@ -28,12 +28,23 @@ import { HybridAIService } from '../services/aiService';
 import { domainEventBus } from '../services/domainEvents';
 import { subscribeAuthState } from '../services/firebaseClient';
 import { scheduleNextReview, type FSRSCardState } from '../services/fsrsEngine';
-import { chunkText } from '../services/ingestionEngine';
+import { chunkText, ingestSourceInput } from '../services/ingestionEngine';
 import { MultiTabCoordinator } from '../services/multiTabSync';
-import { PersistentSyncQueue } from '../services/offlineStorage';
-import { scoreQuizAttempt } from '../services/quizEngine';
+import { idbPut, PersistentSyncQueue, writeOpfsFile } from '../services/offlineStorage';
+import {
+  generateQuizFromSources,
+  scoreQuizAttempt,
+  type GeneratedQuizSession,
+} from '../services/quizEngine';
 import { BM25RetrievalEngine } from '../services/retrievalEngine';
-import type { ExecutionEvent, InferenceRequest, InferenceResult, QuizAttempt, UserProfile } from '../types/domain';
+import type {
+  ExecutionEvent,
+  InferenceRequest,
+  InferenceResult,
+  QuizAttempt,
+  SourceChunk,
+  UserProfile,
+} from '../types/domain';
 
 export interface ToastMessage {
   id: string;
@@ -43,6 +54,9 @@ export interface ToastMessage {
 }
 
 interface QuizSessionState {
+  activeQuizId: string;
+  startedAt: number;
+  deadlineAt: number;
   currentIndex: number;
   answers: Record<string, string>;
   flaggedIds: string[];
@@ -96,6 +110,20 @@ interface AppStateContextValue {
   sources: LibrarySource[];
   sourcesById: Map<string, LibrarySource>;
   addImportedSource: (source: LibrarySource) => void;
+  ingestDocumentAsync: (params: {
+    title: string;
+    fileType: LibrarySource['fileType'];
+    rawText?: string;
+    fileBytes?: Uint8Array;
+    storagePref?: 'local' | 'cloud';
+  }) => Promise<{ ok: boolean; sourceId?: string; chunksCount?: number; error?: string }>;
+  generatedQuizzes: Record<string, GeneratedQuizSession>;
+  startGeneratedQuiz: (params: {
+    title: string;
+    difficulty: 'Foundational' | 'Rigorous / Graduate' | 'Frontier / Research';
+    questionCount: number;
+    durationSec: number;
+  }) => GeneratedQuizSession;
   activeLibrarySourceId: string;
   setActiveLibrarySourceId: (id: string) => void;
   tutorMessages: TutorMessage[];
@@ -110,7 +138,7 @@ interface AppStateContextValue {
   setQuizIndex: (idx: number) => void;
   setQuizConfidence: (questionId: string, level: 1 | 2 | 3) => void;
   setQuizScratchpad: (questionId: string, text: string) => void;
-  submitQuiz: () => void;
+  submitQuiz: (quizId?: string) => void;
   resetQuiz: () => void;
   flashcardState: FlashcardSessionState;
   flipFlashcard: () => void;
@@ -179,16 +207,18 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     multiTab.broadcast({ kind: 'privacy_policy', zeroEgressActive, executionMode });
   }, [zeroEgressActive, executionMode, multiTab]);
 
+  const indexedChunksRef = useRef<Map<string, SourceChunk[]>>(new Map());
+
   const retrievalEngine = useMemo(() => {
     const engine = new BM25RetrievalEngine();
     for (const src of INITIAL_SOURCES) {
-      engine.addChunks(
-        chunkText(src.excerpt, {
-          sourceId: src.id,
-          sourceTitle: src.title,
-          pageCount: 1,
-        })
-      );
+      const chunks = chunkText(src.excerpt, {
+        sourceId: src.id,
+        sourceTitle: src.title,
+        pageCount: 1,
+      });
+      indexedChunksRef.current.set(src.id, chunks);
+      engine.addChunks(chunks);
     }
     return engine;
   }, []);
@@ -242,19 +272,35 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   const [quizWorkflowStatus, setQuizWorkflowStatus] = useState<QuizWorkflowStatus>('active');
   const [importWorkflowStatus, setImportWorkflowStatus] = useState<ImportWorkflowStatus>('idle');
 
-  const [quizState, setQuizState] = useState<QuizSessionState>({
-    currentIndex: initial.quizCurrentIndex ?? 3,
-    answers: initial.quizAnswers ?? {
-      'q-1': 'b',
-      'q-2': 'a',
-      'q-3': 'c',
-      'q-4': 'b',
-    },
-    flaggedIds: initial.quizFlaggedIds ?? ['q-4', 'q-5'],
-    confidenceByQuestion: { 'q-4': 3 },
-    scratchpadNotes: {},
-    remainingSeconds: 684,
-    submitted: initial.quizSubmitted ?? false,
+  const [generatedQuizzes, setGeneratedQuizzes] = useState<Record<string, GeneratedQuizSession>>(() => {
+    const raw = initial.generatedQuizzes ?? {};
+    const out: Record<string, GeneratedQuizSession> = {};
+    for (const [k, v] of Object.entries(raw)) {
+      out[k] = { ...v, createdAt: Date.now() };
+    }
+    return out;
+  });
+
+  const [quizState, setQuizState] = useState<QuizSessionState>(() => {
+    const now = Date.now();
+    const initialDuration = 684;
+    return {
+      activeQuizId: initial.activeQuizId ?? 'q-04',
+      startedAt: initial.quizStartedAt ?? now,
+      deadlineAt: initial.quizDeadlineAt ?? now + initialDuration * 1000,
+      currentIndex: initial.quizCurrentIndex ?? 3,
+      answers: initial.quizAnswers ?? {
+        'q-1': 'b',
+        'q-2': 'a',
+        'q-3': 'c',
+        'q-4': 'b',
+      },
+      flaggedIds: initial.quizFlaggedIds ?? ['q-4', 'q-5'],
+      confidenceByQuestion: { 'q-4': 3 },
+      scratchpadNotes: {},
+      remainingSeconds: initialDuration,
+      submitted: initial.quizSubmitted ?? false,
+    };
   });
 
   const [flashcardState, setFlashcardState] = useState<FlashcardSessionState>({
@@ -278,26 +324,34 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     document.documentElement.setAttribute('data-high-contrast', String(highContrast));
   }, [highContrast]);
 
-  // Persist lightweight domain & UI preferences across navigation & reloads
+  // Persist lightweight domain & UI preferences per userId across navigation & reloads
   useEffect(() => {
-    savePersistedState({
-      activeSubjectId,
-      selectedSourceIds,
-      activeLibrarySourceId,
-      executionMode,
-      connectivity,
-      zeroEgressActive,
-      reducedMotion,
-      highContrast,
-      mathEngine,
-      quizAnswers: quizState.answers,
-      quizFlaggedIds: quizState.flaggedIds,
-      quizCurrentIndex: quizState.currentIndex,
-      quizSubmitted: quizState.submitted,
-      flashcardRatings: flashcardState.ratings,
-      flashcardCurrentIndex: flashcardState.currentIndex,
-    });
+    savePersistedState(
+      {
+        activeSubjectId,
+        selectedSourceIds,
+        activeLibrarySourceId,
+        executionMode,
+        connectivity,
+        zeroEgressActive,
+        reducedMotion,
+        highContrast,
+        mathEngine,
+        activeQuizId: quizState.activeQuizId,
+        quizStartedAt: quizState.startedAt,
+        quizDeadlineAt: quizState.deadlineAt,
+        quizAnswers: quizState.answers,
+        quizFlaggedIds: quizState.flaggedIds,
+        quizCurrentIndex: quizState.currentIndex,
+        quizSubmitted: quizState.submitted,
+        generatedQuizzes,
+        flashcardRatings: flashcardState.ratings,
+        flashcardCurrentIndex: flashcardState.currentIndex,
+      },
+      currentUser.uid
+    );
   }, [
+    currentUser.uid,
     activeSubjectId,
     selectedSourceIds,
     activeLibrarySourceId,
@@ -307,10 +361,14 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     reducedMotion,
     highContrast,
     mathEngine,
+    quizState.activeQuizId,
+    quizState.startedAt,
+    quizState.deadlineAt,
     quizState.answers,
     quizState.flaggedIds,
     quizState.currentIndex,
     quizState.submitted,
+    generatedQuizzes,
     flashcardState.ratings,
     flashcardState.currentIndex,
   ]);
@@ -380,13 +438,13 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
 
   const addImportedSource = useCallback(
     (source: LibrarySource) => {
-      retrievalEngine.addChunks(
-        chunkText(source.excerpt, {
-          sourceId: source.id,
-          sourceTitle: source.title,
-          pageCount: 1,
-        })
-      );
+      const chunks = chunkText(source.excerpt, {
+        sourceId: source.id,
+        sourceTitle: source.title,
+        pageCount: 1,
+      });
+      indexedChunksRef.current.set(source.id, chunks);
+      retrievalEngine.addChunks(chunks);
       aiService.invalidateSourceCache(source.id);
       setSources((prev) => {
         if (prev.some((s) => s.id === source.id)) return prev;
@@ -396,6 +454,119 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
       setSelectedSourceIds((prev) => (prev.includes(source.id) ? prev : [source.id, ...prev]));
     },
     [retrievalEngine, aiService]
+  );
+
+  const ingestDocumentAsync = useCallback(
+    async (params: {
+      title: string;
+      fileType: LibrarySource['fileType'];
+      rawText?: string;
+      fileBytes?: Uint8Array;
+      storagePref?: 'local' | 'cloud';
+    }) => {
+      const existingHashes = new Set(sources.map((s) => s.sha256Short));
+      const ingestFileType =
+        params.fileType === 'PDF'
+          ? 'PDF'
+          : params.fileType === 'Markdown'
+            ? 'Markdown'
+            : 'Text';
+      const res = await ingestSourceInput({
+        userId: currentUser.uid,
+        subjectId: activeSubjectId,
+        title: params.title,
+        fileType: ingestFileType,
+        rawText: params.rawText,
+        fileBytes: params.fileBytes,
+        existingHashes,
+      });
+      if (!res.ok || !res.document) {
+        return { ok: false, error: res.error ?? 'Document ingestion failed.' };
+      }
+
+      const doc = res.document;
+      try {
+        await idbPut('documents', doc);
+        for (const chunk of res.chunks) {
+          await idbPut('chunks', chunk);
+        }
+        await writeOpfsFile(`${doc.id}.txt`, res.chunks.map((c) => c.text).join('\n\n'));
+      } catch {
+        // IndexedDB may be unavailable in restricted/headless test contexts; continue with in-memory index
+      }
+
+      indexedChunksRef.current.set(doc.id, res.chunks);
+      retrievalEngine.addChunks(res.chunks);
+      aiService.invalidateSourceCache(doc.id);
+
+      const subject = subjectsById.get(activeSubjectId);
+      const firstChunk = res.chunks[0];
+      const libraryEntry: LibrarySource = {
+        id: doc.id,
+        title: doc.title,
+        fileType: params.fileType,
+        subjectId: doc.subjectId,
+        subjectCode: subject?.code ?? 'CS-408',
+        sizeLabel: `${Math.max(1, Math.ceil(doc.byteLength / 1024))} KB`,
+        pagesOrDuration: `${doc.pageCount} page${doc.pageCount === 1 ? '' : 's'}`,
+        chunksCount: res.chunks.length,
+        status: 'indexed',
+        sha256Short: `${doc.sha256.slice(0, 6)}...${doc.sha256.slice(-4)}`,
+        updatedAt: 'Just now',
+        tags: ['Imported', params.storagePref === 'cloud' ? 'Hybrid' : 'Local IndexedDB'],
+        excerpt: firstChunk?.text ?? '',
+        citationAnchor: firstChunk ? `p.${firstChunk.page} [${firstChunk.startOffset}..${firstChunk.endOffset}]` : `${doc.title} p.1`,
+        similarityScore: 1,
+      };
+
+      setSources((prev) => [libraryEntry, ...prev.filter((s) => s.id !== libraryEntry.id)]);
+      setActiveLibrarySourceId(libraryEntry.id);
+      setSelectedSourceIds((prev) => (prev.includes(libraryEntry.id) ? prev : [libraryEntry.id, ...prev]));
+
+      return { ok: true, sourceId: libraryEntry.id, chunksCount: res.chunks.length };
+    },
+    [sources, currentUser.uid, activeSubjectId, subjectsById, retrievalEngine, aiService]
+  );
+
+  const startGeneratedQuiz = useCallback(
+    (params: {
+      title: string;
+      difficulty: 'Foundational' | 'Rigorous / Graduate' | 'Frontier / Research';
+      questionCount: number;
+      durationSec: number;
+    }) => {
+      const selectedChunks: SourceChunk[] = [];
+      for (const sid of selectedSourceIds) {
+        const list = indexedChunksRef.current.get(sid);
+        if (list) selectedChunks.push(...list);
+      }
+      const session = generateQuizFromSources({
+        title: params.title,
+        subjectId: activeSubjectId,
+        difficulty: params.difficulty,
+        questionCount: params.questionCount,
+        durationSec: params.durationSec,
+        chunks: selectedChunks,
+        fallbackQuestions: INITIAL_QUIZ_QUESTIONS,
+      });
+      setGeneratedQuizzes((prev) => ({ ...prev, [session.id]: session }));
+      const now = Date.now();
+      setQuizWorkflowStatus('active');
+      setQuizState({
+        activeQuizId: session.id,
+        startedAt: now,
+        deadlineAt: now + session.durationSec * 1000,
+        currentIndex: 0,
+        answers: {},
+        flaggedIds: [],
+        confidenceByQuestion: {},
+        scratchpadNotes: {},
+        remainingSeconds: session.durationSec,
+        submitted: false,
+      });
+      return session;
+    },
+    [selectedSourceIds, activeSubjectId]
   );
 
   const appendTutorMessage = useCallback((msg: TutorMessage) => {
@@ -445,41 +616,50 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     }));
   }, []);
 
-  const submitQuiz = useCallback(() => {
-    const { attempt } = scoreQuizAttempt({
-      quizId: 'q-04',
-      userId: currentUser.uid,
-      subjectId: activeSubjectId,
-      questions: INITIAL_QUIZ_QUESTIONS,
-      answers: quizState.answers,
-      flaggedIds: quizState.flaggedIds,
-    });
-    setQuizAttempts((prev) => [attempt, ...prev]);
-    setQuizWorkflowStatus((prev) => transitionQuizStatus(prev, 'completed'));
-    setQuizState((prev) => ({ ...prev, submitted: true }));
-    domainEventBus.emit('QuizCompleted', {
-      quizId: attempt.quizId,
-      scorePercent: attempt.scorePercent,
-      subjectId: attempt.subjectId,
-    });
-    domainEventBus.emit('MasteryUpdated', { subjectId: attempt.subjectId, scorePercent: attempt.scorePercent });
-    setNotifications((prev) => [
-      {
-        id: `notif-quiz-${attempt.completedAt}`,
-        title: `Quiz Completed: ${attempt.scorePercent}%`,
-        description: `${attempt.correctCount}/${attempt.totalCount} correct • Mastery evidence updated.`,
-        timestamp: 'Just now',
-        category: 'sync',
-        unread: true,
-        route: '/quiz/q-04/results',
-      },
-      ...prev,
-    ]);
-  }, [currentUser.uid, activeSubjectId, quizState.answers, quizState.flaggedIds]);
+  const submitQuiz = useCallback(
+    (quizId?: string) => {
+      const targetId = quizId ?? quizState.activeQuizId ?? 'q-04';
+      const activeQuestions = generatedQuizzes[targetId]?.questions ?? INITIAL_QUIZ_QUESTIONS;
+      const { attempt } = scoreQuizAttempt({
+        quizId: targetId,
+        userId: currentUser.uid,
+        subjectId: activeSubjectId,
+        questions: activeQuestions,
+        answers: quizState.answers,
+        flaggedIds: quizState.flaggedIds,
+      });
+      setQuizAttempts((prev) => [attempt, ...prev]);
+      setQuizWorkflowStatus((prev) => transitionQuizStatus(prev, 'completed'));
+      setQuizState((prev) => ({ ...prev, submitted: true }));
+      domainEventBus.emit('QuizCompleted', {
+        quizId: attempt.quizId,
+        scorePercent: attempt.scorePercent,
+        subjectId: attempt.subjectId,
+      });
+      domainEventBus.emit('MasteryUpdated', { subjectId: attempt.subjectId, scorePercent: attempt.scorePercent });
+      setNotifications((prev) => [
+        {
+          id: `notif-quiz-${attempt.completedAt}`,
+          title: `Quiz Completed: ${attempt.scorePercent}%`,
+          description: `${attempt.correctCount}/${attempt.totalCount} correct • Mastery evidence updated.`,
+          timestamp: 'Just now',
+          category: 'sync',
+          unread: true,
+          route: `/quiz/${targetId}/results`,
+        },
+        ...prev,
+      ]);
+    },
+    [currentUser.uid, activeSubjectId, quizState.activeQuizId, quizState.answers, quizState.flaggedIds, generatedQuizzes]
+  );
 
   const resetQuiz = useCallback(() => {
+    const now = Date.now();
     setQuizWorkflowStatus('active');
     setQuizState({
+      activeQuizId: 'q-04',
+      startedAt: now,
+      deadlineAt: now + 900 * 1000,
       currentIndex: 0,
       answers: {},
       flaggedIds: [],
@@ -635,6 +815,9 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         sources,
         sourcesById,
         addImportedSource,
+        ingestDocumentAsync,
+        generatedQuizzes,
+        startGeneratedQuiz,
         activeLibrarySourceId,
         setActiveLibrarySourceId,
         tutorMessages,

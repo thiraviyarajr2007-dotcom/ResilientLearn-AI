@@ -1,6 +1,11 @@
-import type { ConnectivityStatus, ExecutionMode, MathEngine } from '../types/domain';
+import type { ConnectivityStatus, ExecutionMode, MathEngine, QuizAttempt, QuizQuestion } from '../types/domain';
 
-const STATE_STORAGE_KEY = 'rl_app_state_v2';
+const STATE_STORAGE_PREFIX = 'rl_app_state_v2';
+
+export function getUserStorageKey(userId: string = 'guest-local'): string {
+  const safeId = userId.replace(/[^a-zA-Z0-9._-]/g, '_');
+  return `${STATE_STORAGE_PREFIX}_${safeId}`;
+}
 
 export interface PersistedAppState {
   activeSubjectId: string;
@@ -12,25 +17,30 @@ export interface PersistedAppState {
   reducedMotion: boolean;
   highContrast: boolean;
   mathEngine: MathEngine;
+  activeQuizId?: string;
+  quizStartedAt?: number;
+  quizDeadlineAt?: number;
   quizAnswers: Record<string, string>;
   quizFlaggedIds: string[];
   quizCurrentIndex: number;
   quizSubmitted: boolean;
+  generatedQuizzes?: Record<string, { id: string; title: string; subjectId: string; questions: QuizQuestion[]; durationSec: number }>;
+  quizAttempts?: QuizAttempt[];
   flashcardRatings: Record<string, 1 | 2 | 3 | 4>;
   flashcardCurrentIndex: number;
 }
 
 /**
- * Reads persisted lightweight domain & UI preferences from localStorage.
- * Large document blobs are intentionally excluded (reserved for OPFS).
+ * Reads persisted lightweight domain & UI preferences from localStorage, isolated per userId.
+ * Large document blobs are intentionally excluded (reserved for OPFS/IndexedDB).
  */
-export function loadPersistedState(): Partial<PersistedAppState> {
+export function loadPersistedState(userId: string = 'guest-local'): Partial<PersistedAppState> {
   if (typeof window === 'undefined') return {};
   try {
-    const raw = window.localStorage.getItem(STATE_STORAGE_KEY);
+    const raw = window.localStorage.getItem(getUserStorageKey(userId));
     if (!raw) return {};
     const parsed = JSON.parse(raw) as unknown;
-    if (!parsed || typeof parsed !== 'object') return {};
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
     return parsed as Partial<PersistedAppState>;
   } catch {
     return {};
@@ -38,12 +48,12 @@ export function loadPersistedState(): Partial<PersistedAppState> {
 }
 
 /**
- * Persists lightweight session state without disturbing theme preference keys.
+ * Persists lightweight per-user session state without disturbing theme preference keys.
  */
-export function savePersistedState(state: PersistedAppState): void {
+export function savePersistedState(state: PersistedAppState, userId: string = 'guest-local'): void {
   if (typeof window === 'undefined') return;
   try {
-    window.localStorage.setItem(STATE_STORAGE_KEY, JSON.stringify(state));
+    window.localStorage.setItem(getUserStorageKey(userId), JSON.stringify(state));
   } catch {
     // Ignore quota or private-mode storage errors
   }

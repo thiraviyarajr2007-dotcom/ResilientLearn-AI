@@ -56,7 +56,7 @@ rules_version = '2';
 //   Fields: id (== reviewId, immutable), cardId (1..128),
 //           userId (== userId, immutable), rating (int 1..4),
 //           stabilityDays (number 0..36500), difficulty (number 0..100),
-//           dueAt, reviewedAt (immutable)
+//           dueAt (scheduled future timestamp | epoch ms), reviewedAt (immutable)
 //
 // Subcollection: users/{userId}/syncOps/{opId}
 //   Fields: opId (== opId, immutable), userId (== userId, immutable),
@@ -64,7 +64,7 @@ rules_version = '2';
 //           entityId (1..128), action ('upsert'|'delete'),
 //           payload (optional map <=50 or string <=32768 or null),
 //           idempotencyKey (1..128, immutable), createdAt (immutable),
-//           retryCount (int 0..100), nextRetryAt,
+//           retryCount (int 0..100), nextRetryAt (scheduled future timestamp | epoch ms),
 //           status ('queued'|'syncing'|'completed'|'conflict'|'failed'),
 //           version (int 1..1000000)
 //
@@ -158,6 +158,14 @@ service cloud.firestore {
     // Validate timestamp (Firestore timestamp <= request.time, or bounded epoch ms int)
     function isValidTimestamp(val) {
       return (val is timestamp && val <= request.time) ||
+             (val is int && val > 0 && val <= 9999999999999);
+    }
+
+    // Validate scheduled future timestamp (Firestore timestamp up to +10 years, or bounded epoch ms int)
+    function isValidFutureTimestamp(val) {
+      return (val is timestamp &&
+              val > timestamp.value(0) &&
+              val <= request.time + duration.value(3650, 'd')) ||
              (val is int && val > 0 && val <= 9999999999999);
     }
 
@@ -310,7 +318,7 @@ service cloud.firestore {
              isIntInRange(data.rating, 1, 4) &&
              isNumberInRange(data.stabilityDays, 0, 36500) &&
              isNumberInRange(data.difficulty, 0, 100) &&
-             isValidTimestamp(data.dueAt) &&
+             isValidFutureTimestamp(data.dueAt) &&
              isValidTimestamp(data.reviewedAt);
     }
 
@@ -332,7 +340,7 @@ service cloud.firestore {
              isBoundedString(data.idempotencyKey, 1, 128) &&
              isValidTimestamp(data.createdAt) &&
              isIntInRange(data.retryCount, 0, 100) &&
-             isValidTimestamp(data.nextRetryAt) &&
+             isValidFutureTimestamp(data.nextRetryAt) &&
              data.status in ['queued', 'syncing', 'completed', 'conflict', 'failed'] &&
              isIntInRange(data.version, 1, 1000000);
     }
@@ -370,7 +378,8 @@ service cloud.firestore {
       allow delete: if isOwner(userId);
 
       match /subjects/{subjectId} {
-        allow read: if isOwner(userId);
+        allow get: if isOwner(userId);
+        allow list: if isOwner(userId) && request.query.limit != null && request.query.limit <= 100;
         allow create: if isOwner(userId) && isValidSubject(request.resource.data, userId, subjectId);
         allow update: if isOwner(userId) &&
                          isValidSubject(request.resource.data, userId, subjectId) &&
@@ -379,7 +388,8 @@ service cloud.firestore {
       }
 
       match /chapters/{chapterId} {
-        allow read: if isOwner(userId);
+        allow get: if isOwner(userId);
+        allow list: if isOwner(userId) && request.query.limit != null && request.query.limit <= 100;
         allow create: if isOwner(userId) && isValidChapter(request.resource.data, userId, chapterId);
         allow update: if isOwner(userId) &&
                          isValidChapter(request.resource.data, userId, chapterId) &&
@@ -388,7 +398,8 @@ service cloud.firestore {
       }
 
       match /sources/{sourceId} {
-        allow read: if isOwner(userId);
+        allow get: if isOwner(userId);
+        allow list: if isOwner(userId) && request.query.limit != null && request.query.limit <= 100;
         allow create: if isOwner(userId) && isValidSource(request.resource.data, userId, sourceId);
         allow update: if isOwner(userId) &&
                          isValidSource(request.resource.data, userId, sourceId) &&
@@ -397,7 +408,8 @@ service cloud.firestore {
       }
 
       match /quizzes/{quizId} {
-        allow read: if isOwner(userId);
+        allow get: if isOwner(userId);
+        allow list: if isOwner(userId) && request.query.limit != null && request.query.limit <= 100;
         allow create: if isOwner(userId) && isValidQuiz(request.resource.data, userId, quizId);
         allow update: if isOwner(userId) &&
                          isValidQuiz(request.resource.data, userId, quizId) &&
@@ -406,7 +418,8 @@ service cloud.firestore {
       }
 
       match /attempts/{attemptId} {
-        allow read: if isOwner(userId);
+        allow get: if isOwner(userId);
+        allow list: if isOwner(userId) && request.query.limit != null && request.query.limit <= 100;
         allow create: if isOwner(userId) && isValidAttempt(request.resource.data, userId, attemptId);
         allow update: if isOwner(userId) &&
                          isValidAttempt(request.resource.data, userId, attemptId) &&
@@ -415,7 +428,8 @@ service cloud.firestore {
       }
 
       match /reviews/{reviewId} {
-        allow read: if isOwner(userId);
+        allow get: if isOwner(userId);
+        allow list: if isOwner(userId) && request.query.limit != null && request.query.limit <= 100;
         allow create: if isOwner(userId) && isValidReview(request.resource.data, userId, reviewId);
         allow update: if isOwner(userId) &&
                          isValidReview(request.resource.data, userId, reviewId) &&
@@ -424,7 +438,8 @@ service cloud.firestore {
       }
 
       match /syncOps/{opId} {
-        allow read: if isOwner(userId);
+        allow get: if isOwner(userId);
+        allow list: if isOwner(userId) && request.query.limit != null && request.query.limit <= 100;
         allow create: if isOwner(userId) && isValidSyncOp(request.resource.data, userId, opId);
         allow update: if isOwner(userId) &&
                          isValidSyncOp(request.resource.data, userId, opId) &&

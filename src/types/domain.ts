@@ -84,7 +84,7 @@ export interface TutorMessage {
   id: string;
   role: 'tutor' | 'student';
   timestamp: string;
-  engine: 'on-device' | 'cloud';
+  engine: 'on-device' | 'cloud' | 'retrieval-only' | 'unavailable';
   latencyMs?: number;
   content: string;
   formula?: string;

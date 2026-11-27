@@ -128,7 +128,19 @@ export class HybridAIService {
     if (decision.allowed) {
       const cached = this.cache.get(cacheKey);
       if (cached) {
-        return cached;
+        const cacheDurationMs = Math.max(0, Math.round(performance.now() - start));
+        this.ledger.record(
+          buildExecutionEvent(req, { ...decision, reason: 'Cache hit (reused prior grounded response)' }, caps, {
+            modelId: cached.modelId,
+            durationMs: cacheDurationMs,
+            success: true,
+          })
+        );
+        return {
+          ...cached,
+          requestId: req.requestId,
+          durationMs: cacheDurationMs,
+        };
       }
     }
 

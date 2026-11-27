@@ -21,27 +21,31 @@ import { ROUTES } from '../../routes/registry';
 
 export function S08SmartImportPage() {
   const navigate = useNavigate();
-  const { addImportedSource, advanceImportWorkflow, activeSubjectId, subjectsById, pushToast } = useAppState();
+  const { ingestDocumentAsync, advanceImportWorkflow, activeSubjectId, subjectsById, pushToast } = useAppState();
   const [importMode, setImportMode] = useState<'file' | 'paste' | 'ocr' | 'audio'>('file');
-  const [stagedTitle, setStagedTitle] = useState('DeepSeek_V3_Technical_Architecture.pdf');
+  const [stagedTitle, setStagedTitle] = useState('');
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [pastedText, setPastedText] = useState('');
   const [storagePref, setStoragePref] = useState<'local' | 'cloud'>('local');
+  const [isIngesting, setIsIngesting] = useState(false);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
       advanceImportWorkflow('validating');
+      setSelectedFile(file);
       setStagedTitle(file.name);
       advanceImportWorkflow('preview');
       pushToast({
         title: `File staged: ${file.name}`,
-        description: `${(file.size / 1024).toFixed(1)} KB ready for local OPFS ingestion.`,
+        description: `${(file.size / 1024).toFixed(1)} KB ready for local SHA-256 hashing & indexing.`,
         variant: 'success',
       });
     }
   };
 
-  const handleSaveAndSummarize = () => {
+  const handleSaveAndSummarize = async () => {
+    if (isIngesting) return;
     const cleanTitle = stagedTitle.trim();
     if (!cleanTitle) {
       advanceImportWorkflow('error');
@@ -52,34 +56,66 @@ export function S08SmartImportPage() {
       });
       return;
     }
+
+    if ((importMode === 'ocr' || importMode === 'audio') && !pastedText.trim()) {
+      advanceImportWorkflow('error');
+      pushToast({
+        title: `${importMode === 'ocr' ? 'OCR' : 'Audio Whisper STT'} requires local transcript/text`,
+        description: 'Paste extracted text or switch to File Upload / Paste Text for deterministic indexing.',
+        variant: 'warning',
+      });
+      return;
+    }
+
+    setIsIngesting(true);
     advanceImportWorkflow('saving');
-    const subject = subjectsById.get(activeSubjectId);
-    const slug = cleanTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 24);
-    const newId = `src-${slug || Date.now()}`;
-    addImportedSource({
-      id: newId,
-      title: cleanTitle,
-      fileType: importMode === 'paste' ? 'Markdown' : importMode === 'ocr' ? 'OCR Image' : importMode === 'audio' ? 'Audio' : 'PDF',
-      subjectId: subject?.id ?? 'cs-408',
-      subjectCode: subject?.code ?? 'CS-408',
-      sizeLabel: pastedText ? `${Math.max(1, Math.ceil(pastedText.length / 1024))} KB` : '1.2 MB',
-      pagesOrDuration: importMode === 'audio' ? '18 mins' : '16 pages',
-      chunksCount: 24,
-      status: 'indexed',
-      sha256Short: '8f1c2e...a409',
-      updatedAt: 'Just now',
-      tags: ['Imported', storagePref === 'local' ? 'OPFS Local' : 'Hybrid'],
-      excerpt: pastedText.trim() || `Staged local source "${cleanTitle}" ready for citation-grounded synthesis and Socratic tutoring.`,
-      citationAnchor: `${cleanTitle} §1.1`,
-      similarityScore: 0.91,
-    });
-    advanceImportWorkflow('completed');
-    pushToast({
-      title: 'Saved to Local Library',
-      description: `"${cleanTitle}" added to ${subject?.code ?? 'CS-408'}.`,
-      variant: 'success',
-    });
-    navigate(ROUTES.summarize(newId));
+    try {
+      let fileBytes: Uint8Array | undefined;
+      if (importMode === 'file' && selectedFile) {
+        const buf = await selectedFile.arrayBuffer();
+        fileBytes = new Uint8Array(buf);
+      }
+
+      const fileType =
+        importMode === 'paste'
+          ? 'Markdown'
+          : importMode === 'ocr'
+            ? 'OCR Image'
+            : importMode === 'audio'
+              ? 'Audio'
+              : cleanTitle.toLowerCase().endsWith('.md') || cleanTitle.toLowerCase().endsWith('.txt')
+                ? 'Markdown'
+                : 'PDF';
+
+      const result = await ingestDocumentAsync({
+        title: cleanTitle,
+        fileType,
+        rawText: pastedText.trim() || undefined,
+        fileBytes,
+        storagePref,
+      });
+
+      if (!result.ok || !result.sourceId) {
+        advanceImportWorkflow('error');
+        pushToast({
+          title: 'Import failed',
+          description: result.error ?? 'Could not extract or persist document content.',
+          variant: 'error',
+        });
+        return;
+      }
+
+      const subject = subjectsById.get(activeSubjectId);
+      advanceImportWorkflow('completed');
+      pushToast({
+        title: 'Saved & Indexed Locally',
+        description: `"${cleanTitle}" (${result.chunksCount ?? 0} chunks) added to ${subject?.code ?? 'CS-408'}.`,
+        variant: 'success',
+      });
+      navigate(ROUTES.summarize(result.sourceId));
+    } finally {
+      setIsIngesting(false);
+    }
   };
 
   return (

@@ -75,11 +75,12 @@ export function S10TutorPage() {
           citations,
         });
       } else {
+        const fallbackEngine = citations.length > 0 ? 'retrieval-only' : 'unavailable';
         appendTutorMessage({
           id: `msg-${Date.now() + 1}`,
           role: 'tutor',
           timestamp: 'Just now',
-          engine: 'on-device',
+          engine: fallbackEngine,
           latencyMs: res.durationMs,
           content: `Retrieved ${citations.length} grounded local excerpt(s) via BM25. Model synthesis status (${res.status}): ${res.errorMessage ?? 'Unavailable.'}`,
           citations,
@@ -107,17 +108,17 @@ export function S10TutorPage() {
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <ExecutionBadge mode="on-device" label="Source-Grounded Socratic Studio" />
-            <Badge tone="neutral">Cosine Threshold ≥ 0.78</Badge>
+            <ExecutionBadge mode="on-device" label="Source-Grounded AI Tutor" />
+            <Badge tone="neutral">BM25 Lexical Grounding</Badge>
           </div>
           <h1 className="font-display text-xl sm:text-2xl font-bold tracking-tight">
-            Scaled Dot-Product Attention Invariants
+            {activeSources.length > 0 ? activeSources[0].title : 'AI Study Tutor'}
           </h1>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <ExecutionBadge mode="airgap" label="0 B Egress Policy" />
+          <ExecutionBadge mode="airgap" label="Local-First Privacy" />
           <Button variant="secondary" size="sm" onClick={() => navigate('/observability')}>
-            Inspect Arbiter Ledger
+            View AI Activity
           </Button>
         </div>
       </div>

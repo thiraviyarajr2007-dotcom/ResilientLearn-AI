@@ -10,9 +10,13 @@ const STORES = {
   kv: 'kv_store',
 } as const;
 
+let dbPromise: Promise<IDBDatabase> | null = null;
+
 function openDb(): Promise<IDBDatabase> {
-  return new Promise((resolve, reject) => {
+  if (dbPromise) return dbPromise;
+  dbPromise = new Promise((resolve, reject) => {
     if (typeof indexedDB === 'undefined') {
+      dbPromise = null;
       reject(new Error('IndexedDB unavailable in this environment'));
       return;
     }
@@ -33,9 +37,23 @@ function openDb(): Promise<IDBDatabase> {
         db.createObjectStore(STORES.kv, { keyPath: 'key' });
       }
     };
-    req.onsuccess = () => resolve(req.result);
-    req.onerror = () => reject(req.error ?? new Error('Failed to open IndexedDB'));
+    req.onsuccess = () => {
+      const db = req.result;
+      db.onversionchange = () => {
+        db.close();
+        dbPromise = null;
+      };
+      db.onclose = () => {
+        dbPromise = null;
+      };
+      resolve(db);
+    };
+    req.onerror = () => {
+      dbPromise = null;
+      reject(req.error ?? new Error('Failed to open IndexedDB'));
+    };
   });
+  return dbPromise;
 }
 
 export async function idbPut<T>(storeName: keyof typeof STORES, value: T): Promise<void> {
@@ -43,14 +61,8 @@ export async function idbPut<T>(storeName: keyof typeof STORES, value: T): Promi
   return new Promise((resolve, reject) => {
     const tx = db.transaction(STORES[storeName], 'readwrite');
     tx.objectStore(STORES[storeName]).put(value);
-    tx.oncomplete = () => {
-      db.close();
-      resolve();
-    };
-    tx.onerror = () => {
-      db.close();
-      reject(tx.error ?? new Error('IndexedDB put failed'));
-    };
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error ?? new Error('IndexedDB put failed'));
   });
 }
 
@@ -59,14 +71,8 @@ export async function idbGetAll<T>(storeName: keyof typeof STORES): Promise<T[]>
   return new Promise((resolve, reject) => {
     const tx = db.transaction(STORES[storeName], 'readonly');
     const req = tx.objectStore(STORES[storeName]).getAll();
-    req.onsuccess = () => {
-      db.close();
-      resolve((req.result as T[]) ?? []);
-    };
-    req.onerror = () => {
-      db.close();
-      reject(req.error ?? new Error('IndexedDB getAll failed'));
-    };
+    req.onsuccess = () => resolve((req.result as T[]) ?? []);
+    req.onerror = () => reject(req.error ?? new Error('IndexedDB getAll failed'));
   });
 }
 

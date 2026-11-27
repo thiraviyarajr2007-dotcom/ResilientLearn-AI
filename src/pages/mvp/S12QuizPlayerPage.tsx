@@ -29,6 +29,7 @@ export function S12QuizPlayerPage() {
   const { id } = useParams<{ id: string }>();
   const {
     quizState,
+    generatedQuizzes,
     selectQuizAnswer,
     toggleQuizFlag,
     setQuizIndex,
@@ -41,9 +42,9 @@ export function S12QuizPlayerPage() {
   const [showHint, setShowHint] = useState(false);
   const [showScratchpad, setShowScratchpad] = useState(false);
   const [confirmSubmitOpen, setConfirmSubmitOpen] = useState(false);
-  const [deadlineMs] = useState(() => Date.now() + quizState.remainingSeconds * 1000);
+  const deadlineMs = quizState.deadlineAt || Date.now() + quizState.remainingSeconds * 1000;
   const [liveRemaining, setLiveRemaining] = useState(() =>
-    computeRemainingSeconds(Date.now() + quizState.remainingSeconds * 1000)
+    computeRemainingSeconds(deadlineMs)
   );
 
   useEffect(() => {
@@ -54,8 +55,10 @@ export function S12QuizPlayerPage() {
     return () => window.clearInterval(idTimer);
   }, [deadlineMs, quizState.submitted]);
 
-  const isValidQuiz = Boolean(id && VALID_QUIZ_IDS.has(id));
-  const question = INITIAL_QUIZ_QUESTIONS[quizState.currentIndex] ?? INITIAL_QUIZ_QUESTIONS[0];
+  const activeQuiz = id ? generatedQuizzes[id] : undefined;
+  const questions = activeQuiz?.questions ?? INITIAL_QUIZ_QUESTIONS;
+  const isValidQuiz = Boolean(id && (activeQuiz || VALID_QUIZ_IDS.has(id)));
+  const question = questions[quizState.currentIndex] ?? questions[0];
   const selectedOption = quizState.answers[question.id];
   const isFlagged = quizState.flaggedIds.includes(question.id);
   const confidence = quizState.confidenceByQuestion[question.id];
@@ -108,13 +111,13 @@ export function S12QuizPlayerPage() {
       <Card padding="md" className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge tone="primary">Sample Quiz #04</Badge>
+            <Badge tone="primary">{activeQuiz ? 'Adaptive Quiz' : 'Practice Quiz'}</Badge>
             <span className="text-xs font-medium" style={{ color: 'var(--rl-text-secondary)' }}>
-              Transformer Self-Attention & Softmax Invariants
+              {activeQuiz?.title ?? question.topic}
             </span>
           </div>
           <div className="font-mono text-[11px]" style={{ color: 'var(--rl-text-muted)' }}>
-            Question {quizState.currentIndex + 1} of {INITIAL_QUIZ_QUESTIONS.length} • {answeredCount} Answered
+            Question {quizState.currentIndex + 1} of {questions.length} • {answeredCount} Answered
           </div>
         </div>
 
@@ -149,7 +152,7 @@ export function S12QuizPlayerPage() {
           <Card accent="primary" padding="lg" className="space-y-5">
             <div className="flex items-center justify-between flex-wrap gap-2">
               <div className="flex flex-wrap items-center gap-2">
-                <Badge tone="primary">Q0{quizState.currentIndex + 1} / 0{INITIAL_QUIZ_QUESTIONS.length}</Badge>
+                <Badge tone="primary">Q0{quizState.currentIndex + 1} / 0{questions.length}</Badge>
                 <Badge tone="neutral">{question.difficulty}</Badge>
                 <Badge tone="on-device">{question.topic}</Badge>
               </div>
@@ -405,7 +408,7 @@ export function S12QuizPlayerPage() {
         open={confirmSubmitOpen}
         onClose={() => setConfirmSubmitOpen(false)}
         title="Submit Assessment?"
-        subtitle={`${answeredCount} of ${INITIAL_QUIZ_QUESTIONS.length} questions answered`}
+        subtitle={`${answeredCount} of ${questions.length} questions answered`}
         footer={
           <>
             <Button variant="secondary" autoFocus onClick={() => setConfirmSubmitOpen(false)}>
@@ -414,9 +417,9 @@ export function S12QuizPlayerPage() {
             <Button
               variant="primary"
               onClick={() => {
-                submitQuiz();
+                submitQuiz(id);
                 setConfirmSubmitOpen(false);
-                navigate('/quiz/q-04/results');
+                navigate(`/quiz/${id ?? 'q-04'}/results`);
               }}
             >
               Submit & View Report

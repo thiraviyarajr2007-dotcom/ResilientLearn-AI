@@ -1,4 +1,105 @@
-import type { QuizAttempt, QuizQuestion } from '../types/domain';
+import type { QuizAttempt, QuizQuestion, SourceChunk } from '../types/domain';
+
+export interface GeneratedQuizSession {
+  id: string;
+  title: string;
+  subjectId: string;
+  questions: QuizQuestion[];
+  durationSec: number;
+  createdAt: number;
+}
+
+/**
+ * Generates a unique grounded quiz from indexed source chunks (falling back to provided templates
+ * when fewer than `questionCount` source chunks are available).
+ */
+export function generateQuizFromSources(params: {
+  title: string;
+  subjectId: string;
+  difficulty: QuizQuestion['difficulty'];
+  questionCount: number;
+  durationSec: number;
+  chunks: readonly SourceChunk[];
+  fallbackQuestions: readonly QuizQuestion[];
+  nowMs?: number;
+}): GeneratedQuizSession {
+  const {
+    title,
+    subjectId,
+    difficulty,
+    questionCount,
+    durationSec,
+    chunks,
+    fallbackQuestions,
+    nowMs = Date.now(),
+  } = params;
+
+  const targetCount = Math.max(1, Math.min(20, questionCount));
+  const id = `quiz-${nowMs}-${Math.random().toString(36).slice(2, 6)}`;
+  const generated: QuizQuestion[] = [];
+
+  for (let i = 0; i < Math.min(targetCount, chunks.length); i++) {
+    const chunk = chunks[i];
+    const distractorA = chunks[(i + 1) % Math.max(1, chunks.length)];
+    const distractorB = chunks[(i + 2) % Math.max(1, chunks.length)];
+    const snippet = chunk.text.slice(0, 140).trim();
+    const otherSnippetA =
+      distractorA && distractorA.id !== chunk.id
+        ? distractorA.text.slice(0, 100).trim()
+        : 'Unverified external approximation without source grounding.';
+    const otherSnippetB =
+      distractorB && distractorB.id !== chunk.id
+        ? distractorB.text.slice(0, 100).trim()
+        : 'Constant-time O(1) lookup independent of input structure.';
+
+    generated.push({
+      id: `${id}-q${i + 1}`,
+      index: i + 1,
+      topic: chunk.sourceTitle,
+      difficulty,
+      sourceCitation: {
+        id: chunk.id,
+        sourceTitle: chunk.sourceTitle,
+        anchor: `p.${chunk.page} [${chunk.startOffset}..${chunk.endOffset}]`,
+        similarity: 1,
+        excerpt: chunk.text,
+        sha256: chunk.sourceId,
+        tokenWindow: `${chunk.tokenCount} tokens`,
+      },
+      prompt: `Based on "${chunk.sourceTitle}" (p.${chunk.page}), which statement accurately reflects the indexed passage?`,
+      options: [
+        { id: 'a', label: 'A', text: snippet },
+        { id: 'b', label: 'B', text: otherSnippetA },
+        { id: 'c', label: 'C', text: otherSnippetB },
+        { id: 'd', label: 'D', text: 'None of the indexed source passages support this concept.' },
+      ],
+      correctOptionId: 'a',
+      hint: `Review page ${chunk.page} of ${chunk.sourceTitle}.`,
+      explanation: `Directly grounded in ${chunk.sourceTitle} (page ${chunk.page}, offset ${chunk.startOffset}..${chunk.endOffset}).`,
+    });
+  }
+
+  // Fill remaining slots from fallbackQuestions if needed
+  let fbIdx = 0;
+  while (generated.length < targetCount && fbIdx < fallbackQuestions.length) {
+    const fb = fallbackQuestions[fbIdx++];
+    generated.push({
+      ...fb,
+      id: `${id}-q${generated.length + 1}`,
+      index: generated.length + 1,
+      difficulty,
+    });
+  }
+
+  return {
+    id,
+    title: title.trim() || 'Grounded Knowledge Assessment',
+    subjectId,
+    questions: generated,
+    durationSec: Math.max(60, durationSec),
+    createdAt: nowMs,
+  };
+}
 
 /**
  * Computes remaining seconds from a fixed wall-clock deadline timestamp.

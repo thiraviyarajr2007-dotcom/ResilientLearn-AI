@@ -69,6 +69,91 @@ export function extractTextFromPdfBytes(bytes: Uint8Array): { text: string; page
 }
 
 /**
+ * Extracts per-page text using PDF.js worker in browser environments.
+ * Falls back gracefully to uncompressed literal extraction when PDF.js worker/DOMMatrix is unavailable.
+ */
+export async function extractPdfPages(bytes: Uint8Array): Promise<string[]> {
+  if (typeof window !== 'undefined' && typeof Worker !== 'undefined') {
+    try {
+      const pdfjs = await import('pdfjs-dist');
+      const workerUrl = (await import('pdfjs-dist/build/pdf.worker.min.mjs?url')).default;
+      pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
+
+      const loadingTask = pdfjs.getDocument({ data: bytes.slice() });
+      const pdf = await loadingTask.promise;
+      const pages: string[] = [];
+      for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+        const page = await pdf.getPage(pageNum);
+        const content = await page.getTextContent();
+        const pageText = content.items
+          .map((item) => ('str' in item ? item.str : ''))
+          .join(' ');
+        pages.push(normalizeDocumentText(pageText));
+      }
+      if (pages.some((p) => p.length > 0)) {
+        return pages;
+      }
+    } catch {
+      // Fallback to lightweight uncompressed stream extractor below
+    }
+  }
+
+  const fallback = extractTextFromPdfBytes(bytes);
+  return fallback.text ? [fallback.text] : [];
+}
+
+/**
+ * Splits per-page extracted text into bounded, overlapping SourceChunks with TRUE page numbers.
+ */
+export function chunkPages(
+  pages: readonly string[],
+  meta: { sourceId: string; sourceTitle: string },
+  options?: { maxChars?: number; overlapChars?: number }
+): SourceChunk[] {
+  const maxChars = Math.max(120, options?.maxChars ?? 600);
+  const overlapChars = Math.min(Math.floor(maxChars / 2), options?.overlapChars ?? 100);
+  const chunks: SourceChunk[] = [];
+  let globalOffset = 0;
+  let index = 0;
+
+  for (let pIdx = 0; pIdx < pages.length; pIdx++) {
+    const clean = normalizeDocumentText(pages[pIdx]);
+    if (!clean) continue;
+    const pageNum = pIdx + 1;
+    let start = 0;
+
+    while (start < clean.length) {
+      let end = Math.min(clean.length, start + maxChars);
+      if (end < clean.length) {
+        const lastSpace = clean.lastIndexOf(' ', end);
+        if (lastSpace > start + Math.floor(maxChars * 0.5)) {
+          end = lastSpace;
+        }
+      }
+      const slice = clean.slice(start, end).trim();
+      if (slice.length > 0) {
+        chunks.push({
+          id: `${meta.sourceId}::chunk-${index}`,
+          sourceId: meta.sourceId,
+          sourceTitle: meta.sourceTitle,
+          page: pageNum,
+          startOffset: globalOffset + start,
+          endOffset: globalOffset + end,
+          text: slice,
+          tokenCount: slice.split(/\s+/).length,
+        });
+        index++;
+      }
+      if (end >= clean.length) break;
+      start = Math.max(start + 1, end - overlapChars);
+    }
+    globalOffset += clean.length + 1;
+  }
+
+  return chunks;
+}
+
+/**
  * Splits normalized text into bounded, overlapping SourceChunks with page and character offsets.
  * Time complexity: O(L) where L is document length.
  */
@@ -162,18 +247,50 @@ export async function ingestSourceInput(params: {
       };
     }
     if (params.fileType === 'PDF') {
-      const pdfRes = extractTextFromPdfBytes(params.fileBytes);
-      extractedText = pdfRes.text;
-      pageCount = pdfRes.pageCount;
+      const pdfPages = await extractPdfPages(params.fileBytes);
+      extractedText = pdfPages.join('\n\n');
+      pageCount = Math.max(1, pdfPages.length);
       if (!extractedText) {
         return {
           ok: false,
           duplicate: false,
           chunks: [],
           error:
-            'No uncompressed text stream found in PDF (scanned or FlateDecode-only PDF). Paste text or Markdown for deterministic local indexing.',
+            'No readable text layer found in PDF (scanned or image-only PDF). Paste text or Markdown for deterministic local indexing.',
         };
       }
+      const sha256Pdf = await computeContentHash(extractedText);
+      if (params.existingHashes.has(sha256Pdf)) {
+        return {
+          ok: false,
+          duplicate: true,
+          chunks: [],
+          error: `Duplicate document detected (SHA-256 ${sha256Pdf.slice(0, 12)}...).`,
+        };
+      }
+      const nowPdf = Date.now();
+      const sourceIdPdf = `src-${sha256Pdf.slice(0, 12)}`;
+      const pdfChunks = chunkPages(pdfPages, {
+        sourceId: sourceIdPdf,
+        sourceTitle: cleanTitle,
+      });
+      return {
+        ok: true,
+        duplicate: false,
+        document: {
+          id: sourceIdPdf,
+          userId: params.userId,
+          subjectId: params.subjectId,
+          title: cleanTitle,
+          fileType: params.fileType,
+          sha256: sha256Pdf,
+          byteLength,
+          pageCount,
+          createdAt: nowPdf,
+          updatedAt: nowPdf,
+        },
+        chunks: pdfChunks,
+      };
     } else {
       extractedText = normalizeDocumentText(new TextDecoder().decode(params.fileBytes));
     }

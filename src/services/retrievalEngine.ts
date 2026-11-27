@@ -6,14 +6,36 @@ const STOP_WORDS = new Set([
   'this', 'that', 'these', 'those', 'it', 'its', 'as', 'if', 'into', 'when',
 ]);
 
+const wordSegmenter =
+  typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function'
+    ? new Intl.Segmenter(undefined, { granularity: 'word' })
+    : null;
+
 /**
- * Normalizes text into lowercase alphanumeric tokens, filtering stopwords.
+ * Normalizes text into Unicode-aware lowercase tokens (supports English, Tamil, Japanese,
+ * mixed-language, and technical identifiers), filtering English stopwords and single-char noise.
  * Time complexity: O(L) where L is string length.
  */
 export function tokenize(text: string): string[] {
-  const raw = text.toLowerCase().match(/[a-z0-9_]+/g);
-  if (!raw) return [];
+  const normalized = text.normalize('NFC').toLowerCase();
   const out: string[] = [];
+
+  if (wordSegmenter) {
+    for (const seg of wordSegmenter.segment(normalized)) {
+      if (!seg.isWordLike) continue;
+      const tok = seg.segment;
+      if (tok.length > 1 && !STOP_WORDS.has(tok)) {
+        out.push(tok);
+      } else if (/^[\p{L}\p{N}]$/u.test(tok) && tok.charCodeAt(0) > 127) {
+        // Preserve single non-ASCII characters (e.g. CJK kanji/kana)
+        out.push(tok);
+      }
+    }
+    return out;
+  }
+
+  const raw = normalized.match(/[\p{L}\p{M}\p{N}_]+/gu);
+  if (!raw) return [];
   for (const tok of raw) {
     if (tok.length > 1 && !STOP_WORDS.has(tok)) {
       out.push(tok);
@@ -23,10 +45,10 @@ export function tokenize(text: string): string[] {
 }
 
 /**
- * Bounded Min-Heap for Top-K selection.
+ * Bounded Min-Heap for Top-K selection with deterministic tie-breaking.
  * Time complexity: O(N log k) vs O(N log N) full sort.
  */
-class MinHeap<T> {
+class MinHeap<T extends { id: string }> {
   private readonly data: { score: number; item: T }[] = [];
 
   get size(): number {
@@ -48,7 +70,10 @@ class MinHeap<T> {
   }
 
   toSortedDesc(): { score: number; item: T }[] {
-    return [...this.data].sort((a, b) => b.score - a.score);
+    return [...this.data].sort((a, b) => {
+      if (b.score !== a.score) return b.score - a.score;
+      return a.item.id.localeCompare(b.item.id);
+    });
   }
 
   private bubbleUp(idx: number): void {
@@ -76,13 +101,15 @@ class MinHeap<T> {
 }
 
 /**
- * Lexical BM25 Inverted Index for source-grounded retrieval.
- * Supports incremental chunk additions/removals and source-filtered top-k queries.
+ * Lexical BM25 Inverted Index for source-grounded multilingual retrieval.
+ * Uses reverse indexes (`sourceToChunks`, `chunkToTerms`) for O(T) chunk deletion.
  */
 export class BM25RetrievalEngine {
   private readonly chunks = new Map<string, SourceChunk>();
   private readonly invertedIndex = new Map<string, Map<string, number>>();
   private readonly docLengths = new Map<string, number>();
+  private readonly sourceToChunks = new Map<string, Set<string>>();
+  private readonly chunkToTerms = new Map<string, Set<string>>();
   private totalDocLength = 0;
 
   private readonly k1 = 1.5;
@@ -98,7 +125,18 @@ export class BM25RetrievalEngine {
       this.docLengths.set(chunk.id, tokens.length);
       this.totalDocLength += tokens.length;
 
+      let sourceSet = this.sourceToChunks.get(chunk.sourceId);
+      if (!sourceSet) {
+        sourceSet = new Set<string>();
+        this.sourceToChunks.set(chunk.sourceId, sourceSet);
+      }
+      sourceSet.add(chunk.id);
+
+      const termSet = new Set<string>();
+      this.chunkToTerms.set(chunk.id, termSet);
+
       for (const tok of tokens) {
+        termSet.add(tok);
         let postings = this.invertedIndex.get(tok);
         if (!postings) {
           postings = new Map<string, number>();
@@ -109,18 +147,21 @@ export class BM25RetrievalEngine {
     }
   }
 
+  /**
+   * Removes all chunks belonging to `sourceId` in O(C_source * T_avg) using reverse indexes.
+   */
   removeSource(sourceId: string): void {
-    const toRemove: string[] = [];
-    for (const [chunkId, chunk] of this.chunks.entries()) {
-      if (chunk.sourceId === sourceId) {
-        toRemove.push(chunkId);
-      }
-    }
-    for (const chunkId of toRemove) {
+    const chunkIds = this.sourceToChunks.get(sourceId);
+    if (!chunkIds) return;
+    for (const chunkId of [...chunkIds]) {
       this.removeChunk(chunkId);
     }
+    this.sourceToChunks.delete(sourceId);
   }
 
+  /**
+   * O(T) chunk deletion visiting only terms present in the deleted chunk.
+   */
   private removeChunk(chunkId: string): void {
     const existing = this.chunks.get(chunkId);
     if (!existing) return;
@@ -128,21 +169,26 @@ export class BM25RetrievalEngine {
     this.totalDocLength = Math.max(0, this.totalDocLength - len);
     this.docLengths.delete(chunkId);
     this.chunks.delete(chunkId);
+    this.sourceToChunks.get(existing.sourceId)?.delete(chunkId);
 
-    for (const [term, postings] of this.invertedIndex.entries()) {
-      if (postings.delete(chunkId) && postings.size === 0) {
-        this.invertedIndex.delete(term);
+    const terms = this.chunkToTerms.get(chunkId);
+    if (terms) {
+      for (const term of terms) {
+        const postings = this.invertedIndex.get(term);
+        if (postings && postings.delete(chunkId) && postings.size === 0) {
+          this.invertedIndex.delete(term);
+        }
       }
+      this.chunkToTerms.delete(chunkId);
     }
   }
 
   /**
    * Executes BM25 top-k retrieval with optional sourceId Set filter.
-   * Time complexity: O(Q * P + M log k) where Q = query terms, P = avg postings, M = matched chunks.
    */
   search(query: string, options?: { topK?: number; sourceIds?: ReadonlySet<string> }): Citation[] {
     if (options?.sourceIds && options.sourceIds.size === 0) return [];
-    const topK = Math.max(1, options?.topK ?? 5);
+    const topK = Math.min(50, Math.max(1, options?.topK ?? 5));
     const terms = tokenize(query);
     if (terms.length === 0 || this.chunks.size === 0) return [];
 
