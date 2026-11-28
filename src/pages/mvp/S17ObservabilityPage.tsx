@@ -19,33 +19,45 @@ import { PageHeader } from '../../components/ui/PageHeader';
 import DecryptedText from '../../components/animations/DecryptedText';
 import { useAppState } from '../../context/AppStateContext';
 import { TELEMETRY_LEDGER } from '../../data/mockData';
+import { getConfiguredAiModel } from '../../services/firebaseClient';
 
 export function S17ObservabilityPage() {
   const { zeroEgressActive, executionEvents, pushToast } = useAppState();
   const [filter, setFilter] = useState<'all' | 'on-device' | 'cloud' | 'failed'>('all');
+  const [showSample, setShowSample] = useState(false);
+  const configuredModel = getConfiguredAiModel().modelId;
 
   const combinedRows = useMemo(() => {
     const liveRows = executionEvents.map((e) => ({
       id: e.id,
       timestamp: new Date(e.timestamp).toLocaleTimeString(),
       operation: `Live ${e.task}`,
-      contextDetail: `Mode: ${e.requestedMode}`,
+      contextDetail: `Mode: ${e.requestedMode} • Status: ${e.success ? 'ok' : 'blocked/error'}`,
       policy: (e.requestedMode === 'local-only'
         ? 'Local Only'
         : e.requestedMode === 'cloud'
           ? 'Cloud Opt-In'
           : 'Auto-Adaptive') as 'Local Only' | 'Auto-Adaptive' | 'Cloud Opt-In',
       substrate: (e.verifiedLocation === 'cloud' ? 'cloud' : 'on-device') as 'on-device' | 'cloud',
-      model: e.modelId,
-      latencyLabel: e.durationMs !== null ? `${e.durationMs}ms` : 'unknown',
-      egressLabel: e.verifiedLocation === 'cloud' ? 'Cloud API' : '0 B',
+      model: e.modelId || 'Unknown',
+      latencyLabel: e.durationMs !== null ? `${e.durationMs}ms` : 'Not Measured',
+      egressLabel: e.verifiedLocation === 'cloud' ? 'Authorized Cloud' : e.verifiedLocation === 'none' ? 'Blocked / Local' : '0 B',
       fallbackReason: e.fallbackReason,
+      success: e.success,
     }));
-    return [...liveRows, ...TELEMETRY_LEDGER];
-  }, [executionEvents]);
+    if (!showSample) return liveRows;
+    return [...liveRows, ...TELEMETRY_LEDGER.map((r) => ({ ...r, success: true }))];
+  }, [executionEvents, showSample]);
+
+  const totalLive = executionEvents.length;
+  const onDeviceLive = executionEvents.filter((e) => e.verifiedLocation === 'on-device').length;
+  const cloudLive = executionEvents.filter((e) => e.verifiedLocation === 'cloud').length;
+  const blockedLive = executionEvents.filter((e) => !e.success || e.verifiedLocation === 'none').length;
+  const onDevicePct = totalLive > 0 ? `${Math.round((onDeviceLive / totalLive) * 100)}%` : 'Not Measured';
+  const cloudPct = totalLive > 0 ? `${Math.round((cloudLive / totalLive) * 100)}%` : '0%';
 
   const filteredRows = useMemo(() => {
-    if (filter === 'failed') return [];
+    if (filter === 'failed') return combinedRows.filter((r) => !r.success);
     if (filter === 'all') return combinedRows;
     return combinedRows.filter((r) => r.substrate === filter);
   }, [filter, combinedRows]);
@@ -70,14 +82,21 @@ export function S17ObservabilityPage() {
         badges={
           <>
             <ExecutionBadge mode={zeroEgressActive ? 'airgap' : 'on-device'} />
-            <Badge tone="neutral">Arbiter Ledger</Badge>
+            <Badge tone="neutral">AI Activity Ledger</Badge>
             <Badge tone="cloud">
-              Model: <DecryptedText text="gemini-2.5-flash" animateOn="view" />
+              Model: <DecryptedText text={configuredModel} animateOn="view" />
             </Badge>
           </>
         }
         actions={
           <>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setShowSample((s) => !s)}
+            >
+              {showSample ? 'Hide Sample Rows' : 'Show Sample Reference'}
+            </Button>
             <Button
               variant="secondary"
               size="sm"
@@ -107,27 +126,27 @@ export function S17ObservabilityPage() {
           icon={<Lock className="w-4 h-4" aria-hidden="true" />}
         />
         <MetricCard
-          label="Sample On-Device Share"
-          value="90.5%"
-          delta="38 / 42"
+          label="On-Device Share"
+          value={onDevicePct}
+          delta={`${onDeviceLive} / ${totalLive}`}
           deltaTone="on-device"
-          footnote="Illustrative sample distribution"
+          footnote="Measured session inference events"
           icon={<Cpu className="w-4 h-4" aria-hidden="true" />}
         />
         <MetricCard
-          label="Sample Cloud Opt-In"
-          value="9.5%"
-          delta="4 / 42"
+          label="Cloud Requests"
+          value={cloudPct}
+          delta={`${cloudLive} / ${totalLive}`}
           deltaTone="cloud"
-          footnote="Explicitly approved synthesis"
+          footnote="Explicitly consented synthesis"
           icon={<CloudLightning className="w-4 h-4" aria-hidden="true" />}
         />
         <MetricCard
-          label="Outbound Leaks"
-          value="0 Bytes"
-          delta="Verified"
-          deltaTone="on-device"
-          footnote="Under Zero-Egress lock"
+          label="Blocked / Errors"
+          value={String(blockedLive)}
+          delta={blockedLive === 0 ? 'None' : 'Enforced'}
+          deltaTone={blockedLive === 0 ? 'on-device' : 'warning'}
+          footnote="Policy blocks or failed calls"
           icon={<ShieldCheck className="w-4 h-4" aria-hidden="true" />}
         />
       </div>

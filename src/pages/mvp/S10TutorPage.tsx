@@ -3,18 +3,22 @@ import { useNavigate } from 'react-router-dom';
 import {
   BookOpen,
   CheckSquare,
+  Copy,
   FileText,
   Lock,
+  RotateCcw,
   Send,
   ShieldCheck,
   Sparkles,
   Square,
+  XCircle,
 } from 'lucide-react';
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { ExecutionBadge } from '../../components/ui/ExecutionBadge';
 import { LaTeXBlock } from '../../components/ui/LaTeXBlock';
+import { RichAIContent } from '../../components/ui/RichAIContent';
 import { SourceCitationChip } from '../../components/ui/SourceCitationChip';
 import { useAppState } from '../../context/AppStateContext';
 
@@ -26,6 +30,8 @@ export function S10TutorPage() {
     toggleSourceSelection,
     tutorMessages,
     appendTutorMessage,
+    resetTutorConversation,
+    abortActiveInference,
     runGroundedInference,
     zeroEgressActive,
     cloudConsentGranted,
@@ -207,7 +213,7 @@ export function S10TutorPage() {
               Local BM25 Grounding
             </div>
             <p style={{ color: 'var(--rl-text-secondary)' }}>
-              Passages are retrieved locally via BM25 lexical scoring. Cloud AI only receives your prompt and up to 4 retrieved excerpts when explicit consent is granted.
+              Passages are retrieved locally via BM25 lexical scoring. Cloud AI only receives your prompt, up to 6 recent conversation turns, and up to 4 retrieved excerpts when explicit consent is granted.
             </p>
           </div>
         </Card>
@@ -218,7 +224,20 @@ export function S10TutorPage() {
             <div className="text-xs font-medium" style={{ color: 'var(--rl-text-secondary)' }}>
               Socratic guidance active: direct answers deferred for guided derivation.
             </div>
-            <Badge tone="on-device">Guided Loop</Badge>
+            <div className="flex items-center gap-2">
+              <Button
+                variant="ghost"
+                size="sm"
+                iconLeft={<RotateCcw className="w-3 h-3" aria-hidden="true" />}
+                onClick={() => {
+                  resetTutorConversation();
+                  pushToast({ title: 'Started a fresh conversation', variant: 'info' });
+                }}
+              >
+                New Chat
+              </Button>
+              <Badge tone="on-device">Guided Loop</Badge>
+            </div>
           </div>
 
           <div className="space-y-4">
@@ -250,32 +269,48 @@ export function S10TutorPage() {
                   <div className="flex items-center justify-between gap-2 flex-wrap">
                     <span className="inline-flex items-center gap-1.5 text-xs font-semibold" style={{ color: 'var(--rl-on-device-fg)' }}>
                       <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-                      Grounded Socratic Tutor
+                      {msg.citations && msg.citations.length > 0 ? 'Source-Grounded Tutor' : 'AI Study Tutor'}
                     </span>
-                    <Badge tone={msg.engine === 'cloud' ? 'cloud' : msg.engine === 'on-device' ? 'on-device' : 'neutral'}>
-                      {msg.id.startsWith('msg-demo')
-                        ? 'Sample Reference Turn'
-                        : msg.engine === 'cloud'
-                          ? 'Cloud AI'
-                          : msg.engine === 'on-device'
-                            ? 'On-Device AI'
-                            : msg.engine === 'retrieval-only'
-                              ? 'Retrieval-Only'
-                              : 'Policy / Error'}
-                    </Badge>
+                    <div className="flex items-center gap-1.5">
+                      <Badge tone={msg.engine === 'cloud' ? 'cloud' : msg.engine === 'on-device' ? 'on-device' : 'neutral'}>
+                        {msg.id.startsWith('msg-demo')
+                          ? 'Sample Reference Turn'
+                          : msg.engine === 'cloud'
+                            ? 'Cloud AI'
+                            : msg.engine === 'on-device'
+                              ? 'On-Device AI'
+                              : msg.engine === 'retrieval-only'
+                                ? 'Retrieval-Only'
+                                : 'Policy / Error'}
+                      </Badge>
+                      <button
+                        type="button"
+                        aria-label="Copy tutor response"
+                        onClick={() => {
+                          void navigator.clipboard?.writeText(msg.content);
+                          pushToast({ title: 'Response copied', variant: 'info' });
+                        }}
+                        className="p-1 rounded-[6px] hover:opacity-80 cursor-pointer"
+                        style={{ color: 'var(--rl-text-muted)' }}
+                      >
+                        <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                      </button>
+                    </div>
                   </div>
 
-                  <p className="text-xs sm:text-[13px] leading-relaxed" style={{ color: 'var(--rl-text-primary)' }}>
-                    {msg.content}
-                  </p>
+                  <RichAIContent content={msg.content} />
 
                   {msg.formula && <LaTeXBlock math={msg.formula} />}
 
-                  {msg.citations && msg.citations.length > 0 && (
+                  {msg.citations && msg.citations.length > 0 ? (
                     <div className="flex flex-wrap gap-2">
                       {msg.citations.map((c) => (
                         <SourceCitationChip key={c.id} citation={c} />
                       ))}
+                    </div>
+                  ) : (
+                    <div className="text-[11px]" style={{ color: 'var(--rl-text-muted)' }}>
+                      No local citations matched for this turn.
                     </div>
                   )}
 
@@ -358,17 +393,31 @@ export function S10TutorPage() {
               className="w-full p-3 rounded-[10px] text-xs sm:text-sm"
             />
             <div className="flex items-center justify-between gap-2 flex-wrap">
-              <span className="font-mono text-[10px]" style={{ color: 'var(--rl-text-muted)' }}>
-                Local BM25 grounding • Firebase Hybrid AI
+              <span role="status" className="font-mono text-[10px]" style={{ color: 'var(--rl-text-muted)' }}>
+                {isGenerating ? 'Generating response...' : 'Local BM25 grounding • Firebase Hybrid AI'}
               </span>
-              <Button
-                type="submit"
-                variant="primary"
-                size="sm"
-                iconRight={<Send className="w-3.5 h-3.5" aria-hidden="true" />}
-              >
-                Ask Socratic AI
-              </Button>
+              <div className="flex items-center gap-2">
+                {isGenerating && (
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="sm"
+                    iconLeft={<XCircle className="w-3.5 h-3.5" aria-hidden="true" />}
+                    onClick={abortActiveInference}
+                  >
+                    Cancel
+                  </Button>
+                )}
+                <Button
+                  type="submit"
+                  variant="primary"
+                  size="sm"
+                  loading={isGenerating}
+                  iconRight={<Send className="w-3.5 h-3.5" aria-hidden="true" />}
+                >
+                  Ask Socratic AI
+                </Button>
+              </div>
             </div>
           </form>
         </Card>

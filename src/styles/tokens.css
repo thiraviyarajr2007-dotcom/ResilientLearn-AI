@@ -8,9 +8,9 @@
   color-scheme: light dark;
 
   /* Typography Families (Self-hosted via @fontsource) */
-  --rl-font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --rl-font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --rl-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --rl-font-display: 'Plus Jakarta Sans', 'Noto Sans Tamil', system-ui, -apple-system, sans-serif;
+  --rl-font-sans: 'Inter', 'Noto Sans Tamil', system-ui, -apple-system, sans-serif;
+  --rl-font-mono: 'JetBrains Mono', 'Noto Sans Tamil', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* ROUND_EIGHT Geometry */
   --rl-radius-xs: 0.25rem;  /* 4px */

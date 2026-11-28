@@ -26,7 +26,7 @@ import { ROUTES, VALID_QUIZ_IDS } from '../../routes/registry';
 export function S13AssessmentResultsPage() {
   const navigate = useNavigate();
   const { id } = useParams<{ id: string }>();
-  const { quizState, generatedQuizzes, resetQuiz, reducedMotion, pushToast } = useAppState();
+  const { quizState, generatedQuizzes, retakeQuiz, reducedMotion, pushToast } = useAppState();
   const [filter, setFilter] = useState<'all' | 'incorrect' | 'flagged' | 'correct'>('all');
   const [previewEmpty, setPreviewEmpty] = useState(false);
 
@@ -141,8 +141,8 @@ export function S13AssessmentResultsPage() {
             size="sm"
             iconLeft={<RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />}
             onClick={() => {
-              resetQuiz();
-              navigate('/quiz/q-04');
+              const newQuizId = retakeQuiz(id ?? 'q-04');
+              navigate(`/quiz/${newQuizId}`);
             }}
           >
             Retake Quiz

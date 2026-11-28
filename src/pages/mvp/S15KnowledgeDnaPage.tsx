@@ -80,10 +80,17 @@ const EDGES: [string, string][] = [
 
 export function S15KnowledgeDnaPage() {
   const navigate = useNavigate();
-  const { reducedMotion } = useAppState();
+  const { reducedMotion, quizAttempts, flashcardState, sources } = useAppState();
   const [view, setView] = useState<'topology' | 'list'>('topology');
   const [selectedId, setSelectedId] = useState<string>('n-softmax');
   const [zoom, setZoom] = useState(1);
+
+  const reviewedCards = Object.keys(flashcardState.ratings).length;
+  const answeredAttempts = quizAttempts.filter((a) => Object.keys(a.answers).length > 0);
+  const avgEvidenceScore =
+    answeredAttempts.length > 0
+      ? Math.round(answeredAttempts.reduce((acc, a) => acc + a.scorePercent, 0) / answeredAttempts.length)
+      : null;
 
   const selected: KnowledgeNode =
     KNOWLEDGE_NODES.find((n) => n.id === selectedId) ?? KNOWLEDGE_NODES[1];
@@ -145,6 +152,25 @@ export function S15KnowledgeDnaPage() {
           </div>
         </div>
       </div>
+
+      {/* Live Learner Evidence Strip (GW-007) */}
+      <Card padding="md" className="flex flex-wrap items-center justify-between gap-4">
+        <div className="space-y-0.5">
+          <div className="font-mono text-[10px] uppercase font-bold" style={{ color: 'var(--rl-on-device-fg)' }}>
+            Verified Learner Evidence (Separated from Sample Topology)
+          </div>
+          <div className="text-xs sm:text-sm font-semibold">
+            {avgEvidenceScore !== null
+              ? `Measured Quiz Mastery: ${avgEvidenceScore}% across ${answeredAttempts.length} answered attempt(s)`
+              : 'No answered quiz evidence recorded yet (0% mastery gain from blank attempts)'}
+          </div>
+        </div>
+        <div className="flex flex-wrap gap-2 text-xs font-mono">
+          <Badge tone="primary">{sources.length} Sources</Badge>
+          <Badge tone="on-device">{reviewedCards} Flashcards Reviewed</Badge>
+          <Badge tone="neutral">{quizAttempts.length} Quiz Attempts</Badge>
+        </div>
+      </Card>
 
       {/* 5-State Mastery Legend */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">

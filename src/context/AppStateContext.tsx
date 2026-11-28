@@ -21,7 +21,9 @@ import {
   CURRENT_PERSISTENCE_SCHEMA_VERSION,
   loadPersistedState,
   savePersistedState,
+  type PersistedCardSchedule,
   type PersistedSourceSummary,
+  type PersistedSubjectModule,
 } from '../storage/persistence';
 import {
   indexById,
@@ -113,11 +115,16 @@ interface AppStateContextValue {
   setMathEngine: (engine: MathEngine) => void;
   activeSubjectId: string;
   setActiveSubjectId: (id: string) => void;
+  subjects: SubjectRecord[];
   subjectsById: Map<string, SubjectRecord>;
+  createSubject: (input: { code: string; title: string; description?: string }) => SubjectRecord;
+  modulesBySubject: Record<string, PersistedSubjectModule[]>;
+  addSubjectModule: (subjectId: string, title: string) => PersistedSubjectModule;
   selectedSourceIds: string[];
   toggleSourceSelection: (id: string) => void;
   sources: LibrarySource[];
   sourcesById: Map<string, LibrarySource>;
+  searchLibraryContent: (query: string) => Map<string, string>;
   getSourceChunks: (sourceId: string) => SourceChunk[];
   sourceSummaries: Record<string, PersistedSourceSummary>;
   regenerateSourceSummary: (sourceId: string) => Promise<{ ok: boolean; mode: 'ai' | 'extractive'; message: string }>;
@@ -141,6 +148,7 @@ interface AppStateContextValue {
   setActiveLibrarySourceId: (id: string) => void;
   tutorMessages: TutorMessage[];
   appendTutorMessage: (msg: TutorMessage) => void;
+  resetTutorConversation: () => void;
   quizWorkflowStatus: QuizWorkflowStatus;
   advanceQuizWorkflow: (next: QuizWorkflowStatus) => void;
   importWorkflowStatus: ImportWorkflowStatus;
@@ -153,8 +161,12 @@ interface AppStateContextValue {
   setQuizScratchpad: (questionId: string, text: string) => void;
   submitQuiz: (quizId?: string) => void;
   resetQuiz: () => void;
+  retakeQuiz: (quizId: string) => string;
   flashcardState: FlashcardSessionState;
   flashcards: FlashcardItem[];
+  flashcardSchedule: Record<string, PersistedCardSchedule>;
+  addManualFlashcard: (input: { topic: string; question: string; answer: string; hint?: string; citation?: string }) => void;
+  deleteFlashcard: (cardId: string) => void;
   synthesizeFlashcardsFromSources: (sourceIds: string[]) => Promise<{ ok: boolean; count: number; mode: 'ai' | 'extractive'; message: string }>;
   flipFlashcard: () => void;
   rateFlashcard: (cardId: string, rating: 1 | 2 | 3 | 4) => void;
@@ -281,10 +293,13 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         setZeroEgressActive(nextZeroEgress);
         setExecutionMode(nextMode);
         setCloudConsentGranted(nextConsent);
+        setUserSubjects(nextPersisted.userSubjects ?? []);
+        setModulesBySubject(nextPersisted.modulesBySubject ?? {});
         setUserSources(nextPersisted.userSources ?? []);
         setUserChunksBySource(nextPersisted.userChunksBySource ?? {});
         setSourceSummaries(nextPersisted.sourceSummaries ?? {});
         setQuizAttempts(nextPersisted.quizAttempts ?? []);
+        setFlashcardSchedule(nextPersisted.flashcardSchedule ?? {});
         setTutorMessages(
           nextPersisted.tutorMessages && nextPersisted.tutorMessages.length > 0
             ? nextPersisted.tutorMessages
@@ -335,6 +350,14 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     setExecutionEvents([]);
   }, [aiService, currentUser.uid]);
 
+  const [userSubjects, setUserSubjects] = useState<SubjectRecord[]>(initial.userSubjects ?? []);
+  const [modulesBySubject, setModulesBySubject] = useState<Record<string, PersistedSubjectModule[]>>(
+    initial.modulesBySubject ?? {}
+  );
+  const subjects = useMemo(() => {
+    const userIds = new Set(userSubjects.map((s) => s.id));
+    return [...userSubjects, ...SUBJECTS_DATA.filter((s) => !userIds.has(s.id))];
+  }, [userSubjects]);
   const [userSources, setUserSources] = useState<LibrarySource[]>(initial.userSources ?? []);
   const [userChunksBySource, setUserChunksBySource] = useState<Record<string, SourceChunk[]>>(
     initial.userChunksBySource ?? {}
@@ -344,6 +367,9 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   );
   const [flashcards, setFlashcards] = useState<FlashcardItem[]>(
     initial.flashcards && initial.flashcards.length > 0 ? initial.flashcards : INITIAL_FLASHCARDS
+  );
+  const [flashcardSchedule, setFlashcardSchedule] = useState<Record<string, PersistedCardSchedule>>(
+    initial.flashcardSchedule ?? {}
   );
   const sources = useMemo(() => {
     const userIds = new Set(userSources.map((s) => s.id));
@@ -405,7 +431,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   const [notifications, setNotifications] = useState<NotificationItem[]>(INITIAL_NOTIFICATIONS);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
 
-  const subjectsById = useMemo(() => indexById(SUBJECTS_DATA), []);
+  const subjectsById = useMemo(() => indexById(subjects), [subjects]);
   const sourcesById = useMemo(() => indexById(sources), [sources]);
 
   useEffect(() => {
@@ -460,11 +486,14 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         reducedMotion,
         highContrast,
         mathEngine,
+        userSubjects,
+        modulesBySubject,
         userSources,
         userChunksBySource,
         sourceSummaries,
         tutorMessages: tutorMessages.slice(-40),
         flashcards,
+        flashcardSchedule,
         quizAttempts: quizAttempts.slice(0, 50),
         activeQuizId: quizState.activeQuizId,
         quizStartedAt: quizState.startedAt,
@@ -491,11 +520,14 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     reducedMotion,
     highContrast,
     mathEngine,
+    userSubjects,
+    modulesBySubject,
     userSources,
     userChunksBySource,
     sourceSummaries,
     tutorMessages,
     flashcards,
+    flashcardSchedule,
     quizAttempts,
     quizState.activeQuizId,
     quizState.startedAt,
@@ -737,8 +769,79 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     [selectedSourceIds, activeSubjectId]
   );
 
+  const createSubject = useCallback(
+    (input: { code: string; title: string; description?: string }): SubjectRecord => {
+      const id = `sub-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+      const record: SubjectRecord = {
+        id,
+        code: input.code.trim() || 'COURSE',
+        title: input.title.trim() || 'Untitled Subject',
+        term: 'Personal Workspace',
+        track: 'Self-Paced',
+        description: input.description?.trim() || 'Custom student subject workspace.',
+        masteryPercent: 0,
+        statusLabel: 'New Subject',
+        sourcesCount: 0,
+        conceptsMastered: 0,
+        conceptsTotal: 0,
+        flashcardsDue: 0,
+        nextTopic: 'Add a module or import material',
+        accentVariant: 'primary',
+      };
+      setUserSubjects((prev) => [record, ...prev]);
+      setActiveSubjectId(record.id);
+      return record;
+    },
+    []
+  );
+
+  const addSubjectModule = useCallback(
+    (subjectId: string, title: string): PersistedSubjectModule => {
+      const existing = modulesBySubject[subjectId] ?? [];
+      const mod: PersistedSubjectModule = {
+        id: `mod-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
+        subjectId,
+        num: existing.length + 1,
+        title: title.trim() || `Module ${existing.length + 1}`,
+        mastery: 0,
+        notes: 0,
+        quizzes: 0,
+        status: 'Active',
+        tone: 'primary',
+      };
+      setModulesBySubject((prev) => ({
+        ...prev,
+        [subjectId]: [...(prev[subjectId] ?? []), mod],
+      }));
+      return mod;
+    },
+    [modulesBySubject]
+  );
+
+  const searchLibraryContent = useCallback(
+    (query: string): Map<string, string> => {
+      const matches = new Map<string, string>();
+      const q = query.trim();
+      if (!q) return matches;
+      const citations = retrievalEngine.search(q, { topK: 30 });
+      for (const c of citations) {
+        if (!matches.has(c.sourceId)) {
+          matches.set(c.sourceId, c.excerpt);
+        }
+      }
+      return matches;
+    },
+    [retrievalEngine]
+  );
+
   const appendTutorMessage = useCallback((msg: TutorMessage) => {
     setTutorMessages((prev) => [...prev, msg]);
+  }, []);
+
+  const resetTutorConversation = useCallback(() => {
+    activeAbortRef.current?.abort();
+    activeAbortRef.current = null;
+    setTutorMessages([]);
   }, []);
 
   const advanceQuizWorkflow = useCallback((next: QuizWorkflowStatus) => {
@@ -847,23 +950,71 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
+  const retakeQuiz = useCallback(
+    (quizId: string): string => {
+      const existing = generatedQuizzes[quizId];
+      const questions = existing?.questions ?? INITIAL_QUIZ_QUESTIONS;
+      const newId = `quiz-${Date.now()}-retake`;
+      const durationSec = existing?.durationSec ?? 900;
+      const session: GeneratedQuizSession = {
+        id: newId,
+        title: existing ? `${existing.title} (Retake)` : 'Practice Assessment (Retake)',
+        subjectId: existing?.subjectId ?? activeSubjectId,
+        questions: questions.map((q, idx) => ({ ...q, id: `${newId}-q${idx + 1}`, index: idx + 1 })),
+        durationSec,
+        createdAt: Date.now(),
+      };
+      setGeneratedQuizzes((prev) => ({ ...prev, [newId]: session }));
+      const now = Date.now();
+      setQuizWorkflowStatus('active');
+      setQuizState({
+        activeQuizId: newId,
+        startedAt: now,
+        deadlineAt: now + durationSec * 1000,
+        currentIndex: 0,
+        answers: {},
+        flaggedIds: [],
+        confidenceByQuestion: {},
+        scratchpadNotes: {},
+        remainingSeconds: durationSec,
+        submitted: false,
+      });
+      return newId;
+    },
+    [generatedQuizzes, activeSubjectId]
+  );
+
   const flipFlashcard = useCallback(() => {
     setFlashcardState((prev) => ({ ...prev, isFlipped: !prev.isFlipped }));
   }, []);
 
   const rateFlashcard = useCallback(
     (cardId: string, rating: 1 | 2 | 3 | 4) => {
-      const card = INITIAL_FLASHCARDS.find((c) => c.id === cardId);
-      const baseState: FSRSCardState = {
-        cardId,
-        stabilityDays: card?.stabilityDays ?? 2,
-        difficulty: 5,
-        reps: 1,
-        lapses: 0,
-        dueAt: Date.now(),
-        lastReviewedAt: Date.now() - 86_400_000,
-      };
+      const card = flashcards.find((c) => c.id === cardId);
+      const prevSched = flashcardSchedule[cardId];
+      const baseState: FSRSCardState = prevSched
+        ? { cardId, ...prevSched }
+        : {
+            cardId,
+            stabilityDays: card?.stabilityDays ?? 2,
+            difficulty: 5,
+            reps: 1,
+            lapses: 0,
+            dueAt: Date.now(),
+            lastReviewedAt: Date.now() - 86_400_000,
+          };
       const nextFsrs = scheduleNextReview(baseState, rating);
+      setFlashcardSchedule((prev) => ({
+        ...prev,
+        [cardId]: {
+          stabilityDays: nextFsrs.stabilityDays,
+          difficulty: nextFsrs.difficulty,
+          reps: nextFsrs.reps,
+          lapses: nextFsrs.lapses,
+          dueAt: nextFsrs.dueAt,
+          lastReviewedAt: nextFsrs.lastReviewedAt,
+        },
+      }));
       if (!currentUser.isGuest) {
         syncQueue.enqueue({
           userId: currentUser.uid,
@@ -880,11 +1031,37 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         ...prev,
         ratings: { ...prev.ratings, [cardId]: rating },
         isFlipped: false,
-        currentIndex: (prev.currentIndex + 1) % Math.max(1, flashcards.length),
+        currentIndex: prev.currentIndex + 1,
       }));
     },
-    [currentUser, syncQueue, flashcards.length]
+    [currentUser, syncQueue, flashcards, flashcardSchedule]
   );
+
+  const addManualFlashcard = useCallback(
+    (input: { topic: string; question: string; answer: string; hint?: string; citation?: string }) => {
+      const card: FlashcardItem = {
+        id: `fc-manual-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
+        deckId: input.topic.trim() || 'Personal Deck',
+        difficulty: 'Medium',
+        question: input.question.trim(),
+        answer: input.answer.trim(),
+        hint: input.hint?.trim() || 'Recall the core definition and invariant.',
+        keyInvariant: input.answer.trim(),
+        sourceCitation: input.citation?.trim() || 'Manual Card',
+        stabilityDays: 1,
+        retrievability: 1,
+        tags: ['Manual'],
+      };
+      setFlashcards((prev) => [card, ...prev]);
+      setFlashcardState((prev) => ({ ...prev, currentIndex: 0, isFlipped: false }));
+    },
+    []
+  );
+
+  const deleteFlashcard = useCallback((cardId: string) => {
+    setFlashcards((prev) => prev.filter((c) => c.id !== cardId));
+    setFlashcardState((prev) => ({ ...prev, currentIndex: 0, isFlipped: false }));
+  }, []);
 
   const abortActiveInference = useCallback(() => {
     activeAbortRef.current?.abort();
@@ -1106,11 +1283,16 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         setMathEngine,
         activeSubjectId,
         setActiveSubjectId,
+        subjects,
         subjectsById,
+        createSubject,
+        modulesBySubject,
+        addSubjectModule,
         selectedSourceIds,
         toggleSourceSelection,
         sources,
         sourcesById,
+        searchLibraryContent,
         getSourceChunks,
         sourceSummaries,
         regenerateSourceSummary,
@@ -1123,6 +1305,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         setActiveLibrarySourceId,
         tutorMessages,
         appendTutorMessage,
+        resetTutorConversation,
         quizWorkflowStatus,
         advanceQuizWorkflow,
         importWorkflowStatus,
@@ -1135,8 +1318,12 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         setQuizScratchpad,
         submitQuiz,
         resetQuiz,
+        retakeQuiz,
         flashcardState,
         flashcards,
+        flashcardSchedule,
+        addManualFlashcard,
+        deleteFlashcard,
         synthesizeFlashcardsFromSources,
         flipFlashcard,
         rateFlashcard,

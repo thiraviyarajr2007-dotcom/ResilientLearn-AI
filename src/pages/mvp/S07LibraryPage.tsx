@@ -24,11 +24,13 @@ import { ROUTES } from '../../routes/registry';
 
 export function S07LibraryPage() {
   const navigate = useNavigate();
-  const { sources, activeLibrarySourceId, setActiveLibrarySourceId, pushToast } = useAppState();
+  const { sources, activeLibrarySourceId, setActiveLibrarySourceId, searchLibraryContent, pushToast } = useAppState();
   const [search, setSearch] = useState('');
   const [typeFilter, setTypeFilter] = useState<string>('ALL');
   const [viewMode, setViewMode] = useState<'table' | 'grid'>('table');
   const [checkedIds, setCheckedIds] = useState<string[]>(['src-vaswani']);
+
+  const bodySnippets = useMemo(() => searchLibraryContent(search), [search, searchLibraryContent]);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -38,10 +40,12 @@ export function S07LibraryPage() {
         !q ||
         s.title.toLowerCase().includes(q) ||
         s.subjectCode.toLowerCase().includes(q) ||
-        s.tags.some((t) => t.toLowerCase().includes(q));
+        s.tags.some((t) => t.toLowerCase().includes(q)) ||
+        s.excerpt.toLowerCase().includes(q) ||
+        bodySnippets.has(s.id);
       return matchesType && matchesQuery;
     });
-  }, [sources, search, typeFilter]);
+  }, [sources, search, typeFilter, bodySnippets]);
 
   const activeSource = sources.find((s) => s.id === activeLibrarySourceId) ?? sources[0];
 

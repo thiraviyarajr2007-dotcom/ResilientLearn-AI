@@ -16,6 +16,7 @@ import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { ErrorState } from '../../components/ui/ErrorState';
 import { ExecutionBadge } from '../../components/ui/ExecutionBadge';
+import { RichAIContent } from '../../components/ui/RichAIContent';
 import { SourceCitationChip } from '../../components/ui/SourceCitationChip';
 import { useAppState } from '../../context/AppStateContext';
 import { ROUTES } from '../../routes/registry';
@@ -319,9 +320,7 @@ export function S09SummarizerPage() {
             <div className="space-y-4">
               <div className="space-y-2">
                 <h3 className="font-display text-sm font-semibold">Source-Grounded Summary: {source.title}</h3>
-                <p className="text-xs sm:text-[13px] leading-relaxed whitespace-pre-wrap" style={{ color: 'var(--rl-text-secondary)' }}>
-                  {summaryText}
-                </p>
+                <RichAIContent content={summaryText} />
               </div>
               <div className="space-y-2">
                 <div className="text-xs font-semibold">Verified Citations ({sourceCitations.length})</div>

@@ -84,9 +84,23 @@ const CHAPTERS = [
 export function S06SubjectWorkspacePage() {
   const navigate = useNavigate();
   const { id } = useParams<{ id?: string }>();
-  const { activeSubjectId, setActiveSubjectId, subjectsById, pushToast } = useAppState();
+  const {
+    activeSubjectId,
+    setActiveSubjectId,
+    subjects,
+    subjectsById,
+    createSubject,
+    modulesBySubject,
+    addSubjectModule,
+    sources,
+    pushToast,
+  } = useAppState();
   const [activeTab, setActiveTab] = useState<'chapters' | 'sources' | 'notes' | 'quizzes' | 'dsa-lab'>('chapters');
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+  const [newSubjectOpen, setNewSubjectOpen] = useState(false);
+  const [newSubCode, setNewSubCode] = useState('');
+  const [newSubTitle, setNewSubTitle] = useState('');
+  const [newModTitle, setNewModTitle] = useState('');
 
   const targetId = id ?? activeSubjectId;
   const subject = subjectsById.get(targetId);
@@ -134,12 +148,20 @@ export function S06SubjectWorkspacePage() {
               }}
               className="font-mono text-xs font-semibold px-2.5 py-1 rounded-[8px] cursor-pointer"
             >
-              {SUBJECTS_DATA.map((s) => (
+              {subjects.map((s) => (
                 <option key={s.id} value={s.id}>
                   {s.code} • {s.title}
                 </option>
               ))}
             </select>
+            <Button
+              variant="secondary"
+              size="sm"
+              iconLeft={<Plus className="w-3.5 h-3.5" aria-hidden="true" />}
+              onClick={() => setNewSubjectOpen((o) => !o)}
+            >
+              New Subject
+            </Button>
             <Badge tone="neutral">{subject.track}</Badge>
             <Badge tone="on-device">{subject.term}</Badge>
           </div>
@@ -177,6 +199,53 @@ export function S06SubjectWorkspacePage() {
         </div>
       </div>
 
+      {newSubjectOpen && (
+        <Card padding="md" className="flex flex-wrap items-end gap-3">
+          <div className="space-y-1">
+            <label htmlFor="new-sub-code" className="text-xs font-semibold block">Course Code</label>
+            <input
+              id="new-sub-code"
+              type="text"
+              value={newSubCode}
+              onChange={(e) => setNewSubCode(e.target.value)}
+              placeholder="e.g. CS-301"
+              style={{ backgroundColor: 'var(--rl-input-surface)', border: '1px solid var(--rl-border-default)', color: 'var(--rl-text-primary)' }}
+              className="px-3 py-1.5 rounded-[8px] text-xs"
+            />
+          </div>
+          <div className="space-y-1 flex-1 min-w-[200px]">
+            <label htmlFor="new-sub-title" className="text-xs font-semibold block">Subject Title</label>
+            <input
+              id="new-sub-title"
+              type="text"
+              value={newSubTitle}
+              onChange={(e) => setNewSubTitle(e.target.value)}
+              placeholder="e.g. Data Structures"
+              style={{ backgroundColor: 'var(--rl-input-surface)', border: '1px solid var(--rl-border-default)', color: 'var(--rl-text-primary)' }}
+              className="w-full px-3 py-1.5 rounded-[8px] text-xs"
+            />
+          </div>
+          <Button
+            variant="primary"
+            size="sm"
+            onClick={() => {
+              if (!newSubTitle.trim()) {
+                pushToast({ title: 'Enter a subject title', variant: 'warning' });
+                return;
+              }
+              const created = createSubject({ code: newSubCode, title: newSubTitle });
+              setNewSubCode('');
+              setNewSubTitle('');
+              setNewSubjectOpen(false);
+              navigate(ROUTES.subject(created.id));
+              pushToast({ title: `Created subject: ${created.title}`, variant: 'success' });
+            }}
+          >
+            Create Subject
+          </Button>
+        </Card>
+      )}
+
       {/* Immediate Target Callout */}
       <Card accent="primary" className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-start gap-3">
@@ -191,10 +260,10 @@ export function S06SubjectWorkspacePage() {
               Recommended Next Step
             </div>
             <div className="font-display text-base font-semibold">
-              Complete Chapter 4 Quiz on Transformer Multi-Head Self-Attention
+              {subject.nextTopic} ({subject.title})
             </div>
             <p className="text-xs mt-0.5" style={{ color: 'var(--rl-text-secondary)' }}>
-              Prioritized from recent recall slips on Softmax Temperature & Positional Matrix Invariants.
+              {sources.filter((s) => s.subjectId === subject.id).length} assigned source(s) in {subject.code}.
             </p>
           </div>
         </div>
@@ -284,25 +353,52 @@ export function S06SubjectWorkspacePage() {
       ) : (
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div className="lg:col-span-6 space-y-3">
-          <div className="flex items-center justify-between">
-            <h2 className="font-display text-base font-semibold">Curriculum Flow (3/5 Complete)</h2>
-            <Button
-              variant="ghost"
-              size="sm"
-              iconLeft={<Plus className="w-3.5 h-3.5" aria-hidden="true" />}
-              onClick={() =>
-                pushToast({
-                  title: 'Add chapter action',
-                  description: 'Workspace mutations connect in Phase 02 local DB.',
-                  variant: 'info',
-                })
-              }
-            >
-              Add Module
-            </Button>
+          <div className="flex items-center justify-between gap-2 flex-wrap">
+            <h2 className="font-display text-base font-semibold">
+              Modules ({(modulesBySubject[subject.id] ?? (subject.id === 'sub-transformers' ? CHAPTERS : [])).length})
+            </h2>
+            <div className="flex items-center gap-1.5">
+              <input
+                type="text"
+                aria-label="New module title"
+                value={newModTitle}
+                onChange={(e) => setNewModTitle(e.target.value)}
+                placeholder="New module title..."
+                style={{ backgroundColor: 'var(--rl-input-surface)', border: '1px solid var(--rl-border-default)', color: 'var(--rl-text-primary)' }}
+                className="px-2.5 py-1 rounded-[7px] text-xs"
+              />
+              <Button
+                variant="secondary"
+                size="sm"
+                iconLeft={<Plus className="w-3.5 h-3.5" aria-hidden="true" />}
+                onClick={() => {
+                  if (!newModTitle.trim()) {
+                    pushToast({ title: 'Enter a module title', variant: 'warning' });
+                    return;
+                  }
+                  addSubjectModule(subject.id, newModTitle);
+                  setNewModTitle('');
+                  pushToast({ title: 'Module added', variant: 'success' });
+                }}
+              >
+                Add Module
+              </Button>
+            </div>
           </div>
 
-          {CHAPTERS.map((ch) => (
+          {(() => {
+            const activeModules = modulesBySubject[subject.id] ?? (subject.id === 'sub-transformers' ? CHAPTERS : []);
+            if (activeModules.length === 0) {
+              return (
+                <Card padding="md" className="text-center py-8 space-y-2">
+                  <div className="text-sm font-semibold">No modules yet for {subject.title}</div>
+                  <p className="text-xs" style={{ color: 'var(--rl-text-secondary)' }}>
+                    Add your first module above or import study materials assigned to {subject.code}.
+                  </p>
+                </Card>
+              );
+            }
+            return activeModules.map((ch) => (
             <Card
               key={ch.id}
               accent={ch.id === 'ch-4' ? 'primary' : 'none'}
@@ -312,7 +408,7 @@ export function S06SubjectWorkspacePage() {
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <div className="text-xs font-semibold">
-                    Chapter {ch.num}: {ch.title}
+                    Module {ch.num}: {ch.title}
                   </div>
                   <div className="font-mono text-[11px] mt-0.5" style={{ color: 'var(--rl-text-muted)' }}>
                     {ch.notes} notes • {ch.quizzes} quizzes
@@ -323,7 +419,7 @@ export function S06SubjectWorkspacePage() {
                 </Badge>
               </div>
 
-              {ch.subtopics && (
+              {'subtopics' in ch && Array.isArray(ch.subtopics) && (
                 <div className="space-y-1.5 pt-1">
                   {ch.subtopics.map((sub) => (
                     <div
@@ -338,21 +434,31 @@ export function S06SubjectWorkspacePage() {
                 </div>
               )}
             </Card>
-          ))}
+            ));
+          })()}
         </div>
 
         <div className="lg:col-span-6 space-y-4">
           <Card padding="lg" className="space-y-4">
             <div className="flex items-center justify-between flex-wrap gap-2">
               <div>
-                <Badge tone="primary">Focused Section</Badge>
+                <Badge tone="primary">Assigned Materials</Badge>
                 <h2 className="font-display text-lg font-bold mt-1">
-                  Chapter 4: Self-Attention & Transformers
+                  {subject.title} ({sources.filter((s) => s.subjectId === subject.id).length} Source(s))
                 </h2>
               </div>
-              <Button variant="secondary" size="sm" onClick={() => navigate('/summarize/src-vaswani')}>
-                Open Summarizer
-              </Button>
+              {(() => {
+                const subSource = sources.find((s) => s.subjectId === subject.id);
+                return subSource ? (
+                  <Button variant="secondary" size="sm" onClick={() => navigate(ROUTES.summarize(subSource.id))}>
+                    Open Smart Notes
+                  </Button>
+                ) : (
+                  <Button variant="primary" size="sm" onClick={() => navigate('/import')}>
+                    Import Material
+                  </Button>
+                );
+              })()}
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

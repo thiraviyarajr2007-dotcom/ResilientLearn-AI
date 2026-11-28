@@ -7,6 +7,7 @@ import type {
   QuizAttempt,
   QuizQuestion,
   SourceChunk,
+  SubjectRecord,
   TutorMessage,
 } from '../types/domain';
 
@@ -26,6 +27,27 @@ export interface PersistedSourceSummary {
   updatedAt: number;
 }
 
+export interface PersistedSubjectModule {
+  id: string;
+  subjectId: string;
+  num: number;
+  title: string;
+  mastery: number;
+  notes: number;
+  quizzes: number;
+  status: string;
+  tone: 'on-device' | 'primary' | 'cloud' | 'neutral';
+}
+
+export interface PersistedCardSchedule {
+  stabilityDays: number;
+  difficulty: number;
+  reps: number;
+  lapses: number;
+  dueAt: number;
+  lastReviewedAt: number | null;
+}
+
 export interface PersistedAppState {
   schemaVersion?: number;
   activeSubjectId: string;
@@ -38,11 +60,14 @@ export interface PersistedAppState {
   reducedMotion: boolean;
   highContrast: boolean;
   mathEngine: MathEngine;
+  userSubjects?: SubjectRecord[];
+  modulesBySubject?: Record<string, PersistedSubjectModule[]>;
   userSources?: LibrarySource[];
   userChunksBySource?: Record<string, SourceChunk[]>;
   sourceSummaries?: Record<string, PersistedSourceSummary>;
   tutorMessages?: TutorMessage[];
   flashcards?: FlashcardItem[];
+  flashcardSchedule?: Record<string, PersistedCardSchedule>;
   processedAttemptIds?: string[];
   activeQuizId?: string;
   quizStartedAt?: number;

@@ -351,8 +351,8 @@ export function S18SettingsPage() {
               {zeroEgressActive
                 ? 'Disabled while Private Mode (Zero-Egress) is active.'
                 : cloudConsentGranted
-                  ? 'Granted: permits sending your prompt and up to 4 locally retrieved source excerpts to Google Gemini via Firebase AI Logic.'
-                  : 'Required before sending your prompt or up to 4 retrieved source excerpts to online AI.'}
+                  ? 'Granted: permits sending your prompt, up to 6 recent conversation messages, and up to 4 retrieved source excerpts to Google Gemini via Firebase AI Logic.'
+                  : 'Required before sending your prompt, recent conversation messages, or retrieved source excerpts to online AI.'}
             </div>
             {currentUser.isGuest && (
               <div className="text-[10px]" style={{ color: 'var(--rl-text-muted)' }}>

@@ -370,7 +370,7 @@ export function S03OnboardingPage() {
                         <strong className="font-semibold" style={{ color: 'var(--rl-text-primary)' }}>
                           Explicit Cloud AI Consent (Optional):
                         </strong>{' '}
-                        Authorize transmitting your study prompt and up to 4 locally retrieved source excerpts to Google&apos;s Gemini API via Firebase AI Logic when no on-device model is available. You can revoke this anytime.
+                        Authorize transmitting your current prompt, up to 6 recent conversation messages, and up to 4 locally retrieved source excerpts to Google&apos;s Gemini API via Firebase AI Logic when no on-device model is available. You can revoke this anytime.
                       </span>
                     </label>
                   )}

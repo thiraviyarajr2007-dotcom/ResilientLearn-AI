@@ -1,11 +1,13 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import {
   CheckCircle2,
   Cpu,
   Layers,
+  Plus,
   RotateCw,
   Shuffle,
   Sparkles,
+  Trash2,
 } from 'lucide-react';
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
@@ -18,8 +20,11 @@ export function S14FlashcardWorkspacePage() {
   const {
     flashcardState,
     flashcards,
+    flashcardSchedule,
     selectedSourceIds,
     synthesizeFlashcardsFromSources,
+    addManualFlashcard,
+    deleteFlashcard,
     flipFlashcard,
     rateFlashcard,
     toggleFlashcardShuffle,
@@ -28,10 +33,19 @@ export function S14FlashcardWorkspacePage() {
     pushToast,
   } = useAppState();
 
-  const card = flashcards[flashcardState.currentIndex] ?? flashcards[0];
+  const [manualTopic, setManualTopic] = useState('');
+  const [manualQ, setManualQ] = useState('');
+  const [manualA, setManualA] = useState('');
+
+  const sessionComplete = flashcards.length > 0 && flashcardState.currentIndex >= flashcards.length;
+  const card = flashcards[Math.min(flashcardState.currentIndex, Math.max(0, flashcards.length - 1))];
+  const schedule = card ? flashcardSchedule[card.id] : undefined;
+  const displayStability = schedule ? schedule.stabilityDays.toFixed(1) : String(card?.stabilityDays ?? 1);
+  const displayDue = schedule ? new Date(schedule.dueAt).toLocaleDateString() : 'Due now';
 
   // Keyboard shortcuts: Space flips, 1-4 rates card
   useEffect(() => {
+    if (!card || sessionComplete) return;
     const onKeyDown = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === 'TEXTAREA' || tag === 'INPUT' || tag === 'BUTTON') return;
@@ -44,7 +58,7 @@ export function S14FlashcardWorkspacePage() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [card.id, flipFlashcard, rateFlashcard]);
+  }, [card, sessionComplete, flipFlashcard, rateFlashcard]);
 
   const ratedCount = Object.keys(flashcardState.ratings).length;
 
@@ -87,7 +101,27 @@ export function S14FlashcardWorkspacePage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Main Flashcard Stage (8 cols) */}
         <div className="lg:col-span-8 space-y-4">
-          <div className="perspective-1200">
+          {sessionComplete ? (
+            <Card padding="lg" className="space-y-4 text-center py-10">
+              <CheckCircle2 className="w-8 h-8 mx-auto" style={{ color: 'var(--rl-on-device-fg)' }} aria-hidden="true" />
+              <h2 className="font-display text-xl font-bold">Deck Review Complete</h2>
+              <p className="text-xs sm:text-sm" style={{ color: 'var(--rl-text-secondary)' }}>
+                Reviewed {ratedCount} card(s) in this session across {flashcards.length} total cards.
+              </p>
+              <div className="flex justify-center gap-2">
+                <Button
+                  variant="primary"
+                  size="sm"
+                  onClick={() => {
+                    rateFlashcard(flashcards[0].id, 3);
+                  }}
+                >
+                  Restart Deck
+                </Button>
+              </div>
+            </Card>
+          ) : (
+            <div className="perspective-1200">
             <button
               type="button"
               onClick={flipFlashcard}
@@ -156,16 +190,32 @@ export function S14FlashcardWorkspacePage() {
               </Card>
             </button>
           </div>
+          )}
 
           {/* FSRS-4.5 Rating Controls */}
+          {!sessionComplete && card && (
           <Card padding="md" className="space-y-3">
             <div className="flex items-center justify-between flex-wrap gap-2 text-xs">
               <span className="font-semibold uppercase tracking-wider text-[11px]" style={{ color: 'var(--rl-text-muted)' }}>
-                Active Recall Assessment (FSRS-4.5)
+                Smart Review Scheduling (FSRS-4.5)
               </span>
-              <span className="font-mono text-[11px]" style={{ color: 'var(--rl-on-device-fg)' }}>
-                Retrievability: {Math.round(card.retrievability * 100)}% • Stability: {card.stabilityDays}d
-              </span>
+              <div className="flex items-center gap-2">
+                <span className="font-mono text-[11px]" style={{ color: 'var(--rl-on-device-fg)' }}>
+                  Stability: {displayStability}d • Next: {displayDue}
+                </span>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  aria-label="Delete flashcard"
+                  iconLeft={<Trash2 className="w-3.5 h-3.5" aria-hidden="true" />}
+                  onClick={() => {
+                    deleteFlashcard(card.id);
+                    pushToast({ title: 'Flashcard removed', variant: 'info' });
+                  }}
+                >
+                  Delete
+                </Button>
+              </div>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -203,6 +253,7 @@ export function S14FlashcardWorkspacePage() {
               ))}
             </div>
           </Card>
+          )}
         </div>
 
         {/* Right Analytics & Card Synthesizer (4 cols) */}
@@ -251,6 +302,57 @@ export function S14FlashcardWorkspacePage() {
               }}
             >
               Synthesize Cards from Sources
+            </Button>
+          </Card>
+
+          <Card padding="md" className="space-y-2.5">
+            <div className="flex items-center gap-1.5 font-display text-sm font-semibold">
+              <Plus className="w-4 h-4" style={{ color: 'var(--rl-primary-subtle-fg)' }} aria-hidden="true" />
+              Create Manual Card
+            </div>
+            <input
+              type="text"
+              aria-label="Card deck or topic"
+              value={manualTopic}
+              onChange={(e) => setManualTopic(e.target.value)}
+              placeholder="Topic / Deck (e.g. Data Structures)"
+              style={{ backgroundColor: 'var(--rl-input-surface)', border: '1px solid var(--rl-border-default)', color: 'var(--rl-text-primary)' }}
+              className="w-full px-2.5 py-1.5 rounded-[8px] text-xs"
+            />
+            <input
+              type="text"
+              aria-label="Flashcard question"
+              value={manualQ}
+              onChange={(e) => setManualQ(e.target.value)}
+              placeholder="Front question..."
+              style={{ backgroundColor: 'var(--rl-input-surface)', border: '1px solid var(--rl-border-default)', color: 'var(--rl-text-primary)' }}
+              className="w-full px-2.5 py-1.5 rounded-[8px] text-xs"
+            />
+            <textarea
+              rows={2}
+              aria-label="Flashcard answer"
+              value={manualA}
+              onChange={(e) => setManualA(e.target.value)}
+              placeholder="Back answer / invariant..."
+              style={{ backgroundColor: 'var(--rl-input-surface)', border: '1px solid var(--rl-border-default)', color: 'var(--rl-text-primary)' }}
+              className="w-full px-2.5 py-1.5 rounded-[8px] text-xs"
+            />
+            <Button
+              variant="secondary"
+              size="sm"
+              className="w-full"
+              onClick={() => {
+                if (!manualQ.trim() || !manualA.trim()) {
+                  pushToast({ title: 'Enter both question and answer', variant: 'warning' });
+                  return;
+                }
+                addManualFlashcard({ topic: manualTopic, question: manualQ, answer: manualA });
+                setManualQ('');
+                setManualA('');
+                pushToast({ title: 'Manual flashcard added', variant: 'success' });
+              }}
+            >
+              Add Flashcard
             </Button>
           </Card>
 
