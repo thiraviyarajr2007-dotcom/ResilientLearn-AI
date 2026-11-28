@@ -17,7 +17,7 @@ import { MetricCard } from '../../components/ui/MetricCard';
 import { useAppState } from '../../context/AppStateContext';
 
 export function S16OfflineCenterPage() {
-  const { pushToast } = useAppState();
+  const { pushToast, sources, pendingSyncCount, connectivity } = useAppState();
   const [conflictResolved, setConflictResolved] = useState<'pending' | 'local' | 'merged'>('pending');
 
   return (
@@ -43,8 +43,8 @@ export function S16OfflineCenterPage() {
             iconLeft={<RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />}
             onClick={() =>
               pushToast({
-                title: 'Sync queue check',
-                description: 'WAL sync engine connects in Phase 02.',
+                title: `Sync status: ${connectivity === 'offline' ? 'Offline (queued locally)' : 'Online'}`,
+                description: `${sources.length} local source(s) available offline • ${pendingSyncCount} pending sync operation(s).`,
                 variant: 'info',
               })
             }
@@ -57,8 +57,9 @@ export function S16OfflineCenterPage() {
             iconLeft={<Download className="w-3.5 h-3.5" aria-hidden="true" />}
             onClick={() =>
               pushToast({
-                title: 'Offline pack download planned for Phase 02',
-                variant: 'info',
+                title: `${sources.length} local study source(s) cached`,
+                description: 'Library documents, flashcards, and quizzes are stored locally in IndexedDB/localStorage.',
+                variant: 'success',
               })
             }
           >

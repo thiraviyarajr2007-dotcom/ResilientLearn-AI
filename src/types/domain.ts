@@ -54,7 +54,7 @@ export interface SubjectRecord {
 export interface LibrarySource {
   id: string;
   title: string;
-  fileType: 'PDF' | 'Markdown' | 'OCR Image' | 'Audio' | 'Code';
+  fileType: 'PDF' | 'Markdown' | 'Text' | 'OCR Image' | 'Audio' | 'Code';
   subjectId: string;
   subjectCode: string;
   sizeLabel: string;
@@ -318,6 +318,8 @@ export interface InferenceRequest {
   sourceIds: string[];
   policy: PrivacyPolicy;
   temperature?: number;
+  conversationId?: string;
+  conversationHistory?: Array<{ role: 'user' | 'assistant'; content: string }>;
 }
 
 export interface InferenceResult {
@@ -329,6 +331,7 @@ export interface InferenceResult {
   durationMs: number;
   citations: Citation[];
   status: 'success' | 'setup_required' | 'blocked_by_policy' | 'offline' | 'error';
+  cached?: boolean;
   errorMessage?: string;
 }
 

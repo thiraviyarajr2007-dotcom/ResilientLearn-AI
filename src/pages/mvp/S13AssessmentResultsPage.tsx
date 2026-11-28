@@ -19,7 +19,6 @@ import { ExecutionBadge } from '../../components/ui/ExecutionBadge';
 import { MetricCard } from '../../components/ui/MetricCard';
 import { SourceCitationChip } from '../../components/ui/SourceCitationChip';
 import ClickSpark from '../../components/animations/ClickSpark';
-import CountUp from '../../components/animations/CountUp';
 import { useAppState } from '../../context/AppStateContext';
 import { INITIAL_QUIZ_QUESTIONS } from '../../data/mockData';
 import { ROUTES, VALID_QUIZ_IDS } from '../../routes/registry';
@@ -96,16 +95,16 @@ export function S13AssessmentResultsPage() {
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
             <ExecutionBadge mode="on-device" label="Evaluated Locally" />
-            <Badge tone="neutral">Sample Report</Badge>
+            <Badge tone="neutral">{activeQuiz ? 'Completed Assessment' : 'Sample Report'}</Badge>
             <Badge tone={accuracy >= 75 ? 'on-device' : 'warning'}>
-              Score: <CountUp to={accuracy} suffix="%" duration={reducedMotion ? 0.01 : 0.7} />
+              Score: {accuracy}%
             </Badge>
           </div>
           <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">
             Assessment Performance Report
           </h1>
           <p className="text-sm" style={{ color: 'var(--rl-text-secondary)' }}>
-            Transformer Self-Attention & Softmax Invariants • Grounded in local corpus
+            {activeQuiz?.title ?? 'Transformer Self-Attention & Softmax Invariants'} • Grounded in local corpus
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -116,7 +115,24 @@ export function S13AssessmentResultsPage() {
             variant="secondary"
             size="sm"
             iconLeft={<Download className="w-3.5 h-3.5" aria-hidden="true" />}
-            onClick={() => pushToast({ title: 'Report export queued (Phase 02)', variant: 'info' })}
+            onClick={() => {
+              const report = {
+                title: activeQuiz?.title ?? 'Assessment Report',
+                scorePercent: accuracy,
+                correctCount,
+                totalCount: questionsToGrade.length,
+                answeredCount,
+                exportedAt: new Date().toISOString(),
+              };
+              const blob = new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = `resilientlearn-assessment-${id ?? 'report'}.json`;
+              a.click();
+              URL.revokeObjectURL(url);
+              pushToast({ title: 'Assessment report exported', variant: 'success' });
+            }}
           >
             Export Report
           </Button>
@@ -139,16 +155,16 @@ export function S13AssessmentResultsPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
           <MetricCard
             label="Overall Score"
-            value={`${correctCount}/${INITIAL_QUIZ_QUESTIONS.length}`}
-            delta={accuracy >= 75 ? 'Passed' : 'Review'}
+            value={`${correctCount}/${questionsToGrade.length}`}
+            delta={`${accuracy}%`}
             deltaTone={accuracy >= 75 ? 'on-device' : 'warning'}
             footnote="Based on current session responses"
             icon={<CheckCircle2 className="w-4 h-4" aria-hidden="true" />}
           />
         <MetricCard
           label="Questions Answered"
-          value={String(Object.keys(quizState.answers).length)}
-          subValue={`of ${INITIAL_QUIZ_QUESTIONS.length}`}
+          value={String(answeredCount)}
+          subValue={`of ${questionsToGrade.length}`}
           deltaTone="primary"
           footnote={`${quizState.flaggedIds.length} flagged for review`}
           icon={<ClipboardCheck className="w-4 h-4" aria-hidden="true" />}
@@ -172,31 +188,84 @@ export function S13AssessmentResultsPage() {
         </div>
       </ClickSpark>
 
-      {/* Misconception Remediation Banner */}
-      <Card accent="error" className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="flex items-start gap-3">
-          <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" style={{ color: 'var(--rl-error-fg)' }} aria-hidden="true" />
-          <div>
-            <div className="font-mono text-[10px] font-bold uppercase" style={{ color: 'var(--rl-error-fg)' }}>
-              Immediate Pedagogical Focus
+      {/* Evidence-Based Remediation / Assessment Summary Banner (WORK-005) */}
+      {(() => {
+        const incorrectItems = graded.filter((g) => Boolean(g.userAnswer) && !g.isCorrect);
+        if (answeredCount === 0) {
+          return (
+            <Card accent="none" className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div className="flex items-start gap-3">
+                <ClipboardCheck className="w-5 h-5 shrink-0 mt-0.5" style={{ color: 'var(--rl-text-muted)' }} aria-hidden="true" />
+                <div>
+                  <div className="font-mono text-[10px] font-bold uppercase" style={{ color: 'var(--rl-text-muted)' }}>
+                    Insufficient Assessment Evidence
+                  </div>
+                  <h2 className="font-display text-base font-semibold">
+                    No Answers Submitted — Mastery Unchanged
+                  </h2>
+                  <p className="text-xs mt-0.5" style={{ color: 'var(--rl-text-secondary)' }}>
+                    0 of {questionsToGrade.length} questions were answered. Complete at least one question to generate evidence-based concept diagnostics.
+                  </p>
+                </div>
+              </div>
+              <Button variant="primary" size="sm" onClick={() => navigate(`/quiz/${id ?? 'q-04'}`)}>
+                Attempt Questions
+              </Button>
+            </Card>
+          );
+        }
+        if (incorrectItems.length === 0 && answeredCount === questionsToGrade.length) {
+          return (
+            <Card accent="on-device" className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div className="flex items-start gap-3">
+                <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" style={{ color: 'var(--rl-on-device-fg)' }} aria-hidden="true" />
+                <div>
+                  <div className="font-mono text-[10px] font-bold uppercase" style={{ color: 'var(--rl-on-device-fg)' }}>
+                    Verified Mastery
+                  </div>
+                  <h2 className="font-display text-base font-semibold">
+                    All {questionsToGrade.length} Questions Answered Correctly (100%)
+                  </h2>
+                  <p className="text-xs mt-0.5" style={{ color: 'var(--rl-text-secondary)' }}>
+                    Zero misconceptions detected across {Array.from(new Set(questionsToGrade.map((q) => q.topic))).join(', ')}.
+                  </p>
+                </div>
+              </div>
+              <Button variant="secondary" size="sm" onClick={() => navigate('/flashcards')}>
+                Reinforce with Flashcards
+              </Button>
+            </Card>
+          );
+        }
+        const focusTopic = incorrectItems[0]?.q.topic ?? 'Current Assessment';
+        const affectedQNums = incorrectItems.map((g) => `Q${questionsToGrade.indexOf(g.q) + 1}`).join(', ');
+        return (
+          <Card accent="error" className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="flex items-start gap-3">
+              <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" style={{ color: 'var(--rl-error-fg)' }} aria-hidden="true" />
+              <div>
+                <div className="font-mono text-[10px] font-bold uppercase" style={{ color: 'var(--rl-error-fg)' }}>
+                  Evidence-Based Focus ({incorrectItems.length} Incorrect)
+                </div>
+                <h2 className="font-display text-base font-semibold">
+                  Review Needed: {focusTopic} ({affectedQNums})
+                </h2>
+                <p className="text-xs mt-0.5" style={{ color: 'var(--rl-text-secondary)' }}>
+                  {incorrectItems[0]?.q.explanation ?? 'Review the source citations below and reinforce with flashcards.'}
+                </p>
+              </div>
             </div>
-            <h2 className="font-display text-base font-semibold">
-              Misconception Detected: Softmax Temperature Scaling
-            </h2>
-            <p className="text-xs mt-0.5" style={{ color: 'var(--rl-text-secondary)' }}>
-              Review the asymptotic behavior as τ → 0⁺ versus τ → ∞, then reinforce with flashcards.
-            </p>
-          </div>
-        </div>
-        <div className="flex flex-wrap gap-2 shrink-0">
-          <Button variant="secondary" size="sm" onClick={() => navigate('/flashcards')}>
-            Review Flashcards
-          </Button>
-          <Button variant="primary" size="sm" onClick={() => navigate('/tutor')}>
-            Launch Socratic Tutor
-          </Button>
-        </div>
-      </Card>
+            <div className="flex flex-wrap gap-2 shrink-0">
+              <Button variant="secondary" size="sm" onClick={() => navigate('/flashcards')}>
+                Review Flashcards
+              </Button>
+              <Button variant="primary" size="sm" onClick={() => navigate('/tutor')}>
+                Launch Socratic Tutor
+              </Button>
+            </div>
+          </Card>
+        );
+      })()}
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Question Breakdown (8 cols) */}
@@ -233,6 +302,7 @@ export function S13AssessmentResultsPage() {
 
           <div className="space-y-3">
             {visibleItems.map(({ q, userAnswer, isCorrect }) => {
+              const displayNum = questionsToGrade.indexOf(q) + 1;
               const correctOpt = q.options.find((o) => o.id === q.correctOptionId);
               const chosenOpt = q.options.find((o) => o.id === userAnswer);
               return (
@@ -245,7 +315,7 @@ export function S13AssessmentResultsPage() {
                         ) : (
                           <XCircle className="w-3 h-3" aria-hidden="true" />
                         )}
-                        Question 0{q.index + 1} • {q.topic}
+                        Question {displayNum} • {q.topic}
                       </Badge>
                     </div>
                     <Badge tone="neutral">{q.difficulty}</Badge>

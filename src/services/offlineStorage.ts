@@ -76,6 +76,16 @@ export async function idbGetAll<T>(storeName: keyof typeof STORES): Promise<T[]>
   });
 }
 
+export async function idbDelete(storeName: keyof typeof STORES, key: string): Promise<void> {
+  const db = await openDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORES[storeName], 'readwrite');
+    tx.objectStore(STORES[storeName]).delete(key);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error ?? new Error('IndexedDB delete failed'));
+  });
+}
+
 /**
  * OPFS file persistence with graceful false return when unsupported.
  */

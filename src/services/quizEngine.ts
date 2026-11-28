@@ -10,8 +10,39 @@ export interface GeneratedQuizSession {
 }
 
 /**
- * Generates a unique grounded quiz from indexed source chunks (falling back to provided templates
- * when fewer than `questionCount` source chunks are available).
+ * Extracts complete sentence(s) without mid-word truncation (WORK-013).
+ * Supports English, Tamil, Japanese, and mixed-language punctuation.
+ */
+export function extractCompleteSentence(rawText: string, maxChars = 240): string {
+  const clean = rawText.replace(/\s+/g, ' ').trim();
+  if (!clean) return '';
+  if (clean.length <= maxChars) return clean;
+
+  // Split into sentence-like units preserving delimiters
+  const sentences = clean.split(/(?<=[.!?।。！？])\s+/u).filter(Boolean);
+  let acc = '';
+  for (const s of sentences) {
+    if (!acc) {
+      if (s.length <= maxChars) {
+        acc = s;
+      } else {
+        // Single long sentence: cut only at word/grapheme boundary, never mid-word
+        const spaceIdx = s.lastIndexOf(' ', maxChars);
+        return spaceIdx > Math.floor(maxChars * 0.4) ? `${s.slice(0, spaceIdx).trim()}.` : s.trim();
+      }
+    } else if (acc.length + 1 + s.length <= maxChars) {
+      acc = `${acc} ${s}`;
+    } else {
+      break;
+    }
+  }
+  return acc || clean;
+}
+
+/**
+ * Generates a unique grounded quiz from indexed source chunks.
+ * Strictly respects `chunks` scope: when `chunks.length > 0`, never injects unrelated
+ * fallback seed questions (WORK-003).
  */
 export function generateQuizFromSources(params: {
   title: string;
@@ -21,6 +52,7 @@ export function generateQuizFromSources(params: {
   durationSec: number;
   chunks: readonly SourceChunk[];
   fallbackQuestions: readonly QuizQuestion[];
+  allowFallback?: boolean;
   nowMs?: number;
 }): GeneratedQuizSession {
   const {
@@ -31,6 +63,7 @@ export function generateQuizFromSources(params: {
     durationSec,
     chunks,
     fallbackQuestions,
+    allowFallback = chunks.length === 0,
     nowMs = Date.now(),
   } = params;
 
@@ -42,14 +75,14 @@ export function generateQuizFromSources(params: {
     const chunk = chunks[i];
     const distractorA = chunks[(i + 1) % Math.max(1, chunks.length)];
     const distractorB = chunks[(i + 2) % Math.max(1, chunks.length)];
-    const snippet = chunk.text.slice(0, 140).trim();
+    const snippet = extractCompleteSentence(chunk.text, 240);
     const otherSnippetA =
       distractorA && distractorA.id !== chunk.id
-        ? distractorA.text.slice(0, 100).trim()
+        ? extractCompleteSentence(distractorA.text, 200)
         : 'Unverified external approximation without source grounding.';
     const otherSnippetB =
       distractorB && distractorB.id !== chunk.id
-        ? distractorB.text.slice(0, 100).trim()
+        ? extractCompleteSentence(distractorB.text, 200)
         : 'Constant-time O(1) lookup independent of input structure.';
 
     generated.push({
@@ -79,27 +112,31 @@ export function generateQuizFromSources(params: {
     });
   }
 
-  // Fill remaining slots from fallbackQuestions if needed
-  let fbIdx = 0;
-  while (generated.length < targetCount && fbIdx < fallbackQuestions.length) {
-    const fb = fallbackQuestions[fbIdx++];
-    generated.push({
-      ...fb,
-      id: `${id}-q${generated.length + 1}`,
-      index: generated.length + 1,
-      difficulty,
-    });
+  // Only fill from fallbackQuestions when explicitly allowed (e.g., no sources selected)
+  if (allowFallback) {
+    let fbIdx = 0;
+    while (generated.length < targetCount && fbIdx < fallbackQuestions.length) {
+      const fb = fallbackQuestions[fbIdx++];
+      generated.push({
+        ...fb,
+        id: `${id}-q${generated.length + 1}`,
+        index: generated.length + 1,
+        difficulty,
+      });
+    }
   }
 
-  // If still short of targetCount and chunks exist, synthesize distinct verification prompts
+  // If still short of targetCount and chunks exist, synthesize distinct verification prompts strictly from selected chunks
   let extraIdx = 0;
   while (generated.length < targetCount && chunks.length > 0) {
     const chunk = chunks[extraIdx % chunks.length];
+    const sentences = chunk.text.split(/(?<=[.!?।。！？])\s+/u).filter((s) => s.trim().length > 10);
+    const chosenSentence = sentences[extraIdx % Math.max(1, sentences.length)] ?? chunk.text;
     const alt = chunks[(extraIdx + 1) % Math.max(1, chunks.length)];
-    const snippet = chunk.text.slice(0, 140).trim();
+    const snippet = extractCompleteSentence(chosenSentence, 240);
     const altSnippet =
       alt && alt.id !== chunk.id
-        ? alt.text.slice(0, 100).trim()
+        ? extractCompleteSentence(alt.text, 200)
         : 'Unverified heuristic unrelated to the indexed document.';
     generated.push({
       id: `${id}-q${generated.length + 1}`,

@@ -76,6 +76,8 @@ export function S08SmartImportPage() {
         fileBytes = new Uint8Array(buf);
       }
 
+      const lowerName = (selectedFile?.name ?? cleanTitle).toLowerCase();
+      const mime = (selectedFile?.type ?? '').toLowerCase();
       const fileType =
         importMode === 'paste'
           ? 'Markdown'
@@ -83,9 +85,11 @@ export function S08SmartImportPage() {
             ? 'OCR Image'
             : importMode === 'audio'
               ? 'Audio'
-              : cleanTitle.toLowerCase().endsWith('.md') || cleanTitle.toLowerCase().endsWith('.txt')
-                ? 'Markdown'
-                : 'PDF';
+              : lowerName.endsWith('.txt') || mime === 'text/plain'
+                ? 'Text'
+                : lowerName.endsWith('.md') || mime === 'text/markdown'
+                  ? 'Markdown'
+                  : 'PDF';
 
       const result = await ingestDocumentAsync({
         title: cleanTitle,
@@ -265,7 +269,7 @@ export function S08SmartImportPage() {
             <div className="text-xs space-y-1">
               <div className="font-semibold">Honest Hybrid Architecture Notice</div>
               <p style={{ color: 'var(--rl-text-secondary)' }}>
-                Standard PDFs, Markdown, and clear OCR images parse locally in Phase 02. DRM-protected ebooks, encrypted PDFs, or severely damaged scans cannot be decoded locally.
+                Standard text-layer PDFs, TXT, and Markdown files parse and index locally in your browser. Scanned/image-only PDFs without a text layer, DRM-protected ebooks, and encrypted PDFs cannot be decoded locally.
               </p>
             </div>
           </Card>

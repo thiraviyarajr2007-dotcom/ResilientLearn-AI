@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
   ChevronLeft,
@@ -16,23 +16,38 @@ import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { ErrorState } from '../../components/ui/ErrorState';
 import { ExecutionBadge } from '../../components/ui/ExecutionBadge';
-import { LaTeXBlock } from '../../components/ui/LaTeXBlock';
 import { SourceCitationChip } from '../../components/ui/SourceCitationChip';
 import { useAppState } from '../../context/AppStateContext';
-import { INITIAL_TUTOR_MESSAGES } from '../../data/mockData';
 import { ROUTES } from '../../routes/registry';
 
 export function S09SummarizerPage() {
   const navigate = useNavigate();
   const { id } = useParams<{ id?: string }>();
-  const { sourcesById, activeLibrarySourceId, pushToast } = useAppState();
-  const [page, setPage] = useState(3);
+  const {
+    sourcesById,
+    activeLibrarySourceId,
+    getSourceChunks,
+    sourceSummaries,
+    regenerateSourceSummary,
+    pushToast,
+  } = useAppState();
+  const [page, setPage] = useState(1);
   const [zoom, setZoom] = useState(100);
-  const [synthTab, setSynthTab] = useState<'summary' | 'concepts' | 'exam' | 'code' | 'questions'>('summary');
-  const [findQuery, setFindQuery] = useState('scaled dot-product');
+  const [synthTab, setSynthTab] = useState<'summary' | 'concepts' | 'exam' | 'questions'>('summary');
+  const [findQuery, setFindQuery] = useState('');
+  const [isRegenerating, setIsRegenerating] = useState(false);
 
   const targetId = id ?? activeLibrarySourceId;
   const source = sourcesById.get(targetId);
+
+  useEffect(() => {
+    setPage(1);
+    setFindQuery('');
+  }, [targetId]);
+
+  const chunks = useMemo(() => (source ? getSourceChunks(source.id) : []), [source, getSourceChunks]);
+  const totalPages = Math.max(1, ...chunks.map((c) => c.page));
+  const clampedPage = Math.min(page, totalPages);
 
   if (!source) {
     return (
@@ -48,7 +63,51 @@ export function S09SummarizerPage() {
     );
   }
 
-  const sampleCitations = INITIAL_TUTOR_MESSAGES[1].citations ?? [];
+  const pageChunks = chunks.filter((c) => c.page === clampedPage);
+  const visibleChunks = (pageChunks.length > 0 ? pageChunks : chunks).filter(
+    (c) => !findQuery.trim() || c.text.toLowerCase().includes(findQuery.trim().toLowerCase())
+  );
+
+  const rawFullText = chunks.length > 0 ? chunks.map((c) => c.text).join('\n\n') : source.excerpt;
+  const sentences = rawFullText
+    .split(/(?<=[.!?।。！？])\s+/u)
+    .map((s) => s.trim())
+    .filter((s) => s.length > 10);
+
+  const persistedSummary = sourceSummaries[source.id];
+  const summaryText =
+    persistedSummary?.summary ??
+    (sentences.slice(0, 4).join(' ') || source.excerpt || 'No extractable text found in this source.');
+  const keyConcepts =
+    persistedSummary?.keyConcepts && persistedSummary.keyConcepts.length > 0
+      ? persistedSummary.keyConcepts
+      : sentences.slice(0, 6);
+  const examFocus = persistedSummary?.examFocus ?? sentences[0] ?? source.excerpt;
+
+  const sourceCitations = (chunks.length > 0 ? chunks.slice(0, 4) : []).map((c) => ({
+    id: c.id,
+    sourceTitle: source.title,
+    anchor: `p.${c.page} [${c.startOffset}..${c.endOffset}]`,
+    similarity: 1,
+    excerpt: c.text,
+    sha256: source.sha256Short,
+    tokenWindow: `${c.tokenCount} tokens`,
+  }));
+
+  const handleRegenerate = async () => {
+    if (isRegenerating) return;
+    setIsRegenerating(true);
+    try {
+      const res = await regenerateSourceSummary(source.id);
+      pushToast({
+        title: res.ok ? 'Summary updated' : 'Summary update failed',
+        description: res.message,
+        variant: res.ok ? 'success' : 'warning',
+      });
+    } finally {
+      setIsRegenerating(false);
+    }
+  };
 
   return (
     <div className="space-y-5">
@@ -115,11 +174,11 @@ export function S09SummarizerPage() {
               >
                 <ChevronLeft className="w-4 h-4" aria-hidden="true" />
               </button>
-              <span className="font-mono text-xs">Page {page} of 12</span>
+              <span className="font-mono text-xs">Page {clampedPage} of {totalPages}</span>
               <button
                 type="button"
                 aria-label="Next page"
-                onClick={() => setPage((p) => Math.min(12, p + 1))}
+                onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                 style={{ border: '1px solid var(--rl-border-default)' }}
                 className="p-1 rounded-[6px] cursor-pointer"
               >
@@ -170,56 +229,56 @@ export function S09SummarizerPage() {
           >
             <div className="flex items-center justify-between flex-wrap gap-2">
               <span className="font-mono text-[11px]" style={{ color: 'var(--rl-text-muted)' }}>
-                ARXIV:1706.03762V7 • SECTION 3.2
+                {source.fileType.toUpperCase()} • {source.subjectCode} • {source.sha256Short}
               </span>
-              <Badge tone="on-device">2 Grounding Anchors</Badge>
+              <Badge tone="on-device">{visibleChunks.length} Indexed Passage(s)</Badge>
             </div>
 
-            <h2 className="font-display text-lg font-bold">3.2 Scaled Dot-Product Attention</h2>
-            <p style={{ color: 'var(--rl-text-secondary)' }}>
-              We call our particular attention “Scaled Dot-Product Attention”. The input consists of queries and keys of dimension d_k, and values of dimension d_v. We compute the dot products of the query with all keys, divide each by √d_k, and apply a softmax function to obtain the weights on the values.
-            </p>
-
-            <div
-              style={{
-                backgroundColor: 'var(--rl-on-device-bg)',
-                border: '1px solid var(--rl-on-device-border)',
-              }}
-              className="rounded-[12px] p-4 space-y-3"
-            >
-              <div className="flex items-center justify-between text-[11px] font-mono" style={{ color: 'var(--rl-on-device-fg)' }}>
-                <span>PASSAGE #08 • GROUNDED SOURCE</span>
-                <span>Sim: 0.982</span>
-              </div>
-              <LaTeXBlock
-                math="\mathrm{Attention}(Q, K, V) = \mathrm{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V"
-              />
-              <p className="text-xs" style={{ color: 'var(--rl-text-primary)' }}>
-                In practice, we compute the attention function on a set of queries simultaneously, packed together into a matrix Q.
+            <h2 className="font-display text-lg font-bold">{source.title}</h2>
+            {visibleChunks.length > 0 ? (
+              visibleChunks.map((ch) => (
+                <div
+                  key={ch.id}
+                  style={{
+                    backgroundColor: 'var(--rl-surface-low)',
+                    border: '1px solid var(--rl-border-default)',
+                  }}
+                  className="rounded-[12px] p-4 space-y-2"
+                >
+                  <div className="flex items-center justify-between text-[11px] font-mono" style={{ color: 'var(--rl-on-device-fg)' }}>
+                    <span>PAGE {ch.page} • [{ch.startOffset}..{ch.endOffset}]</span>
+                    <span>{ch.tokenCount} tokens</span>
+                  </div>
+                  <p className="text-xs sm:text-sm whitespace-pre-wrap" style={{ color: 'var(--rl-text-primary)' }}>
+                    {ch.text}
+                  </p>
+                </div>
+              ))
+            ) : (
+              <p style={{ color: 'var(--rl-text-secondary)' }}>
+                {findQuery.trim()
+                  ? `No passages in "${source.title}" match "${findQuery}".`
+                  : source.excerpt || 'No text content available for this source.'}
               </p>
-            </div>
-
-            <p style={{ color: 'var(--rl-text-secondary)' }}>
-              While for small values of d_k additive and dot-product attention perform similarly, dot-product attention without scaling degrades for larger d_k because large logits push softmax into regions with extremely small gradients.
-            </p>
+            )}
           </article>
         </Card>
 
         {/* Right Grounded Synthesis Panel */}
         <Card padding="lg" className="lg:col-span-6 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-display text-base font-semibold">Synthesized Study Notes</h2>
+            <div className="flex items-center gap-2">
+              <h2 className="font-display text-base font-semibold">Synthesized Study Notes</h2>
+              <Badge tone={persistedSummary?.mode === 'ai' ? 'cloud' : 'on-device'}>
+                {persistedSummary?.mode === 'ai' ? 'AI Synthesis' : 'Extractive Local'}
+              </Badge>
+            </div>
             <Button
               variant="ghost"
               size="sm"
+              loading={isRegenerating}
               iconLeft={<RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />}
-              onClick={() =>
-                pushToast({
-                  title: 'Regeneration queued for Phase 02',
-                  description: 'Local SLM synthesis connects in Phase 02.',
-                  variant: 'info',
-                })
-              }
+              onClick={() => void handleRegenerate()}
             >
               Regenerate
             </Button>
@@ -229,10 +288,9 @@ export function S09SummarizerPage() {
             {(
               [
                 { id: 'summary', label: 'Smart Summary' },
-                { id: 'concepts', label: 'Key Concepts (6)' },
-                { id: 'exam', label: 'Exam Notes' },
-                { id: 'code', label: 'Intuition & Code' },
-                { id: 'questions', label: 'Self-Check Qs' },
+                { id: 'concepts', label: `Key Concepts (${keyConcepts.length})` },
+                { id: 'exam', label: 'Exam Focus' },
+                { id: 'questions', label: 'Self-Check' },
               ] as const
             ).map((t) => (
               <button
@@ -260,29 +318,21 @@ export function S09SummarizerPage() {
           {synthTab === 'summary' && (
             <div className="space-y-4">
               <div className="space-y-2">
-                <h3 className="font-display text-sm font-semibold">1. Executive Core Architecture</h3>
-                <p className="text-xs sm:text-[13px] leading-relaxed" style={{ color: 'var(--rl-text-secondary)' }}>
-                  Self-attention replaces sequential recurrence with constant O(1) path length between any two token positions, enabling parallel training across sequence lengths.
+                <h3 className="font-display text-sm font-semibold">Source-Grounded Summary: {source.title}</h3>
+                <p className="text-xs sm:text-[13px] leading-relaxed whitespace-pre-wrap" style={{ color: 'var(--rl-text-secondary)' }}>
+                  {summaryText}
                 </p>
               </div>
-              <div
-                style={{ backgroundColor: 'var(--rl-surface-low)', border: '1px solid var(--rl-border-default)' }}
-                className="p-4 rounded-[12px] space-y-2"
-              >
-                <div className="text-xs font-semibold" style={{ color: 'var(--rl-on-device-fg)' }}>
-                  Primary Architectural Invariants
-                </div>
-                <ul className="text-xs space-y-1.5 m-0 pl-4" style={{ color: 'var(--rl-text-secondary)' }}>
-                  <li>Constant path length O(1) mitigates vanishing gradients over long contexts.</li>
-                  <li>Scaling by 1 / √d_k preserves unit variance when q, k components are i.i.d. (0, 1).</li>
-                </ul>
-              </div>
               <div className="space-y-2">
-                <div className="text-xs font-semibold">Verified Citations (Click to inspect passage)</div>
+                <div className="text-xs font-semibold">Verified Citations ({sourceCitations.length})</div>
                 <div className="flex flex-wrap gap-2">
-                  {sampleCitations.map((c) => (
-                    <SourceCitationChip key={c.id} citation={c} />
-                  ))}
+                  {sourceCitations.length > 0 ? (
+                    sourceCitations.map((c) => <SourceCitationChip key={c.id} citation={c} />)
+                  ) : (
+                    <span className="text-xs" style={{ color: 'var(--rl-text-muted)' }}>
+                      No chunk citations indexed for this source yet.
+                    </span>
+                  )}
                 </div>
               </div>
             </div>
@@ -290,23 +340,22 @@ export function S09SummarizerPage() {
 
           {synthTab === 'concepts' && (
             <div className="space-y-2.5">
-              {[
-                'Scaled Dot-Product Attention',
-                'Softmax Gradient Saturation',
-                'Multi-Head Linear Subspaces',
-                'Causal Decoder Masking (-∞)',
-                'O(n²·d) vs O(n·d²) Tradeoff',
-                'Sinusoidal Positional Encoding',
-              ].map((concept) => (
-                <div
-                  key={concept}
-                  style={{ backgroundColor: 'var(--rl-surface-low)', border: '1px solid var(--rl-border-default)' }}
-                  className="p-3 rounded-[10px] flex items-center justify-between text-xs font-medium"
-                >
-                  <span>{concept}</span>
-                  <Badge tone="on-device">Grounded</Badge>
-                </div>
-              ))}
+              {keyConcepts.length > 0 ? (
+                keyConcepts.map((concept, idx) => (
+                  <div
+                    key={`${source.id}-concept-${idx}`}
+                    style={{ backgroundColor: 'var(--rl-surface-low)', border: '1px solid var(--rl-border-default)' }}
+                    className="p-3 rounded-[10px] flex items-start justify-between gap-2 text-xs font-medium"
+                  >
+                    <span>{concept}</span>
+                    <Badge tone="on-device">{source.subjectCode}</Badge>
+                  </div>
+                ))
+              ) : (
+                <p className="text-xs" style={{ color: 'var(--rl-text-muted)' }}>
+                  No key concepts extracted yet. Click Regenerate to analyze this source.
+                </p>
+              )}
             </div>
           )}
 
@@ -317,37 +366,13 @@ export function S09SummarizerPage() {
                 className="p-3.5 rounded-[10px]"
               >
                 <div className="font-semibold" style={{ color: 'var(--rl-warning-fg)' }}>
-                  High-Yield Exam Pitfall
+                  High-Yield Concept Focus ({source.title})
                 </div>
                 <p className="mt-1" style={{ color: 'var(--rl-text-primary)' }}>
-                  Do not confuse scaling by 1 / √d_k (variance normalization) with L2 weight regularization or sequence length normalization.
+                  {examFocus}
                 </p>
               </div>
-              <LaTeXBlock math="\mathrm{Var}\!\left(\frac{q \cdot k}{\sqrt{d_k}}\right) = \frac{1}{d_k} \sum_{i=1}^{d_k} \mathrm{Var}(q_i k_i) = 1" />
             </div>
-          )}
-
-          {synthTab === 'code' && (
-            <pre
-              tabIndex={0}
-              role="region"
-              aria-label="Reference PyTorch attention implementation"
-              style={{
-                backgroundColor: 'var(--rl-surface-lowest)',
-                border: '1px solid var(--rl-border-default)',
-                color: 'var(--rl-text-primary)',
-              }}
-              className="p-4 rounded-[12px] font-mono text-xs overflow-x-auto m-0"
-            >
-              <code>{`import math, torch
-def scaled_attention(q, k, v, mask=None):
-    d_k = q.size(-1)
-    scores = torch.matmul(q, k.transpose(-2, -1)) / math.sqrt(d_k)
-    if mask is not None:
-        scores = scores.masked_fill(mask == 0, float('-inf'))
-    probs = torch.softmax(scores, dim=-1)
-    return torch.matmul(probs, v), probs`}</code>
-            </pre>
           )}
 
           {synthTab === 'questions' && (
@@ -356,9 +381,9 @@ def scaled_attention(q, k, v, mask=None):
                 style={{ backgroundColor: 'var(--rl-surface-low)', border: '1px solid var(--rl-border-default)' }}
                 className="p-3.5 rounded-[10px]"
               >
-                <div className="font-semibold">Q1: Why use -∞ instead of 0 for masked positions?</div>
+                <div className="font-semibold">Practice Verification on {source.title}</div>
                 <p className="mt-1" style={{ color: 'var(--rl-text-secondary)' }}>
-                  Because exp(0) = 1 assigns non-zero attention weight, whereas exp(-∞) = 0 cleanly zeroes illegal future positions.
+                  Generate a source-scoped quiz or flashcard deck grounded strictly in this document.
                 </p>
               </div>
               <Button variant="primary" size="sm" onClick={() => navigate('/quiz/new')}>

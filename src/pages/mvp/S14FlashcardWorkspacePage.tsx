@@ -13,11 +13,13 @@ import { Card } from '../../components/ui/Card';
 import { ExecutionBadge } from '../../components/ui/ExecutionBadge';
 import { LaTeXBlock } from '../../components/ui/LaTeXBlock';
 import { useAppState } from '../../context/AppStateContext';
-import { INITIAL_FLASHCARDS } from '../../data/mockData';
 
 export function S14FlashcardWorkspacePage() {
   const {
     flashcardState,
+    flashcards,
+    selectedSourceIds,
+    synthesizeFlashcardsFromSources,
     flipFlashcard,
     rateFlashcard,
     toggleFlashcardShuffle,
@@ -26,7 +28,7 @@ export function S14FlashcardWorkspacePage() {
     pushToast,
   } = useAppState();
 
-  const card = INITIAL_FLASHCARDS[flashcardState.currentIndex] ?? INITIAL_FLASHCARDS[0];
+  const card = flashcards[flashcardState.currentIndex] ?? flashcards[0];
 
   // Keyboard shortcuts: Space flips, 1-4 rates card
   useEffect(() => {
@@ -58,8 +60,8 @@ export function S14FlashcardWorkspacePage() {
             Active Recall & Flashcard Studio
           </h1>
           <p className="text-sm" style={{ color: 'var(--rl-text-secondary)' }}>
-            Transformer Architecture & Distributed Invariants • Card {flashcardState.currentIndex + 1} of{' '}
-            {INITIAL_FLASHCARDS.length}
+            {card?.deckId ?? 'Active Recall Deck'} • Card {flashcardState.currentIndex + 1} of{' '}
+            {flashcards.length}
           </p>
         </div>
 
@@ -98,7 +100,7 @@ export function S14FlashcardWorkspacePage() {
               >
                 <div className="flex items-center justify-between flex-wrap gap-2">
                   <div className="flex flex-wrap gap-1.5">
-                    {card.tags.map((t) => (
+                    {card.tags.map((t: string) => (
                       <Badge key={t} tone="primary">
                         #{t}
                       </Badge>
@@ -217,7 +219,7 @@ export function S14FlashcardWorkspacePage() {
               </div>
               <div style={{ backgroundColor: 'var(--rl-surface-low)' }} className="p-3 rounded-[10px]">
                 <div className="text-[10px] uppercase" style={{ color: 'var(--rl-text-muted)' }}>Deck Size</div>
-                <div className="font-display text-lg font-bold">{INITIAL_FLASHCARDS.length} Sample</div>
+                <div className="font-display text-lg font-bold">{flashcards.length} Cards</div>
               </div>
             </div>
           </Card>
@@ -226,25 +228,27 @@ export function S14FlashcardWorkspacePage() {
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 font-display text-sm font-semibold">
                 <Sparkles className="w-4 h-4" style={{ color: 'var(--rl-on-device-fg)' }} aria-hidden="true" />
-                AI Card Synthesizer
+                Source Card Synthesizer
               </span>
-              <Badge tone="on-device">Phase 02</Badge>
+              <Badge tone="on-device">Extractive</Badge>
             </div>
             <p className="text-xs" style={{ color: 'var(--rl-text-secondary)' }}>
-              Extract mathematical invariants and active recall pairs from local indexed sources.
+              Extract source-grounded active recall pairs from your currently selected library sources.
             </p>
             <Button
               variant="primary"
               size="sm"
               className="w-full"
               iconLeft={<Cpu className="w-3.5 h-3.5" aria-hidden="true" />}
-              onClick={() =>
-                pushToast({
-                  title: 'On-device card synthesis connects in Phase 02',
-                  description: 'Use the sample deck above to test flip & FSRS rating controls.',
-                  variant: 'info',
-                })
-              }
+              onClick={() => {
+                void synthesizeFlashcardsFromSources(selectedSourceIds).then((res) => {
+                  pushToast({
+                    title: res.ok ? `Added ${res.count} flashcards` : 'No new cards synthesized',
+                    description: res.message,
+                    variant: res.ok ? 'success' : 'info',
+                  });
+                });
+              }}
             >
               Synthesize Cards from Sources
             </Button>

@@ -11,6 +11,16 @@ const wordSegmenter =
     ? new Intl.Segmenter(undefined, { granularity: 'word' })
     : null;
 
+function normalizeAsciiEnglishToken(tok: string): string {
+  // Light plural normalization strictly for ASCII English words (>= 4 chars);
+  // never alters Tamil, Japanese, or non-ASCII Unicode tokens.
+  if (!/^[a-z]{4,}$/.test(tok)) return tok;
+  if (tok.endsWith('ies') && tok.length > 4) return `${tok.slice(0, -3)}y`;
+  if (/(sses|xes|ches|shes)$/.test(tok)) return tok.slice(0, -2);
+  if (tok.endsWith('s') && !/(ss|us|is)$/.test(tok)) return tok.slice(0, -1);
+  return tok;
+}
+
 /**
  * Normalizes text into Unicode-aware lowercase tokens (supports English, Tamil, Japanese,
  * mixed-language, and technical identifiers), filtering English stopwords and single-char noise.
@@ -23,7 +33,7 @@ export function tokenize(text: string): string[] {
   if (wordSegmenter) {
     for (const seg of wordSegmenter.segment(normalized)) {
       if (!seg.isWordLike) continue;
-      const tok = seg.segment;
+      const tok = normalizeAsciiEnglishToken(seg.segment);
       if (tok.length > 1 && !STOP_WORDS.has(tok)) {
         out.push(tok);
       } else if (/^[\p{L}\p{N}]$/u.test(tok) && tok.charCodeAt(0) > 127) {
@@ -36,7 +46,8 @@ export function tokenize(text: string): string[] {
 
   const raw = normalized.match(/[\p{L}\p{M}\p{N}_]+/gu);
   if (!raw) return [];
-  for (const tok of raw) {
+  for (const r of raw) {
+    const tok = normalizeAsciiEnglishToken(r);
     if (tok.length > 1 && !STOP_WORDS.has(tok)) {
       out.push(tok);
     }

@@ -289,7 +289,7 @@ export function S12QuizPlayerPage() {
                 >
                   Previous
                 </Button>
-                {quizState.currentIndex < INITIAL_QUIZ_QUESTIONS.length - 1 ? (
+                {quizState.currentIndex < questions.length - 1 ? (
                   <Button
                     variant="primary"
                     size="sm"
@@ -310,7 +310,7 @@ export function S12QuizPlayerPage() {
           {/* Confidence Rating */}
           <Card padding="md" className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <div className="text-xs font-semibold">Self-Assessed Confidence on Q0{quizState.currentIndex + 1}</div>
+              <div className="text-xs font-semibold">Self-Assessed Confidence on Q{quizState.currentIndex + 1}</div>
               <div className="text-[11px]" style={{ color: 'var(--rl-text-secondary)' }}>
                 Calibrates FSRS-4.5 spacing intervals after grading
               </div>
@@ -348,12 +348,12 @@ export function S12QuizPlayerPage() {
             <div className="flex items-center justify-between">
               <h2 className="font-display text-sm font-semibold">Question Map</h2>
               <span className="font-mono text-[11px]" style={{ color: 'var(--rl-text-muted)' }}>
-                {INITIAL_QUIZ_QUESTIONS.length} Total
+                {questions.length} Total
               </span>
             </div>
 
             <div className="grid grid-cols-5 gap-2">
-              {INITIAL_QUIZ_QUESTIONS.map((q, idx) => {
+              {questions.map((q, idx) => {
                 const isCurrent = idx === quizState.currentIndex;
                 const isAnswered = Boolean(quizState.answers[q.id]);
                 const flagged = quizState.flaggedIds.includes(q.id);

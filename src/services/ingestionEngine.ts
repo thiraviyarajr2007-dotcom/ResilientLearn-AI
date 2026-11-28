@@ -247,6 +247,15 @@ export async function ingestSourceInput(params: {
       };
     }
     if (params.fileType === 'PDF') {
+      const header = new TextDecoder('ascii').decode(params.fileBytes.slice(0, 5));
+      if (!header.startsWith('%PDF-')) {
+        return {
+          ok: false,
+          duplicate: false,
+          chunks: [],
+          error: 'Invalid PDF file (missing %PDF- header). For plain text or Markdown, upload a .txt or .md file.',
+        };
+      }
       const pdfPages = await extractPdfPages(params.fileBytes);
       extractedText = pdfPages.join('\n\n');
       pageCount = Math.max(1, pdfPages.length);
@@ -292,7 +301,8 @@ export async function ingestSourceInput(params: {
         chunks: pdfChunks,
       };
     } else {
-      extractedText = normalizeDocumentText(new TextDecoder().decode(params.fileBytes));
+      const decoded = new TextDecoder('utf-8', { fatal: false }).decode(params.fileBytes).replace(/^\uFEFF/, '');
+      extractedText = normalizeDocumentText(decoded);
     }
   } else {
     extractedText = normalizeDocumentText(params.rawText ?? '');

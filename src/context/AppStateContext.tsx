@@ -7,16 +7,22 @@ import {
   INITIAL_TUTOR_MESSAGES,
   SUBJECTS_DATA,
 } from '../data/mockData';
-import { loadPersistedState, savePersistedState } from '../storage/persistence';
 import type {
   ConnectivityStatus,
   ExecutionMode,
+  FlashcardItem,
   LibrarySource,
   MathEngine,
   NotificationItem,
   SubjectRecord,
   TutorMessage,
 } from '../types/domain';
+import {
+  CURRENT_PERSISTENCE_SCHEMA_VERSION,
+  loadPersistedState,
+  savePersistedState,
+  type PersistedSourceSummary,
+} from '../storage/persistence';
 import {
   indexById,
   transitionImportStatus,
@@ -32,7 +38,7 @@ import { ensureUserProfile } from '../services/firestoreRepository';
 import { scheduleNextReview, type FSRSCardState } from '../services/fsrsEngine';
 import { chunkText, ingestSourceInput } from '../services/ingestionEngine';
 import { MultiTabCoordinator } from '../services/multiTabSync';
-import { idbPut, PersistentSyncQueue, writeOpfsFile } from '../services/offlineStorage';
+import { idbDelete, idbGetAll, idbPut, PersistentSyncQueue, writeOpfsFile } from '../services/offlineStorage';
 import {
   generateQuizFromSources,
   scoreQuizAttempt,
@@ -112,6 +118,10 @@ interface AppStateContextValue {
   toggleSourceSelection: (id: string) => void;
   sources: LibrarySource[];
   sourcesById: Map<string, LibrarySource>;
+  getSourceChunks: (sourceId: string) => SourceChunk[];
+  sourceSummaries: Record<string, PersistedSourceSummary>;
+  regenerateSourceSummary: (sourceId: string) => Promise<{ ok: boolean; mode: 'ai' | 'extractive'; message: string }>;
+  deleteUserSource: (sourceId: string) => Promise<void>;
   addImportedSource: (source: LibrarySource) => void;
   ingestDocumentAsync: (params: {
     title: string;
@@ -144,6 +154,8 @@ interface AppStateContextValue {
   submitQuiz: (quizId?: string) => void;
   resetQuiz: () => void;
   flashcardState: FlashcardSessionState;
+  flashcards: FlashcardItem[];
+  synthesizeFlashcardsFromSources: (sourceIds: string[]) => Promise<{ ok: boolean; count: number; mode: 'ai' | 'extractive'; message: string }>;
   flipFlashcard: () => void;
   rateFlashcard: (cardId: string, rating: 1 | 2 | 3 | 4) => void;
   toggleFlashcardShuffle: () => void;
@@ -185,7 +197,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   });
   const [executionEvents, setExecutionEvents] = useState<ExecutionEvent[]>([]);
   const [pendingSyncCount, setPendingSyncCount] = useState(0);
-  const [quizAttempts, setQuizAttempts] = useState<QuizAttempt[]>([]);
+  const [quizAttempts, setQuizAttempts] = useState<QuizAttempt[]>(initial.quizAttempts ?? []);
   const activeAbortRef = useRef<AbortController | null>(null);
   const hydratedUidRef = useRef<string>('guest-local');
   const multiTab = useMemo(() => new MultiTabCoordinator(), []);
@@ -226,8 +238,15 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
       indexedChunksRef.current.set(src.id, chunks);
       engine.addChunks(chunks);
     }
+    const persistedChunks = initial.userChunksBySource ?? {};
+    for (const [sid, list] of Object.entries(persistedChunks)) {
+      if (Array.isArray(list) && list.length > 0) {
+        indexedChunksRef.current.set(sid, list);
+        engine.addChunks(list);
+      }
+    }
     return engine;
-  }, []);
+  }, [initial.userChunksBySource]);
 
   const aiService = useMemo(() => new HybridAIService(retrievalEngine), [retrievalEngine]);
   const syncQueue = useMemo(() => new PersistentSyncQueue(), []);
@@ -262,6 +281,26 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         setZeroEgressActive(nextZeroEgress);
         setExecutionMode(nextMode);
         setCloudConsentGranted(nextConsent);
+        setUserSources(nextPersisted.userSources ?? []);
+        setUserChunksBySource(nextPersisted.userChunksBySource ?? {});
+        setSourceSummaries(nextPersisted.sourceSummaries ?? {});
+        setQuizAttempts(nextPersisted.quizAttempts ?? []);
+        setTutorMessages(
+          nextPersisted.tutorMessages && nextPersisted.tutorMessages.length > 0
+            ? nextPersisted.tutorMessages
+            : INITIAL_TUTOR_MESSAGES
+        );
+        setFlashcards(
+          nextPersisted.flashcards && nextPersisted.flashcards.length > 0
+            ? nextPersisted.flashcards
+            : INITIAL_FLASHCARDS
+        );
+        for (const [sid, list] of Object.entries(nextPersisted.userChunksBySource ?? {})) {
+          if (Array.isArray(list) && list.length > 0) {
+            indexedChunksRef.current.set(sid, list);
+            retrievalEngine.addChunks(list);
+          }
+        }
       }
 
       if (fbUser) {
@@ -283,7 +322,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         });
       }
     });
-  }, [aiService]);
+  }, [aiService, retrievalEngine]);
 
   const signOutAndReset = useCallback(async () => {
     activeAbortRef.current?.abort();
@@ -296,14 +335,31 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     setExecutionEvents([]);
   }, [aiService, currentUser.uid]);
 
-  const [sources, setSources] = useState<LibrarySource[]>(INITIAL_SOURCES);
+  const [userSources, setUserSources] = useState<LibrarySource[]>(initial.userSources ?? []);
+  const [userChunksBySource, setUserChunksBySource] = useState<Record<string, SourceChunk[]>>(
+    initial.userChunksBySource ?? {}
+  );
+  const [sourceSummaries, setSourceSummaries] = useState<Record<string, PersistedSourceSummary>>(
+    initial.sourceSummaries ?? {}
+  );
+  const [flashcards, setFlashcards] = useState<FlashcardItem[]>(
+    initial.flashcards && initial.flashcards.length > 0 ? initial.flashcards : INITIAL_FLASHCARDS
+  );
+  const sources = useMemo(() => {
+    const userIds = new Set(userSources.map((s) => s.id));
+    return [...userSources, ...INITIAL_SOURCES.filter((s) => !userIds.has(s.id))];
+  }, [userSources]);
   const [selectedSourceIds, setSelectedSourceIds] = useState<string[]>(
     initial.selectedSourceIds ?? ['src-vaswani', 'src-goodfellow', 'src-cs224n']
   );
   const [activeLibrarySourceId, setActiveLibrarySourceId] = useState<string>(
     initial.activeLibrarySourceId ?? 'src-vaswani'
   );
-  const [tutorMessages, setTutorMessages] = useState<TutorMessage[]>(INITIAL_TUTOR_MESSAGES);
+  const [tutorMessages, setTutorMessages] = useState<TutorMessage[]>(
+    initial.tutorMessages && initial.tutorMessages.length > 0
+      ? initial.tutorMessages
+      : INITIAL_TUTOR_MESSAGES
+  );
 
   const [quizWorkflowStatus, setQuizWorkflowStatus] = useState<QuizWorkflowStatus>('active');
   const [importWorkflowStatus, setImportWorkflowStatus] = useState<ImportWorkflowStatus>('idle');
@@ -360,11 +416,40 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     document.documentElement.setAttribute('data-high-contrast', String(highContrast));
   }, [highContrast]);
 
+  // Hydrate durable IndexedDB chunks/documents for the active userId on startup/switch
+  useEffect(() => {
+    let active = true;
+    const targetUid = currentUser.uid;
+    void Promise.all([
+      idbGetAll<{ id: string; userId?: string }>('documents').catch(() => []),
+      idbGetAll<SourceChunk>('chunks').catch(() => []),
+    ]).then(([docs, allChunks]) => {
+      if (!active || hydratedUidRef.current !== targetUid) return;
+      const ownedDocIds = new Set(docs.filter((d) => !d.userId || d.userId === targetUid).map((d) => d.id));
+      const grouped: Record<string, SourceChunk[]> = {};
+      for (const ch of allChunks) {
+        if (ownedDocIds.size > 0 && !ownedDocIds.has(ch.sourceId)) continue;
+        if (!grouped[ch.sourceId]) grouped[ch.sourceId] = [];
+        grouped[ch.sourceId].push(ch);
+      }
+      for (const [sid, list] of Object.entries(grouped)) {
+        if (!indexedChunksRef.current.has(sid) && list.length > 0) {
+          indexedChunksRef.current.set(sid, list);
+          retrievalEngine.addChunks(list);
+        }
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [currentUser.uid, retrievalEngine]);
+
   // Persist lightweight domain & UI preferences per userId across navigation & reloads
   useEffect(() => {
     if (hydratedUidRef.current !== currentUser.uid) return;
     savePersistedState(
       {
+        schemaVersion: CURRENT_PERSISTENCE_SCHEMA_VERSION,
         activeSubjectId,
         selectedSourceIds,
         activeLibrarySourceId,
@@ -375,6 +460,12 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         reducedMotion,
         highContrast,
         mathEngine,
+        userSources,
+        userChunksBySource,
+        sourceSummaries,
+        tutorMessages: tutorMessages.slice(-40),
+        flashcards,
+        quizAttempts: quizAttempts.slice(0, 50),
         activeQuizId: quizState.activeQuizId,
         quizStartedAt: quizState.startedAt,
         quizDeadlineAt: quizState.deadlineAt,
@@ -400,6 +491,12 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     reducedMotion,
     highContrast,
     mathEngine,
+    userSources,
+    userChunksBySource,
+    sourceSummaries,
+    tutorMessages,
+    flashcards,
+    quizAttempts,
     quizState.activeQuizId,
     quizState.startedAt,
     quizState.deadlineAt,
@@ -485,12 +582,38 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
       indexedChunksRef.current.set(source.id, chunks);
       retrievalEngine.addChunks(chunks);
       aiService.invalidateSourceCache(source.id);
-      setSources((prev) => {
+      setUserChunksBySource((prev) => ({ ...prev, [source.id]: chunks }));
+      setUserSources((prev) => {
         if (prev.some((s) => s.id === source.id)) return prev;
         return [source, ...prev];
       });
       setActiveLibrarySourceId(source.id);
       setSelectedSourceIds((prev) => (prev.includes(source.id) ? prev : [source.id, ...prev]));
+    },
+    [retrievalEngine, aiService]
+  );
+
+  const getSourceChunks = useCallback((sourceId: string): SourceChunk[] => {
+    return indexedChunksRef.current.get(sourceId) ?? userChunksBySource[sourceId] ?? [];
+  }, [userChunksBySource]);
+
+  const deleteUserSource = useCallback(
+    async (sourceId: string) => {
+      const existing = indexedChunksRef.current.get(sourceId) ?? [];
+      for (const ch of existing) {
+        await idbDelete('chunks', ch.id).catch(() => {});
+      }
+      await idbDelete('documents', sourceId).catch(() => {});
+      indexedChunksRef.current.delete(sourceId);
+      retrievalEngine.removeSource(sourceId);
+      aiService.invalidateSourceCache(sourceId);
+      setUserSources((prev) => prev.filter((s) => s.id !== sourceId));
+      setUserChunksBySource((prev) => {
+        const next = { ...prev };
+        delete next[sourceId];
+        return next;
+      });
+      setSelectedSourceIds((prev) => prev.filter((id) => id !== sourceId));
     },
     [retrievalEngine, aiService]
   );
@@ -558,7 +681,8 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         similarityScore: 1,
       };
 
-      setSources((prev) => [libraryEntry, ...prev.filter((s) => s.id !== libraryEntry.id)]);
+      setUserChunksBySource((prev) => ({ ...prev, [doc.id]: res.chunks }));
+      setUserSources((prev) => [libraryEntry, ...prev.filter((s) => s.id !== libraryEntry.id)]);
       setActiveLibrarySourceId(libraryEntry.id);
       setSelectedSourceIds((prev) => (prev.includes(libraryEntry.id) ? prev : [libraryEntry.id, ...prev]));
       void trackLearningEvent('document_imported', {
@@ -591,6 +715,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         durationSec: params.durationSec,
         chunks: selectedChunks,
         fallbackQuestions: INITIAL_QUIZ_QUESTIONS,
+        allowFallback: selectedSourceIds.length === 0,
       });
       setGeneratedQuizzes((prev) => ({ ...prev, [session.id]: session }));
       const now = Date.now();
@@ -640,10 +765,15 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
-  const setQuizIndex = useCallback((idx: number) => {
-    const bounded = Math.max(0, Math.min(INITIAL_QUIZ_QUESTIONS.length - 1, idx));
-    setQuizState((prev) => ({ ...prev, currentIndex: bounded }));
-  }, []);
+  const setQuizIndex = useCallback(
+    (idx: number) => {
+      const activeQuestions =
+        generatedQuizzes[quizState.activeQuizId]?.questions ?? INITIAL_QUIZ_QUESTIONS;
+      const bounded = Math.max(0, Math.min(Math.max(0, activeQuestions.length - 1), idx));
+      setQuizState((prev) => ({ ...prev, currentIndex: bounded }));
+    },
+    [generatedQuizzes, quizState.activeQuizId]
+  );
 
   const setQuizConfidence = useCallback((questionId: string, level: 1 | 2 | 3) => {
     setQuizState((prev) => ({
@@ -750,10 +880,10 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         ...prev,
         ratings: { ...prev.ratings, [cardId]: rating },
         isFlipped: false,
-        currentIndex: (prev.currentIndex + 1) % INITIAL_FLASHCARDS.length,
+        currentIndex: (prev.currentIndex + 1) % Math.max(1, flashcards.length),
       }));
     },
-    [currentUser, syncQueue]
+    [currentUser, syncQueue, flashcards.length]
   );
 
   const abortActiveInference = useCallback(() => {
@@ -769,6 +899,16 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
 
       try {
         domainEventBus.emit('InferenceStarted', { task, executionMode });
+        const conversationHistory =
+          task === 'tutor'
+            ? tutorMessages
+                .filter((m) => !m.id.startsWith('msg-demo'))
+                .slice(-6)
+                .map((m) => ({
+                  role: (m.role === 'student' ? 'user' : 'assistant') as 'user' | 'assistant',
+                  content: m.content,
+                }))
+            : undefined;
         const result = await aiService.execute(
           {
             requestId: `req-${Date.now()}`,
@@ -776,6 +916,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
             task,
             prompt,
             sourceIds: sourceIds ?? selectedSourceIds,
+            conversationHistory,
             policy: {
               executionMode,
               cloudConsentGranted,
@@ -816,7 +957,115 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         }
       }
     },
-    [aiService, currentUser.uid, selectedSourceIds, executionMode, cloudConsentGranted, zeroEgressActive, connectivity]
+    [aiService, currentUser.uid, selectedSourceIds, executionMode, cloudConsentGranted, zeroEgressActive, connectivity, tutorMessages]
+  );
+
+  const regenerateSourceSummary = useCallback(
+    async (sourceId: string): Promise<{ ok: boolean; mode: 'ai' | 'extractive'; message: string }> => {
+      const src = sources.find((s) => s.id === sourceId);
+      const chunks = getSourceChunks(sourceId);
+      if (!src) {
+        return { ok: false, mode: 'extractive', message: 'Source document not found.' };
+      }
+      const rawText = chunks.length > 0 ? chunks.map((c) => c.text).join('\n\n') : src.excerpt;
+      const sentences = rawText
+        .split(/(?<=[.!?।。！？])\s+/u)
+        .map((s) => s.trim())
+        .filter((s) => s.length > 10);
+
+      // Try AI synthesis when policy allows; otherwise fall back to deterministic extractive synthesis
+      const aiRes = await runGroundedInference(
+        'summarize',
+        `Summarize "${src.title}" concisely into key concepts and exam focus points using only this source.`,
+        [sourceId]
+      );
+      if (aiRes.ok && aiRes.text.trim()) {
+        const entry: PersistedSourceSummary = {
+          summary: aiRes.text.trim(),
+          keyConcepts: sentences.slice(0, 4),
+          examFocus: sentences[0] ?? src.excerpt,
+          mode: 'ai',
+          updatedAt: Date.now(),
+        };
+        setSourceSummaries((prev) => ({ ...prev, [sourceId]: entry }));
+        return { ok: true, mode: 'ai', message: `AI summary generated (${aiRes.modelId}).` };
+      }
+
+      const extractiveSummary =
+        sentences.slice(0, 5).join(' ') || src.excerpt || 'No extractable text available.';
+      const entry: PersistedSourceSummary = {
+        summary: extractiveSummary,
+        keyConcepts: sentences.slice(0, 4),
+        examFocus: sentences[sentences.length - 1] ?? extractiveSummary,
+        mode: 'extractive',
+        updatedAt: Date.now(),
+      };
+      setSourceSummaries((prev) => ({ ...prev, [sourceId]: entry }));
+      return {
+        ok: true,
+        mode: 'extractive',
+        message: 'Extractive local summary generated from source passages.',
+      };
+    },
+    [sources, getSourceChunks, runGroundedInference]
+  );
+
+  const synthesizeFlashcardsFromSources = useCallback(
+    async (sourceIds: string[]): Promise<{ ok: boolean; count: number; mode: 'ai' | 'extractive'; message: string }> => {
+      const targetIds = sourceIds.length > 0 ? sourceIds : selectedSourceIds;
+      const newCards: FlashcardItem[] = [];
+      const existingQuestions = new Set(flashcards.map((c) => c.question.trim().toLowerCase()));
+
+      for (const sid of targetIds) {
+        const src = sources.find((s) => s.id === sid);
+        if (!src) continue;
+        const chunks = getSourceChunks(sid);
+        const text = chunks.length > 0 ? chunks.map((c) => c.text).join('\n\n') : src.excerpt;
+        const sentences = text
+          .split(/(?<=[.!?।。！？])\s+/u)
+          .map((s) => s.trim())
+          .filter((s) => s.length > 15);
+
+        for (let i = 0; i < Math.min(4, sentences.length); i++) {
+          const sent = sentences[i];
+          const q = `From "${src.title}" (concept ${i + 1}): What key principle is stated regarding ${sent.split(/\s+/).slice(0, 4).join(' ')}...?`;
+          if (existingQuestions.has(q.toLowerCase())) continue;
+          existingQuestions.add(q.toLowerCase());
+          newCards.push({
+            id: `fc-${sid}-${Date.now()}-${i}`,
+            deckId: src.title,
+            difficulty: 'Medium',
+            question: q,
+            answer: sent,
+            hint: `Review ${src.title} (${src.citationAnchor}).`,
+            keyInvariant: sent,
+            sourceCitation: `${src.title} • ${src.citationAnchor}`,
+            stabilityDays: 1.5,
+            retrievability: 0.9,
+            tags: ['Source-Grounded', src.subjectCode],
+          });
+        }
+      }
+
+      if (newCards.length === 0) {
+        return {
+          ok: false,
+          count: 0,
+          mode: 'extractive',
+          message: 'No new unique concepts found in the selected sources.',
+        };
+      }
+
+      setFlashcards((prev) => [...newCards, ...prev]);
+      setFlashcardState((prev) => ({ ...prev, currentIndex: 0, isFlipped: false }));
+      return {
+        ok: true,
+        count: newCards.length,
+        mode: 'extractive',
+        message: `Synthesized ${newCards.length} source-grounded flashcards.`,
+      };
+    },
+    [selectedSourceIds, flashcards, sources, getSourceChunks]
   );
 
   const toggleFlashcardShuffle = useCallback(() => {
@@ -862,6 +1111,10 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         toggleSourceSelection,
         sources,
         sourcesById,
+        getSourceChunks,
+        sourceSummaries,
+        regenerateSourceSummary,
+        deleteUserSource,
         addImportedSource,
         ingestDocumentAsync,
         generatedQuizzes,
@@ -883,6 +1136,8 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         submitQuiz,
         resetQuiz,
         flashcardState,
+        flashcards,
+        synthesizeFlashcardsFromSources,
         flipFlashcard,
         rateFlashcard,
         toggleFlashcardShuffle,

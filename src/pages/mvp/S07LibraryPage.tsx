@@ -87,27 +87,29 @@ export function S07LibraryPage() {
         {SUBJECTS_DATA.map((sub) => {
           const subjectSources = sources.filter((s) => s.subjectId === sub.id);
           return (
-            <Card key={sub.id} padding="md" className="flex items-center gap-4">
-              <Folder
-                size={0.75}
-                color={sub.accentVariant === 'on-device' ? '#10B981' : sub.accentVariant === 'cloud' ? '#3B82F6' : '#635BFF'}
-                label={sub.code}
-                items={subjectSources.slice(0, 3).map((s) => ({
-                  id: s.id,
-                  label: s.title,
-                  content: (
-                    <span className="text-[9px] font-mono truncate block px-1">
-                      {s.fileType}
-                    </span>
-                  ),
-                }))}
-                onItemClick={(_item, idx) => {
-                  const target = subjectSources[idx];
-                  if (target) navigate(ROUTES.summarize(target.id));
-                }}
-              />
-              <div className="min-w-0">
-                <div className="font-display text-sm font-semibold truncate">{sub.title}</div>
+            <Card key={sub.id} padding="md" className="flex items-center gap-4 min-w-0">
+              <div className="w-20 h-16 shrink-0 flex items-center justify-center overflow-visible">
+                <Folder
+                  size={0.72}
+                  color={sub.accentVariant === 'on-device' ? '#10B981' : sub.accentVariant === 'cloud' ? '#3B82F6' : '#635BFF'}
+                  label={sub.code}
+                  items={subjectSources.slice(0, 3).map((s) => ({
+                    id: s.id,
+                    label: s.title,
+                    content: (
+                      <span className="text-[9px] font-mono truncate block px-1">
+                        {s.fileType}
+                      </span>
+                    ),
+                  }))}
+                  onItemClick={(_item, idx) => {
+                    const target = subjectSources[idx];
+                    if (target) navigate(ROUTES.summarize(target.id));
+                  }}
+                />
+              </div>
+              <div className="min-w-0 flex-1 space-y-0.5">
+                <div className="font-display text-sm font-semibold leading-snug break-words">{sub.title}</div>
                 <div className="text-xs" style={{ color: 'var(--rl-text-secondary)' }}>
                   {subjectSources.length} local source(s)
                 </div>

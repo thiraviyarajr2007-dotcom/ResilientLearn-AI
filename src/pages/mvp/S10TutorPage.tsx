@@ -106,7 +106,7 @@ export function S10TutorPage() {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-5 overflow-x-hidden">
       {/* Studio Status Strip */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div className="space-y-1">
@@ -148,7 +148,7 @@ export function S10TutorPage() {
       {/* 3-Pane Socratic Studio */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* Left Pane: Active Scope (3 cols) */}
-        <Card padding="md" className="lg:col-span-3 space-y-4">
+        <Card padding="md" className="lg:col-span-3 space-y-4 min-w-0">
           <div className="flex items-center justify-between">
             <h2 className="font-display text-sm font-semibold">Active Scope</h2>
             <Badge tone="primary">{activeSources.length} Sources</Badge>
@@ -158,7 +158,7 @@ export function S10TutorPage() {
           </p>
 
           <div className="space-y-2">
-            {sources.slice(0, 4).map((src) => {
+            {sources.slice(0, 8).map((src) => {
               const checked = selectedSourceIds.includes(src.id);
               return (
                 <button
@@ -213,7 +213,7 @@ export function S10TutorPage() {
         </Card>
 
         {/* Center Pane: Socratic Dialogue (6 cols) */}
-        <Card padding="md" className="lg:col-span-6 space-y-4">
+        <Card padding="md" className="lg:col-span-6 space-y-4 min-w-0">
           <div className="flex items-center justify-between flex-wrap gap-2 pb-2" style={{ borderBottom: '1px solid var(--rl-border-default)' }}>
             <div className="text-xs font-medium" style={{ color: 'var(--rl-text-secondary)' }}>
               Socratic guidance active: direct answers deferred for guided derivation.
@@ -252,7 +252,17 @@ export function S10TutorPage() {
                       <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
                       Grounded Socratic Tutor
                     </span>
-                    <Badge tone="on-device">Sample Reference Turn</Badge>
+                    <Badge tone={msg.engine === 'cloud' ? 'cloud' : msg.engine === 'on-device' ? 'on-device' : 'neutral'}>
+                      {msg.id.startsWith('msg-demo')
+                        ? 'Sample Reference Turn'
+                        : msg.engine === 'cloud'
+                          ? 'Cloud AI'
+                          : msg.engine === 'on-device'
+                            ? 'On-Device AI'
+                            : msg.engine === 'retrieval-only'
+                              ? 'Retrieval-Only'
+                              : 'Policy / Error'}
+                    </Badge>
                   </div>
 
                   <p className="text-xs sm:text-[13px] leading-relaxed" style={{ color: 'var(--rl-text-primary)' }}>

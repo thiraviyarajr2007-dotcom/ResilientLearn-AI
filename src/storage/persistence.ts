@@ -1,13 +1,33 @@
-import type { ConnectivityStatus, ExecutionMode, MathEngine, QuizAttempt, QuizQuestion } from '../types/domain';
+import type {
+  ConnectivityStatus,
+  ExecutionMode,
+  FlashcardItem,
+  LibrarySource,
+  MathEngine,
+  QuizAttempt,
+  QuizQuestion,
+  SourceChunk,
+  TutorMessage,
+} from '../types/domain';
 
 const STATE_STORAGE_PREFIX = 'rl_app_state_v2';
+export const CURRENT_PERSISTENCE_SCHEMA_VERSION = 2;
 
 export function getUserStorageKey(userId: string = 'guest-local'): string {
   const safeId = userId.replace(/[^a-zA-Z0-9._-]/g, '_');
   return `${STATE_STORAGE_PREFIX}_${safeId}`;
 }
 
+export interface PersistedSourceSummary {
+  summary: string;
+  keyConcepts: string[];
+  examFocus: string;
+  mode: 'ai' | 'extractive';
+  updatedAt: number;
+}
+
 export interface PersistedAppState {
+  schemaVersion?: number;
   activeSubjectId: string;
   selectedSourceIds: string[];
   activeLibrarySourceId: string;
@@ -18,6 +38,12 @@ export interface PersistedAppState {
   reducedMotion: boolean;
   highContrast: boolean;
   mathEngine: MathEngine;
+  userSources?: LibrarySource[];
+  userChunksBySource?: Record<string, SourceChunk[]>;
+  sourceSummaries?: Record<string, PersistedSourceSummary>;
+  tutorMessages?: TutorMessage[];
+  flashcards?: FlashcardItem[];
+  processedAttemptIds?: string[];
   activeQuizId?: string;
   quizStartedAt?: number;
   quizDeadlineAt?: number;
