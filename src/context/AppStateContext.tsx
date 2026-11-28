@@ -167,7 +167,9 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
       (typeof navigator !== 'undefined' && navigator.onLine === false ? 'offline' : 'online')
   );
   const [zeroEgressActive, setZeroEgressActive] = useState(initial.zeroEgressActive ?? true);
-  const [cloudConsentGranted, setCloudConsentGranted] = useState(false);
+  const [cloudConsentGranted, setCloudConsentGranted] = useState(
+    (initial.zeroEgressActive ?? true) ? false : (initial.cloudConsentGranted ?? false)
+  );
   const [reducedMotion, setReducedMotion] = useState(initial.reducedMotion ?? false);
   const [highContrast, setHighContrast] = useState(initial.highContrast ?? false);
   const [mathEngine, setMathEngine] = useState<MathEngine>(initial.mathEngine ?? 'katex');
@@ -185,6 +187,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   const [pendingSyncCount, setPendingSyncCount] = useState(0);
   const [quizAttempts, setQuizAttempts] = useState<QuizAttempt[]>([]);
   const activeAbortRef = useRef<AbortController | null>(null);
+  const hydratedUidRef = useRef<string>('guest-local');
   const multiTab = useMemo(() => new MultiTabCoordinator(), []);
 
   useEffect(() => {
@@ -200,15 +203,15 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     };
   }, [multiTab]);
 
-  // Real-time privacy enforcement: abort in-flight cloud requests immediately when local-only is enabled
+  // Real-time privacy enforcement: abort in-flight cloud requests immediately when local-only is enabled or cloud consent is revoked
   useEffect(() => {
-    if (zeroEgressActive || executionMode === 'local-only') {
+    if (zeroEgressActive || executionMode === 'local-only' || !cloudConsentGranted) {
       activeAbortRef.current?.abort();
       activeAbortRef.current = null;
     }
     domainEventBus.emit('PrivacyPolicyChanged', { zeroEgressActive, executionMode });
     multiTab.broadcast({ kind: 'privacy_policy', zeroEgressActive, executionMode });
-  }, [zeroEgressActive, executionMode, multiTab]);
+  }, [zeroEgressActive, executionMode, cloudConsentGranted, multiTab]);
 
   const indexedChunksRef = useRef<Map<string, SourceChunk[]>>(new Map());
 
@@ -243,6 +246,24 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     return subscribeAuthState((fbUser) => {
+      const nextUid = fbUser ? fbUser.uid : 'guest-local';
+      if (nextUid !== hydratedUidRef.current) {
+        activeAbortRef.current?.abort();
+        activeAbortRef.current = null;
+        aiService.invalidateUserCache(hydratedUidRef.current);
+
+        // Hydrate account-scoped preferences & consent strictly from nextUid's storage
+        const nextPersisted = loadPersistedState(nextUid);
+        const nextZeroEgress = nextPersisted.zeroEgressActive ?? true;
+        const nextMode = nextPersisted.executionMode ?? 'auto';
+        const nextConsent = nextZeroEgress ? false : (nextPersisted.cloudConsentGranted ?? false);
+
+        hydratedUidRef.current = nextUid;
+        setZeroEgressActive(nextZeroEgress);
+        setExecutionMode(nextMode);
+        setCloudConsentGranted(nextConsent);
+      }
+
       if (fbUser) {
         setCurrentUser({
           uid: fbUser.uid,
@@ -262,13 +283,14 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         });
       }
     });
-  }, []);
+  }, [aiService]);
 
   const signOutAndReset = useCallback(async () => {
     activeAbortRef.current?.abort();
     activeAbortRef.current = null;
     aiService.invalidateUserCache(currentUser.uid);
     await signOutAccount();
+    setCloudConsentGranted(false);
     setTutorMessages(INITIAL_TUTOR_MESSAGES);
     setQuizAttempts([]);
     setExecutionEvents([]);
@@ -340,6 +362,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
 
   // Persist lightweight domain & UI preferences per userId across navigation & reloads
   useEffect(() => {
+    if (hydratedUidRef.current !== currentUser.uid) return;
     savePersistedState(
       {
         activeSubjectId,
@@ -348,6 +371,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         executionMode,
         connectivity,
         zeroEgressActive,
+        cloudConsentGranted,
         reducedMotion,
         highContrast,
         mathEngine,
@@ -372,6 +396,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     executionMode,
     connectivity,
     zeroEgressActive,
+    cloudConsentGranted,
     reducedMotion,
     highContrast,
     mathEngine,

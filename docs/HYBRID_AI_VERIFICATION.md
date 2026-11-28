@@ -1,9 +1,7 @@
-# Hybrid AI Verification (`src/services/aiService.ts`)
+# Hybrid AI Verification Report
 
-- **SDK API:** `getGenerativeModel(ai, { mode: InferenceMode.*, inCloudParams })` from `firebase/ai` (`firebase@^13.4.0`).
-- **Modes Mapped:**
-  - `auto` + cloud consent -> `InferenceMode.PREFER_ON_DEVICE`
-  - `local-only` or `zeroEgressEnforced` -> `InferenceMode.ONLY_ON_DEVICE` (`inCloudParams: undefined`)
-  - `cloud` + cloud consent -> `InferenceMode.ONLY_IN_CLOUD`
-- **Provenance:** Reads `result.inferenceSource` (`InferenceSource.ON_DEVICE` vs `InferenceSource.IN_CLOUD`) rather than guessing execution location.
-- **Automated Test:** `tests/phase11_6.test.ts` (mocked `firebase/ai` SDK verification). Live Chrome 139+ on-device + cloud fallback requires manual browser run with App Check configured.
+- **SDK Integration:** `firebase/ai` (`getAI`, `GoogleAIBackend`, `getGenerativeModel`, `InferenceMode`, `InferenceSource`).
+- **Arbiter Enforcement:** `evaluateArbiterPolicy()` fails closed when `zeroEgressEnforced: true`, `executionMode === 'local-only'`, or `cloudConsentGranted === false`.
+- **Unit & Integration Tests:** **PASS** (`tests/phase11_6.test.ts`, `tests/phase11_8.test.ts`, `tests/phase11_10.test.ts`, `tests/phase11_11_consent.test.ts`).
+- **Live Local Smoke Test (`http://localhost:5173/tutor`):** **BLOCKED** — Chrome DevTools MCP returned `ENOENT` for `C:\Users\user\AppData\Local\Google\Chrome\User Data\DevToolsActivePort`.
+- **On-Device Inference:** Requires Chrome Built-in AI (`window.ai.languageModel`) with downloaded Gemini Nano weights; not testable in headless/unconnected Chrome.

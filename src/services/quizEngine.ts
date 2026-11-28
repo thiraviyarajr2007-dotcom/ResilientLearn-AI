@@ -34,7 +34,7 @@ export function generateQuizFromSources(params: {
     nowMs = Date.now(),
   } = params;
 
-  const targetCount = Math.max(1, Math.min(20, questionCount));
+  const targetCount = Math.max(1, Math.min(25, questionCount));
   const id = `quiz-${nowMs}-${Math.random().toString(36).slice(2, 6)}`;
   const generated: QuizQuestion[] = [];
 

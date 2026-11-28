@@ -27,6 +27,9 @@ export function S10TutorPage() {
     tutorMessages,
     appendTutorMessage,
     runGroundedInference,
+    zeroEgressActive,
+    cloudConsentGranted,
+    setCloudConsentGranted,
     pushToast,
   } = useAppState();
 
@@ -116,7 +119,26 @@ export function S10TutorPage() {
           </h1>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <ExecutionBadge mode="airgap" label="Local-First Privacy" />
+          {!zeroEgressActive && !cloudConsentGranted && (
+            <Button
+              variant="primary"
+              size="sm"
+              onClick={() => {
+                setCloudConsentGranted(true);
+                pushToast({
+                  title: 'Cloud AI consent granted',
+                  description: 'You can now use online AI fallback when needed.',
+                  variant: 'success',
+                });
+              }}
+            >
+              Allow Cloud AI
+            </Button>
+          )}
+          <ExecutionBadge
+            mode={zeroEgressActive ? 'airgap' : cloudConsentGranted ? 'cloud' : 'on-device'}
+            label={zeroEgressActive ? 'Private Mode' : cloudConsentGranted ? 'Cloud Consent Granted' : 'Local-First'}
+          />
           <Button variant="secondary" size="sm" onClick={() => navigate('/observability')}>
             View AI Activity
           </Button>
@@ -182,10 +204,10 @@ export function S10TutorPage() {
           >
             <div className="font-semibold flex items-center gap-1.5" style={{ color: 'var(--rl-on-device-fg)' }}>
               <Lock className="w-3.5 h-3.5" aria-hidden="true" />
-              Zero-Cloud Grounding
+              Local BM25 Grounding
             </div>
             <p style={{ color: 'var(--rl-text-secondary)' }}>
-              Passages shown are illustrative reference chunks; live embedding retrieval binds in Phase 02.
+              Passages are retrieved locally via BM25 lexical scoring. Cloud AI only receives your prompt and up to 4 retrieved excerpts when explicit consent is granted.
             </p>
           </div>
         </Card>

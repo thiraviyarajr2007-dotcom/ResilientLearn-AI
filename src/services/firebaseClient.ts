@@ -375,7 +375,11 @@ export async function signUpWithEmail(
 export async function resendVerificationEmail(): Promise<void> {
   const auth = getFirebaseAuth();
   if (!auth?.currentUser) throw new Error('Sign in first to resend the verification email.');
-  await sendEmailVerification(auth.currentUser);
+  try {
+    await sendEmailVerification(auth.currentUser);
+  } catch (err) {
+    throw new Error(mapAuthError(err));
+  }
 }
 
 export async function refreshCurrentUser(): Promise<User | null> {

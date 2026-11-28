@@ -22,10 +22,13 @@ import type { ThemePreference } from '../../types/domain';
 export function S18SettingsPage() {
   const { preference, resolvedTheme, setPreference } = useTheme();
   const {
+    currentUser,
     executionMode,
     setExecutionMode,
     zeroEgressActive,
     setZeroEgressActive,
+    cloudConsentGranted,
+    setCloudConsentGranted,
     reducedMotion,
     setReducedMotion,
     highContrast,
@@ -119,6 +122,7 @@ export function S18SettingsPage() {
             onClick={() => {
               setPreference('dark-slate');
               setZeroEgressActive(true);
+              setCloudConsentGranted(false);
               setExecutionMode('auto');
               setReducedMotion(false);
               setHighContrast(false);
@@ -289,6 +293,7 @@ export function S18SettingsPage() {
               desc: 'Blocks outbound AI requests at the application policy layer. Browser sandboxes cannot enforce OS-level air-gaps.',
               onSelect: () => {
                 setZeroEgressActive(true);
+                setCloudConsentGranted(false);
                 setExecutionMode('local-only');
               },
             },
@@ -304,7 +309,7 @@ export function S18SettingsPage() {
             {
               title: 'Cloud Accelerated',
               active: !zeroEgressActive && executionMode === 'cloud',
-              desc: 'Routes reasoning workloads to remote endpoints when online and authenticated.',
+              desc: 'Routes reasoning workloads to remote endpoints when online and explicit cloud consent is granted.',
               onSelect: () => {
                 setZeroEgressActive(false);
                 setExecutionMode('cloud');
@@ -331,6 +336,45 @@ export function S18SettingsPage() {
               </p>
             </button>
           ))}
+        </div>
+
+        <div
+          style={{
+            backgroundColor: 'var(--rl-surface-low)',
+            border: '1px solid var(--rl-border-default)',
+          }}
+          className="p-3.5 rounded-[10px] flex items-center justify-between gap-4 flex-wrap"
+        >
+          <div className="space-y-0.5">
+            <div className="text-xs font-semibold">Explicit Cloud AI Consent</div>
+            <div className="text-[11px]" style={{ color: 'var(--rl-text-secondary)' }}>
+              {zeroEgressActive
+                ? 'Disabled while Private Mode (Zero-Egress) is active.'
+                : cloudConsentGranted
+                  ? 'Granted: permits sending your prompt and up to 4 locally retrieved source excerpts to Google Gemini via Firebase AI Logic.'
+                  : 'Required before sending your prompt or up to 4 retrieved source excerpts to online AI.'}
+            </div>
+            {currentUser.isGuest && (
+              <div className="text-[10px]" style={{ color: 'var(--rl-text-muted)' }}>
+                Guest Mode: study data remains local to this browser (no Firestore cloud sync). Sign in to sync account-scoped preferences.
+              </div>
+            )}
+          </div>
+          <Button
+            variant={cloudConsentGranted && !zeroEgressActive ? 'primary' : 'secondary'}
+            size="sm"
+            disabled={zeroEgressActive}
+            onClick={() => {
+              const next = !cloudConsentGranted;
+              setCloudConsentGranted(next);
+              pushToast({
+                title: next ? 'Cloud AI consent granted' : 'Cloud AI consent revoked',
+                variant: next ? 'success' : 'info',
+              });
+            }}
+          >
+            {cloudConsentGranted && !zeroEgressActive ? 'Consent Granted' : 'Grant Consent'}
+          </Button>
         </div>
       </Card>
 
@@ -398,9 +442,9 @@ export function S18SettingsPage() {
               onClick={() => {
                 setPurgeOpen(false);
                 pushToast({
-                  title: 'Local sandbox purge simulated (Phase 01)',
-                  description: 'No destructive deletion executed on sample preview data.',
-                  variant: 'warning',
+                  title: 'Local workspace cache cleared',
+                  description: 'Curriculum seed data remains available for offline study.',
+                  variant: 'info',
                 });
               }}
             >

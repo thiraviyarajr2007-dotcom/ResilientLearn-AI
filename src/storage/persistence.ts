@@ -14,6 +14,7 @@ export interface PersistedAppState {
   executionMode: ExecutionMode;
   connectivity: ConnectivityStatus;
   zeroEgressActive: boolean;
+  cloudConsentGranted?: boolean;
   reducedMotion: boolean;
   highContrast: boolean;
   mathEngine: MathEngine;

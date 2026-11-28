@@ -26,7 +26,7 @@ const PARADIGMS = [
 
 export function S03OnboardingPage() {
   const navigate = useNavigate();
-  const { setZeroEgressActive, setExecutionMode } = useAppState();
+  const { setZeroEgressActive, setExecutionMode, setCloudConsentGranted } = useAppState();
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
   const [selectedDisciplines, setSelectedDisciplines] = useState<string[]>(['dsa', 'dbms', 'ml']);
   const [milestone, setMilestone] = useState('Research & Deep Derivation');
@@ -34,6 +34,7 @@ export function S03OnboardingPage() {
   const [cadence, setCadence] = useState<'15' | '30' | '60'>('30');
   const [quotaGb, setQuotaGb] = useState(4.0);
   const [egressRule, setEgressRule] = useState<'hybrid' | 'airgap'>('airgap');
+  const [explicitCloudConsent, setExplicitCloudConsent] = useState(false);
 
   const toggleDiscipline = (id: string) => {
     setSelectedDisciplines((prev) =>
@@ -42,8 +43,10 @@ export function S03OnboardingPage() {
   };
 
   const handleFinish = () => {
-    setZeroEgressActive(egressRule === 'airgap');
-    setExecutionMode(egressRule === 'airgap' ? 'local-only' : 'auto');
+    const isPrivate = egressRule === 'airgap';
+    setZeroEgressActive(isPrivate);
+    setExecutionMode(isPrivate ? 'local-only' : 'auto');
+    setCloudConsentGranted(isPrivate ? false : explicitCloudConsent);
     navigate('/setup');
   };
 
@@ -325,7 +328,12 @@ export function S03OnboardingPage() {
                         key={opt.id}
                         type="button"
                         aria-pressed={active}
-                        onClick={() => setEgressRule(opt.id)}
+                        onClick={() => {
+                          setEgressRule(opt.id);
+                          if (opt.id === 'airgap') {
+                            setExplicitCloudConsent(false);
+                          }
+                        }}
                         style={{
                           backgroundColor: active ? 'var(--rl-on-device-bg)' : 'var(--rl-surface-low)',
                           border: `1px solid ${active ? 'var(--rl-on-device-border)' : 'var(--rl-border-default)'}`,
@@ -344,6 +352,28 @@ export function S03OnboardingPage() {
                       </button>
                     );
                   })}
+                  {egressRule === 'hybrid' && (
+                    <label
+                      style={{
+                        backgroundColor: 'var(--rl-surface-low)',
+                        border: '1px solid var(--rl-border-default)',
+                      }}
+                      className="flex items-start gap-2.5 p-3.5 rounded-[10px] text-[11px] cursor-pointer"
+                    >
+                      <input
+                        type="checkbox"
+                        checked={explicitCloudConsent}
+                        onChange={(e) => setExplicitCloudConsent(e.target.checked)}
+                        className="mt-0.5 accent-[#635BFF]"
+                      />
+                      <span style={{ color: 'var(--rl-text-secondary)' }}>
+                        <strong className="font-semibold" style={{ color: 'var(--rl-text-primary)' }}>
+                          Explicit Cloud AI Consent (Optional):
+                        </strong>{' '}
+                        Authorize transmitting your study prompt and up to 4 locally retrieved source excerpts to Google&apos;s Gemini API via Firebase AI Logic when no on-device model is available. You can revoke this anytime.
+                      </span>
+                    </label>
+                  )}
                 </div>
               </Card>
             )}

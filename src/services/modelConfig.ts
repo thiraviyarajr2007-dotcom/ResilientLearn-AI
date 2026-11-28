@@ -1,4 +1,6 @@
-export const DEFAULT_CLOUD_AI_MODEL = 'gemini-2.5-flash';
+import { ThinkingLevel, type GenerationConfig } from 'firebase/ai';
+
+export const DEFAULT_CLOUD_AI_MODEL = 'gemini-3.5-flash-lite';
 
 export interface ModelCapabilityProfile {
   modelId: string;
@@ -76,13 +78,20 @@ export function getModelCapabilities(modelId: string): ModelCapabilityProfile {
 }
 
 /**
- * Builds model-safe generationConfig, omitting `thinkingBudget` on models
- * that do not support it (such as gemini-3.5-flash-lite).
+ * Builds model-safe generationConfig, omitting `thinkingBudget` on Gemini 3.x+
+ * models (which use `thinkingLevel` instead and error if both are set).
  */
 export function buildSafeGenerationConfig(
   modelId: string,
-  opts: { temperature?: number; maxOutputTokens?: number; thinkingBudget?: number }
-): { temperature: number; maxOutputTokens: number; thinkingConfig?: { thinkingBudget: number } } {
+  opts: {
+    temperature?: number;
+    maxOutputTokens?: number;
+    thinkingBudget?: number;
+    thinkingLevel?: ThinkingLevel;
+    responseMimeType?: string;
+    responseSchema?: GenerationConfig['responseSchema'];
+  }
+): GenerationConfig {
   const caps = getModelCapabilities(modelId);
   const maxOutputTokens = Math.min(
     caps.maxOutputTokensCap,
@@ -90,13 +99,19 @@ export function buildSafeGenerationConfig(
   );
   const temperature = Math.min(2, Math.max(0, opts.temperature ?? 0.2));
 
-  if (caps.supportsThinkingBudget && typeof opts.thinkingBudget === 'number') {
-    return {
-      temperature,
-      maxOutputTokens,
-      thinkingConfig: { thinkingBudget: opts.thinkingBudget },
-    };
+  const config: GenerationConfig = { temperature, maxOutputTokens };
+  if (opts.responseMimeType) {
+    config.responseMimeType = opts.responseMimeType;
+  }
+  if (opts.responseSchema) {
+    config.responseSchema = opts.responseSchema;
   }
 
-  return { temperature, maxOutputTokens };
+  if (caps.supportsThinkingLevel && opts.thinkingLevel) {
+    config.thinkingConfig = { thinkingLevel: opts.thinkingLevel };
+  } else if (caps.supportsThinkingBudget && typeof opts.thinkingBudget === 'number') {
+    config.thinkingConfig = { thinkingBudget: opts.thinkingBudget };
+  }
+
+  return config;
 }
