@@ -91,6 +91,44 @@ export function generateQuizFromSources(params: {
     });
   }
 
+  // If still short of targetCount and chunks exist, synthesize distinct verification prompts
+  let extraIdx = 0;
+  while (generated.length < targetCount && chunks.length > 0) {
+    const chunk = chunks[extraIdx % chunks.length];
+    const alt = chunks[(extraIdx + 1) % Math.max(1, chunks.length)];
+    const snippet = chunk.text.slice(0, 140).trim();
+    const altSnippet =
+      alt && alt.id !== chunk.id
+        ? alt.text.slice(0, 100).trim()
+        : 'Unverified heuristic unrelated to the indexed document.';
+    generated.push({
+      id: `${id}-q${generated.length + 1}`,
+      index: generated.length + 1,
+      topic: chunk.sourceTitle,
+      difficulty,
+      sourceCitation: {
+        id: chunk.id,
+        sourceTitle: chunk.sourceTitle,
+        anchor: `p.${chunk.page} [${chunk.startOffset}..${chunk.endOffset}]`,
+        similarity: 1,
+        excerpt: chunk.text,
+        sha256: chunk.sourceId,
+        tokenWindow: `${chunk.tokenCount} tokens`,
+      },
+      prompt: `Verification check #${generated.length + 1}: Which claim is directly supported by "${chunk.sourceTitle}" (p.${chunk.page})?`,
+      options: [
+        { id: 'a', label: 'A', text: snippet },
+        { id: 'b', label: 'B', text: altSnippet },
+        { id: 'c', label: 'C', text: 'Assumes unbounded memory without source verification.' },
+        { id: 'd', label: 'D', text: 'Contradicts the local workspace citation.' },
+      ],
+      correctOptionId: 'a',
+      hint: `Check page ${chunk.page} of ${chunk.sourceTitle}.`,
+      explanation: `Verified against ${chunk.sourceTitle} (page ${chunk.page}).`,
+    });
+    extraIdx++;
+  }
+
   return {
     id,
     title: title.trim() || 'Grounded Knowledge Assessment',

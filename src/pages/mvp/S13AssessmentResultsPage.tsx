@@ -70,15 +70,18 @@ export function S13AssessmentResultsPage() {
     );
   }
 
-  const graded = INITIAL_QUIZ_QUESTIONS.map((q) => {
+  const questionsToGrade = activeQuiz?.questions ?? INITIAL_QUIZ_QUESTIONS;
+  const graded = questionsToGrade.map((q) => {
     const userAnswer = quizState.answers[q.id];
     const isCorrect = userAnswer === q.correctOptionId;
     const isFlagged = quizState.flaggedIds.includes(q.id);
     return { q, userAnswer, isCorrect, isFlagged };
   });
 
+  const answeredCount = graded.filter((g) => Boolean(g.userAnswer)).length;
   const correctCount = graded.filter((g) => g.isCorrect).length;
-  const accuracy = Math.round((correctCount / INITIAL_QUIZ_QUESTIONS.length) * 100);
+  const accuracy = questionsToGrade.length > 0 ? Math.round((correctCount / questionsToGrade.length) * 100) : 0;
+  const dnaDelta = answeredCount === 0 ? '0%' : accuracy >= 70 ? `+${Math.max(1, Math.round((accuracy - 60) / 5))}%` : '0%';
 
   const visibleItems = graded.filter((g) => {
     if (filter === 'correct') return g.isCorrect;
@@ -160,10 +163,10 @@ export function S13AssessmentResultsPage() {
         />
         <MetricCard
           label="Knowledge DNA Delta"
-          value="+6%"
-          delta="Sample"
+          value={dnaDelta}
+          delta={answeredCount === 0 ? 'Unanswered' : 'Evidence'}
           deltaTone="on-device"
-          footnote="Updates spaced repetition weights"
+          footnote={answeredCount === 0 ? 'No mastery change without answers' : 'Updates spaced repetition weights'}
           icon={<Layers className="w-4 h-4" aria-hidden="true" />}
         />
         </div>

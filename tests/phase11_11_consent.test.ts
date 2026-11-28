@@ -5,6 +5,7 @@ import { evaluateArbiterPolicy } from '../src/services/hybridArbiter';
 import { buildSafeGenerationConfig } from '../src/services/modelConfig';
 import { BM25RetrievalEngine } from '../src/services/retrievalEngine';
 import { getUserStorageKey, loadPersistedState, savePersistedState } from '../src/storage/persistence';
+import { generateQuizFromSources, scoreQuizAttempt } from '../src/services/quizEngine';
 
 describe('Phase 11.11 — Cloud Consent Isolation & Gemini 3.5 Config', () => {
   it('blocks cloud transmission of study context when cloudConsentGranted is false even in cloud mode', async () => {
@@ -113,5 +114,39 @@ describe('Phase 11.11 — Cloud Consent Isolation & Gemini 3.5 Config', () => {
     });
     expect(cfg25.thinkingConfig?.thinkingBudget).toBe(512);
     expect(cfg25.thinkingConfig?.thinkingLevel).toBeUndefined();
+  });
+
+  it('delivers requested 10 quiz questions even with fewer source chunks and scores 0 answers as 0%', () => {
+    const session = generateQuizFromSources({
+      title: 'Binary Search Quiz',
+      subjectId: 'dsa',
+      difficulty: 'Intermediate',
+      questionCount: 10,
+      durationSec: 600,
+      chunks: [
+        {
+          chunkId: 'c1',
+          sourceId: 's1',
+          sourceTitle: 'Algorithms',
+          page: 1,
+          startOffset: 0,
+          endOffset: 40,
+          text: 'Binary search halves the sorted interval.',
+        },
+      ],
+      fallbackQuestions: [],
+    });
+    expect(session.questions.length).toBe(10);
+
+    const { attempt } = scoreQuizAttempt({
+      quizId: session.id,
+      userId: 'user-a',
+      subjectId: 'dsa',
+      questions: session.questions,
+      answers: {},
+      flaggedIds: [],
+    });
+    expect(attempt.correctCount).toBe(0);
+    expect(attempt.scorePercent).toBe(0);
   });
 });

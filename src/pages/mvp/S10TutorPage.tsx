@@ -349,7 +349,7 @@ export function S10TutorPage() {
             />
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <span className="font-mono text-[10px]" style={{ color: 'var(--rl-text-muted)' }}>
-                Phase 01 UI preview • Inference engine connects in Phase 02
+                Local BM25 grounding • Firebase Hybrid AI
               </span>
               <Button
                 type="submit"

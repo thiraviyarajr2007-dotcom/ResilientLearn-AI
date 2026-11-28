@@ -94,7 +94,7 @@ export function S01LandingPage() {
   return (
     <div
       style={{ backgroundColor: 'var(--rl-canvas)', color: 'var(--rl-text-primary)' }}
-      className="min-h-dvh flex flex-col"
+      className="min-h-dvh flex flex-col overflow-x-hidden"
     >
       {/* Top Navigation */}
       <header
