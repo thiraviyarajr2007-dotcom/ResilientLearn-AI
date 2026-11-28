@@ -1,11 +1,17 @@
-import { getGenerativeModel } from 'firebase/ai';
+import { getGenerativeModel, InferenceMode, InferenceSource } from 'firebase/ai';
 import type {
   Citation,
   ConnectivityStatus,
   InferenceRequest,
   InferenceResult,
 } from '../types/domain';
-import { getFirebaseConfigStatus, getFirebaseServices } from './firebaseClient';
+import {
+  getConfiguredAiModel,
+  getFirebaseAi,
+  getFirebaseConfigStatus,
+  mapServiceError,
+} from './firebaseClient';
+import { buildSafeGenerationConfig, DEFAULT_CLOUD_AI_MODEL } from './modelConfig';
 import {
   buildExecutionEvent,
   evaluateArbiterPolicy,
@@ -18,14 +24,18 @@ import {
   CircuitBreaker,
   type CircuitBreakerMetrics,
   hashCacheInput,
+  retryWithBackoff,
   TokenBucketRateLimiter,
   withTimeout,
 } from './resilience';
 import type { BM25RetrievalEngine } from './retrievalEngine';
 
-const DEFAULT_CLOUD_MODEL = 'gemini-2.5-flash';
+const DEFAULT_CLOUD_MODEL = DEFAULT_CLOUD_AI_MODEL;
 const DEFAULT_LOCAL_MODEL = 'chrome-prompt-api';
 const DEFAULT_INFERENCE_TIMEOUT_MS = 25_000;
+export const MAX_PROMPT_CHARS = 8_000;
+export const MAX_GROUNDED_PROMPT_CHARS = 24_000;
+export const MAX_OUTPUT_TOKENS = 1_024;
 
 interface BrowserPromptSession {
   prompt(input: string): Promise<string>;
@@ -34,6 +44,8 @@ interface BrowserPromptSession {
 
 interface BrowserLanguageModelApi {
   create(options?: { systemPrompt?: string }): Promise<BrowserPromptSession>;
+  capabilities?: () => Promise<{ available?: 'readily' | 'after-download' | 'no' }>;
+  availability?: () => Promise<'available' | 'downloadable' | 'downloading' | 'unavailable'>;
 }
 
 export class HybridAIService {
@@ -95,6 +107,33 @@ export class HybridAIService {
     };
   }
 
+  /**
+   * Verifies genuine local model readiness asynchronously via Chrome Prompt API
+   * availability()/capabilities() rather than assuming API existence equals downloaded weights.
+   */
+  async probeCapabilitiesAsync(connectivity: ConnectivityStatus): Promise<RuntimeCapabilities> {
+    const syncCaps = this.probeCapabilities(connectivity);
+    if (!syncCaps.localModelReady) return syncCaps;
+
+    try {
+      const lm = (window as unknown as { ai?: { languageModel?: BrowserLanguageModelApi } })
+        ?.ai?.languageModel;
+      if (!lm) return { ...syncCaps, localModelReady: false };
+
+      if (typeof lm.availability === 'function') {
+        const status = await lm.availability();
+        return { ...syncCaps, localModelReady: status === 'available' };
+      }
+      if (typeof lm.capabilities === 'function') {
+        const caps = await lm.capabilities();
+        return { ...syncCaps, localModelReady: caps?.available === 'readily' };
+      }
+      return syncCaps;
+    } catch {
+      return { ...syncCaps, localModelReady: false };
+    }
+  }
+
   async execute(
     req: InferenceRequest,
     connectivity: ConnectivityStatus,
@@ -102,7 +141,21 @@ export class HybridAIService {
     onToken?: (partialText: string) => void
   ): Promise<InferenceResult> {
     const start = performance.now();
-    const caps = this.probeCapabilities(connectivity);
+    if (req.prompt.length > MAX_PROMPT_CHARS) {
+      return {
+        requestId: req.requestId,
+        ok: false,
+        text: '',
+        executionLocation: 'none',
+        modelId: DEFAULT_CLOUD_MODEL,
+        durationMs: Math.round(performance.now() - start),
+        citations: [],
+        status: 'error',
+        errorMessage: `Prompt exceeds maximum allowed length (${MAX_PROMPT_CHARS} characters).`,
+      };
+    }
+
+    const caps = await this.probeCapabilitiesAsync(connectivity);
     const decision = evaluateArbiterPolicy(req.policy, caps);
 
     // 1. Always retrieve grounded citations locally via BM25 first
@@ -116,8 +169,10 @@ export class HybridAIService {
     const promptDigest = hashCacheInput(
       `${req.task}::${req.temperature ?? 0.2}::${req.prompt.trim().toLowerCase()}`
     );
+    const { modelId: configuredCloudModel, supported: cloudModelSupported } =
+      getConfiguredAiModel();
     const activeModelId =
-      decision.location === 'on-device' ? DEFAULT_LOCAL_MODEL : DEFAULT_CLOUD_MODEL;
+      decision.location === 'on-device' ? DEFAULT_LOCAL_MODEL : configuredCloudModel;
     const cacheKey = BoundedLRUCache.buildKey({
       userId: req.userId,
       sourceKey,
@@ -214,19 +269,81 @@ export class HybridAIService {
       };
     }
 
+    const inferenceMode =
+      req.policy.zeroEgressEnforced || req.policy.executionMode === 'local-only'
+        ? InferenceMode.ONLY_ON_DEVICE
+        : req.policy.executionMode === 'cloud'
+          ? InferenceMode.ONLY_IN_CLOUD
+          : InferenceMode.PREFER_ON_DEVICE;
+
+    let actualSource: 'on-device' | 'cloud' = decision.location === 'none' ? 'on-device' : decision.location;
+
     try {
       const text = await this.guard.run(cacheKey, async () => {
         if (signal?.aborted) {
           throw new DOMException('Aborted', 'AbortError');
         }
 
-        // Strict zero-egress enforcement: never route on-device decisions to cloud AI
-        if (decision.location === 'on-device') {
+        const ai = getFirebaseAi();
+        if (ai) {
+          return this.circuitBreaker.execute(() =>
+            withTimeout(
+              async () => {
+                if (inferenceMode !== InferenceMode.ONLY_ON_DEVICE && !cloudModelSupported) {
+                  throw new Error(`Unsupported AI model configured: ${configuredCloudModel}`);
+                }
+                const model = getGenerativeModel(ai, {
+                  mode: inferenceMode,
+                  inCloudParams:
+                    inferenceMode === InferenceMode.ONLY_ON_DEVICE
+                      ? undefined
+                      : {
+                          model: configuredCloudModel,
+                          generationConfig: buildSafeGenerationConfig(configuredCloudModel, {
+                            maxOutputTokens: MAX_OUTPUT_TOKENS,
+                            temperature: req.temperature,
+                          }),
+                        },
+                });
+                const boundedPrompt = groundedPrompt.slice(0, MAX_GROUNDED_PROMPT_CHARS);
+                if (onToken) {
+                  const streamRes = await model.generateContentStream(boundedPrompt);
+                  let accumulated = '';
+                  for await (const chunk of streamRes.stream) {
+                    if (signal?.aborted) {
+                      throw new DOMException('Aborted', 'AbortError');
+                    }
+                    accumulated += chunk.text();
+                    onToken(accumulated);
+                  }
+                  return accumulated;
+                }
+                const result = await retryWithBackoff(
+                  () => model.generateContent(boundedPrompt),
+                  { maxRetries: 2, signal }
+                );
+                const inferredSource = result.response.inferenceSource;
+                if (inferredSource === InferenceSource.ON_DEVICE) {
+                  actualSource = 'on-device';
+                } else if (inferredSource === InferenceSource.IN_CLOUD) {
+                  actualSource = 'cloud';
+                }
+                return result.response.text();
+              },
+              DEFAULT_INFERENCE_TIMEOUT_MS,
+              signal
+            )
+          );
+        }
+
+        // Fallback to direct Chrome Prompt API only when strict on-device is requested and Firebase AI instance is uninitialized
+        if (inferenceMode === InferenceMode.ONLY_ON_DEVICE) {
           const lm = (window as unknown as { ai?: { languageModel?: BrowserLanguageModelApi } })
             ?.ai?.languageModel;
           if (!lm) {
             throw new Error('On-device language model is unavailable; cloud egress blocked by policy.');
           }
+          actualSource = 'on-device';
           return withTimeout(
             async () => {
               const session = await lm.create({
@@ -246,33 +363,7 @@ export class HybridAIService {
           );
         }
 
-        return this.circuitBreaker.execute(() =>
-          withTimeout(
-            async () => {
-              const { ai } = getFirebaseServices();
-              if (!ai) {
-                throw new Error('Firebase AI Logic instance is unavailable.');
-              }
-              const model = getGenerativeModel(ai, { model: DEFAULT_CLOUD_MODEL });
-              if (onToken) {
-                const streamRes = await model.generateContentStream(groundedPrompt);
-                let accumulated = '';
-                for await (const chunk of streamRes.stream) {
-                  if (signal?.aborted) {
-                    throw new DOMException('Aborted', 'AbortError');
-                  }
-                  accumulated += chunk.text();
-                  onToken(accumulated);
-                }
-                return accumulated;
-              }
-              const result = await model.generateContent(groundedPrompt);
-              return result.response.text();
-            },
-            DEFAULT_INFERENCE_TIMEOUT_MS,
-            signal
-          )
-        );
+        throw new Error('Firebase AI Logic instance is unavailable.');
       });
 
       const durationMs = Math.round(performance.now() - start);
@@ -280,8 +371,8 @@ export class HybridAIService {
         requestId: req.requestId,
         ok: true,
         text,
-        executionLocation: decision.location,
-        modelId: activeModelId,
+        executionLocation: actualSource,
+        modelId: actualSource === 'on-device' ? DEFAULT_LOCAL_MODEL : configuredCloudModel,
         durationMs,
         citations,
         status: 'success',
@@ -289,8 +380,8 @@ export class HybridAIService {
 
       this.cache.set(cacheKey, out);
       this.ledger.record(
-        buildExecutionEvent(req, decision, caps, {
-          modelId: activeModelId,
+        buildExecutionEvent(req, { ...decision, location: actualSource }, caps, {
+          modelId: out.modelId,
           durationMs,
           success: true,
         })
@@ -298,7 +389,7 @@ export class HybridAIService {
       return out;
     } catch (err) {
       const durationMs = Math.round(performance.now() - start);
-      const message = err instanceof Error ? err.message : 'Inference failed.';
+      const message = mapServiceError(err);
       this.ledger.record(
         buildExecutionEvent(
           req,

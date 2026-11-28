@@ -1,4 +1,18 @@
 import { describe, expect, it, vi } from 'vitest';
+
+vi.mock('../src/services/firebaseClient', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../src/services/firebaseClient')>();
+  return {
+    ...actual,
+    getFirebaseAi: () => null,
+    getFirebaseConfigStatus: () => ({
+      configured: true,
+      projectId: 'resilientlearn-ai',
+      measurementId: null,
+      missingKeys: [],
+    }),
+  };
+});
 import { HybridAIService } from '../src/services/aiService';
 import { PersistentSyncQueue } from '../src/services/offlineStorage';
 import {

@@ -24,9 +24,11 @@ import {
   type ImportWorkflowStatus,
   type QuizWorkflowStatus,
 } from '../utils/dsa';
+import { trackLearningEvent } from '../services/analyticsService';
 import { HybridAIService } from '../services/aiService';
 import { domainEventBus } from '../services/domainEvents';
-import { subscribeAuthState } from '../services/firebaseClient';
+import { signOutAccount, subscribeAuthState } from '../services/firebaseClient';
+import { ensureUserProfile } from '../services/firestoreRepository';
 import { scheduleNextReview, type FSRSCardState } from '../services/fsrsEngine';
 import { chunkText, ingestSourceInput } from '../services/ingestionEngine';
 import { MultiTabCoordinator } from '../services/multiTabSync';
@@ -87,6 +89,7 @@ interface AppStateContextValue {
   cloudConsentGranted: boolean;
   setCloudConsentGranted: (v: boolean) => void;
   currentUser: UserProfile;
+  signOutAndReset: () => Promise<void>;
   runGroundedInference: (
     task: InferenceRequest['task'],
     prompt: string,
@@ -248,6 +251,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
           isGuest: false,
           createdAt: Date.now(),
         });
+        void ensureUserProfile(fbUser);
       } else {
         setCurrentUser({
           uid: 'guest-local',
@@ -259,6 +263,16 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
       }
     });
   }, []);
+
+  const signOutAndReset = useCallback(async () => {
+    activeAbortRef.current?.abort();
+    activeAbortRef.current = null;
+    aiService.invalidateUserCache(currentUser.uid);
+    await signOutAccount();
+    setTutorMessages(INITIAL_TUTOR_MESSAGES);
+    setQuizAttempts([]);
+    setExecutionEvents([]);
+  }, [aiService, currentUser.uid]);
 
   const [sources, setSources] = useState<LibrarySource[]>(INITIAL_SOURCES);
   const [selectedSourceIds, setSelectedSourceIds] = useState<string[]>(
@@ -522,10 +536,14 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
       setSources((prev) => [libraryEntry, ...prev.filter((s) => s.id !== libraryEntry.id)]);
       setActiveLibrarySourceId(libraryEntry.id);
       setSelectedSourceIds((prev) => (prev.includes(libraryEntry.id) ? prev : [libraryEntry.id, ...prev]));
+      void trackLearningEvent('document_imported', {
+        zeroEgressActive,
+        params: { fileType: params.fileType, chunksCount: res.chunks.length },
+      });
 
       return { ok: true, sourceId: libraryEntry.id, chunksCount: res.chunks.length };
     },
-    [sources, currentUser.uid, activeSubjectId, subjectsById, retrievalEngine, aiService]
+    [sources, currentUser.uid, activeSubjectId, subjectsById, retrievalEngine, aiService, zeroEgressActive]
   );
 
   const startGeneratedQuiz = useCallback(
@@ -637,6 +655,10 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         subjectId: attempt.subjectId,
       });
       domainEventBus.emit('MasteryUpdated', { subjectId: attempt.subjectId, scorePercent: attempt.scorePercent });
+      void trackLearningEvent('quiz_completed', {
+        zeroEgressActive,
+        params: { scorePercent: attempt.scorePercent, subjectId: attempt.subjectId },
+      });
       setNotifications((prev) => [
         {
           id: `notif-quiz-${attempt.completedAt}`,
@@ -650,7 +672,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         ...prev,
       ]);
     },
-    [currentUser.uid, activeSubjectId, quizState.activeQuizId, quizState.answers, quizState.flaggedIds, generatedQuizzes]
+    [currentUser.uid, activeSubjectId, quizState.activeQuizId, quizState.answers, quizState.flaggedIds, generatedQuizzes, zeroEgressActive]
   );
 
   const resetQuiz = useCallback(() => {
@@ -796,6 +818,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         cloudConsentGranted,
         setCloudConsentGranted,
         currentUser,
+        signOutAndReset,
         runGroundedInference,
         executionEvents,
         pendingSyncCount,
@@ -850,6 +873,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useAppState(): AppStateContextValue {
   const ctx = useContext(AppStateContext);
   if (!ctx) throw new Error('useAppState must be used inside AppStateProvider');

@@ -26,81 +26,81 @@
 .dark-slate {
   color-scheme: dark;
 
-  /* Surface & Canvas Hierarchies (Dark Slate) */
-  --rl-canvas: #0B1326;
-  --rl-surface-lowest: #060E20;
-  --rl-surface-low: #0F172A;
-  --rl-surface: #131B2E;
-  --rl-surface-container: #171F33;
-  --rl-surface-elevated: #1E293B;
-  --rl-surface-bright: #2D364D;
-  --rl-sidebar-surface: #0D1528;
-  --rl-input-surface: #091022;
-  --rl-overlay-surface: rgba(11, 19, 38, 0.86);
+  /* Surface & Canvas Hierarchies (Notion-Inspired Neutral Charcoal) */
+  --rl-canvas: #191919;
+  --rl-surface-lowest: #141414;
+  --rl-surface-low: #202020;
+  --rl-surface: #252525;
+  --rl-surface-container: #2B2B2B;
+  --rl-surface-elevated: #2B2B2B;
+  --rl-surface-bright: #303030;
+  --rl-sidebar-surface: #202020;
+  --rl-input-surface: #202020;
+  --rl-overlay-surface: rgba(25, 25, 25, 0.86);
 
-  /* Typography Colors (WCAG 2.2 AA verified against #131B2E and #1E293B) */
-  --rl-text-primary: #F8FAFC;
-  --rl-text-secondary: #B4C2D6;
-  --rl-text-muted: #8B9BB4;
-  --rl-text-disabled: #5C6B82;
-  --rl-text-inverse: #0F172A;
+  /* Typography Colors (WCAG 2.2 AA verified against #191919 and #252525) */
+  --rl-text-primary: #F5F5F5;
+  --rl-text-secondary: #B4B4B4;
+  --rl-text-muted: #929292;
+  --rl-text-disabled: #636363;
+  --rl-text-inverse: #191919;
 
   /* Borders & Dividers */
-  --rl-border-default: #222C42;
-  --rl-border-strong: #35425C;
+  --rl-border-default: #363636;
+  --rl-border-strong: #4A4A4A;
   --rl-divider: rgba(255, 255, 255, 0.08);
 
-  /* Brand Primary (Indigo) */
+  /* Brand Primary (Indigo + Soft Violet Dark Accent) */
   --rl-primary: #635BFF;
   --rl-primary-hover: #756EFF;
   --rl-primary-pressed: #5148DB;
   --rl-primary-foreground: #FFFFFF;
-  --rl-primary-subtle: rgba(99, 91, 255, 0.16);
-  --rl-primary-subtle-fg: #C3C0FF;
-  --rl-primary-border: rgba(165, 148, 253, 0.35);
+  --rl-primary-subtle: rgba(167, 139, 250, 0.14);
+  --rl-primary-subtle-fg: #A78BFA;
+  --rl-primary-border: rgba(167, 139, 250, 0.32);
 
-  /* On-Device AI Semantics (Emerald — invariant meaning across themes) */
-  --rl-on-device-brand: #10B981;
-  --rl-on-device-bg: #072A1F;
-  --rl-on-device-fg: #4EDEA3;
-  --rl-on-device-border: rgba(16, 185, 129, 0.35);
+  /* On-Device AI Semantics (Emerald) */
+  --rl-on-device-brand: #4ADE80;
+  --rl-on-device-bg: rgba(74, 222, 128, 0.12);
+  --rl-on-device-fg: #4ADE80;
+  --rl-on-device-border: rgba(74, 222, 128, 0.30);
 
-  /* Cloud AI Semantics (Blue — invariant meaning across themes) */
-  --rl-cloud-brand: #3B82F6;
-  --rl-cloud-bg: #0D2345;
-  --rl-cloud-fg: #7CB3FF;
-  --rl-cloud-border: rgba(59, 130, 246, 0.38);
+  /* Cloud AI Semantics (Blue) */
+  --rl-cloud-brand: #60A5FA;
+  --rl-cloud-bg: rgba(96, 165, 250, 0.12);
+  --rl-cloud-fg: #93C5FD;
+  --rl-cloud-border: rgba(96, 165, 250, 0.30);
 
   /* Warning / Retention Decay (Amber) */
-  --rl-warning-brand: #F59E0B;
-  --rl-warning-bg: #361F06;
+  --rl-warning-brand: #FBBF24;
+  --rl-warning-bg: rgba(251, 191, 36, 0.12);
   --rl-warning-fg: #FBBF24;
-  --rl-warning-border: rgba(245, 158, 11, 0.38);
+  --rl-warning-border: rgba(251, 191, 36, 0.30);
 
   /* Error / Conflict / Danger (Crimson) */
-  --rl-error-brand: #EF4444;
-  --rl-error-bg: #380D11;
-  --rl-error-fg: #FCA5A5;
-  --rl-error-border: rgba(239, 68, 68, 0.38);
+  --rl-error-brand: #F87171;
+  --rl-error-bg: rgba(248, 113, 113, 0.12);
+  --rl-error-fg: #F87171;
+  --rl-error-border: rgba(248, 113, 113, 0.30);
 
   /* Mastery State Tokens */
-  --rl-mastery-unassessed-bg: #1E293B;
-  --rl-mastery-unassessed-fg: #94A3B8;
-  --rl-mastery-learning-bg: #0D2345;
-  --rl-mastery-learning-fg: #7CB3FF;
-  --rl-mastery-practice-bg: #361F06;
+  --rl-mastery-unassessed-bg: #2B2B2B;
+  --rl-mastery-unassessed-fg: #929292;
+  --rl-mastery-learning-bg: rgba(96, 165, 250, 0.14);
+  --rl-mastery-learning-fg: #93C5FD;
+  --rl-mastery-practice-bg: rgba(251, 191, 36, 0.14);
   --rl-mastery-practice-fg: #FBBF24;
-  --rl-mastery-developing-bg: rgba(99, 91, 255, 0.18);
-  --rl-mastery-developing-fg: #C3C0FF;
-  --rl-mastery-demonstrated-bg: #072A1F;
-  --rl-mastery-demonstrated-fg: #4EDEA3;
+  --rl-mastery-developing-bg: rgba(167, 139, 250, 0.16);
+  --rl-mastery-developing-fg: #A78BFA;
+  --rl-mastery-demonstrated-bg: rgba(74, 222, 128, 0.14);
+  --rl-mastery-demonstrated-fg: #4ADE80;
 
   /* Elevation Shadows */
   --rl-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
   --rl-shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.45);
   --rl-shadow-lg: 0 16px 32px -6px rgba(0, 0, 0, 0.58);
-  --rl-focus-ring: #8E88FF;
-  --rl-focus-offset: #0B1326;
+  --rl-focus-ring: #A78BFA;
+  --rl-focus-offset: #191919;
 }
 
 [data-theme='light'],

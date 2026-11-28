@@ -10,26 +10,33 @@ const NAV_GROUPS: {
   screenIds: string[];
 }[] = [
   {
-    label: 'Learning Workspace',
-    screenIds: ['S05', 'S06', 'S07', 'S08', 'S09', 'S10', 'S14'],
+    label: 'Workspace',
+    screenIds: ['S05', 'S06', 'S07', 'S08'],
   },
   {
-    label: 'Assessment & Mastery',
-    screenIds: ['S11', 'S12', 'S13', 'S15'],
+    label: 'Learn',
+    screenIds: ['S10', 'S09', 'S14', 'S11', 'S15'],
   },
   {
-    label: 'System & Infrastructure',
-    screenIds: ['S04', 'S16', 'S17', 'S18'],
-  },
-  {
-    label: 'Roadmap v2.5 Concepts',
-    screenIds: ['S19', 'S20', 'S21', 'S22', 'S23', 'S24'],
-  },
-  {
-    label: 'Enterprise v3.0 Concepts',
-    screenIds: ['S25', 'S26', 'S27', 'S28', 'S29', 'S30'],
+    label: 'Personal',
+    screenIds: ['S16', 'S18', 'S30'],
   },
 ];
+
+const NAV_LABELS: Record<string, string> = {
+  S05: 'Home',
+  S06: 'Subjects',
+  S07: 'Library',
+  S08: 'Import Materials',
+  S10: 'AI Tutor',
+  S09: 'Smart Notes',
+  S14: 'Flashcards',
+  S11: 'Practice Quizzes',
+  S15: 'Knowledge Map',
+  S16: 'Offline Learning',
+  S18: 'Settings',
+  S30: 'Help & Support',
+};
 
 export function SidebarNavContent({
   collapsed = false,
@@ -38,7 +45,7 @@ export function SidebarNavContent({
   collapsed?: boolean;
   onNavigate?: () => void;
 }) {
-  const { zeroEgressActive } = useAppState();
+  const { zeroEgressActive, sources } = useAppState();
 
   return (
     <div className="flex flex-col h-full justify-between">
@@ -80,20 +87,9 @@ export function SidebarNavContent({
                     >
                       <ScreenIcon name={item.iconName} className="w-4 h-4 shrink-0" />
                       {!collapsed && (
-                        <>
-                          <span className="flex-1 truncate">{item.shortTitle}</span>
-                          {item.tier !== 'mvp' && (
-                            <span
-                              style={{
-                                backgroundColor: 'var(--rl-surface-container)',
-                                color: 'var(--rl-text-muted)',
-                              }}
-                              className="font-mono text-[9px] px-1.5 py-0.5 rounded-[4px] shrink-0"
-                            >
-                              {item.tier}
-                            </span>
-                          )}
-                        </>
+                        <span className="flex-1 truncate">
+                          {NAV_LABELS[item.id] ?? item.shortTitle}
+                        </span>
                       )}
                     </NavLink>
                   </li>
@@ -104,7 +100,7 @@ export function SidebarNavContent({
         })}
       </nav>
 
-      {/* Bottom OPFS Storage Summary */}
+      {/* Bottom Workspace Privacy & Materials Summary */}
       {!collapsed && (
         <div
           style={{
@@ -118,32 +114,20 @@ export function SidebarNavContent({
               backgroundColor: 'var(--rl-surface)',
               border: '1px solid var(--rl-border-default)',
             }}
-            className="rounded-[12px] p-3 space-y-2"
+            className="rounded-[12px] p-3 space-y-1.5"
           >
             <div className="flex items-center justify-between text-[11px]">
               <span className="font-semibold" style={{ color: 'var(--rl-text-secondary)' }}>
-                OPFS Sandbox
+                Study Materials
               </span>
               <span className="font-mono font-semibold" style={{ color: 'var(--rl-on-device-fg)' }}>
-                4.2 / 8.0 GB
+                {sources.length} Ready
               </span>
-            </div>
-            <div
-              className="w-full h-1.5 rounded-full overflow-hidden"
-              style={{ backgroundColor: 'var(--rl-surface-container)' }}
-            >
-              <div
-                className="h-full rounded-full"
-                style={{ width: '52.5%', backgroundColor: 'var(--rl-on-device-brand)' }}
-              />
             </div>
             <div className="flex items-center justify-between text-[11px]">
               <span className="flex items-center gap-1" style={{ color: 'var(--rl-on-device-fg)' }}>
                 <Lock className="w-3 h-3" aria-hidden="true" />
-                {zeroEgressActive ? 'Zero-Egress Active' : 'Hybrid Opt-In'}
-              </span>
-              <span className="font-mono text-[10px]" style={{ color: 'var(--rl-text-muted)' }}>
-                Illustrative
+                {zeroEgressActive ? 'Private Mode' : 'Online AI Enabled'}
               </span>
             </div>
           </div>

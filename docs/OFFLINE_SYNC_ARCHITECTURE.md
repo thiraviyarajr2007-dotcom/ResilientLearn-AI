@@ -1,11 +1,5 @@
-# ResilientLearn AI — Offline & Synchronization Architecture
+# Offline & Real-Time Synchronization Architecture
 
-- **PWA Application Shell:** `public/manifest.webmanifest` + `public/sw.js` (registered in `src/main.tsx` for production builds).
-- **Storage Layers (`src/services/offlineStorage.ts`):**
-  - **IndexedDB (`rl_offline_db`):** Stores `documents`, `chunks`, `sync_queue`, and `kv_store`.
-  - **OPFS (`navigator.storage.getDirectory`):** Used for local file persistence with graceful fallback when unsupported.
-  - **Lightweight Preferences (`src/storage/persistence.ts`):** Stores active subject, selected source IDs, quiz answers, and flashcard ratings in `localStorage` (large document blobs are never stored in `localStorage`).
-- **Durable FIFO Sync Queue (`PersistentSyncQueue`):**
-  - Deduplicates operations via `Set<idempotencyKey>`.
-  - Enforces FIFO batch flushing with version conflict detection (`status: 'conflict'`) and exponential backoff (`1s * 2^retryCount`, capped at `60s`).
-  - Guest mode (`isGuest: true`) never enqueues data to Firestore.
+- **Local Persistence (`src/services/offlineStorage.ts`):** Singleton `IDBDatabase` connection (`rl_offline_db`) storing `documents`, `chunks`, `sync_queue`, and `kv_store`, paired with OPFS file storage (`writeOpfsFile`).
+- **Crash-Safe Queue (`PersistentSyncQueue`):** Boot-time `hydrateFromStorage()` restores queued items and resets orphaned `'syncing'` records to `'queued'`. Retries use exponential backoff capped at `MAX_SYNC_RETRIES = 10` with bounded `seenIdempotencyKeys` (`5000`).
+- **Cloud Upload (`src/services/firestoreRepository.ts`):** `uploadSyncOperationToFirestore(op)` writes via `writeBatch` to `users/{uid}/...` and returns `{ ok: true }` only after Firestore confirms commit.

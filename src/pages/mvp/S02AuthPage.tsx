@@ -1,33 +1,62 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
   CheckCircle2,
-  Cpu,
   Eye,
   EyeOff,
-  GitBranch,
   Lock,
+  MailCheck,
   ShieldCheck,
+  Sparkles,
   UserX,
 } from 'lucide-react';
 import { BrandMark } from '../../components/ui/BrandMark';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
-import { ExecutionBadge } from '../../components/ui/ExecutionBadge';
 import { ThemeSwitcher } from '../../components/ui/ThemeSwitcher';
 import { useAppState } from '../../context/AppStateContext';
+import {
+  completeGoogleRedirect,
+  getFirebaseConfigStatus,
+  resendVerificationEmail,
+  resetPassword,
+  signInWithEmail,
+  signInWithGoogle,
+  signUpWithEmail,
+} from '../../services/firebaseClient';
 
 export function S02AuthPage() {
   const navigate = useNavigate();
   const { pushToast } = useAppState();
   const [mode, setMode] = useState<'signin' | 'signup'>('signin');
+  const [displayName, setDisplayName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [showPw, setShowPw] = useState(false);
-  const [rememberDevice, setRememberDevice] = useState(true);
+  const [loading, setLoading] = useState(false);
+  const [authError, setAuthError] = useState<string | null>(null);
+  const [verificationSent, setVerificationSent] = useState(false);
 
+  const fbConfigured = getFirebaseConfigStatus().configured;
   const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+
+  useEffect(() => {
+    void completeGoogleRedirect()
+      .then((user) => {
+        if (user) {
+          pushToast({
+            title: `Welcome, ${user.displayName ?? user.email ?? 'Scholar'}`,
+            variant: 'success',
+          });
+          navigate('/dashboard');
+        }
+      })
+      .catch((err) => {
+        setAuthError(err instanceof Error ? err.message : 'Google sign-in could not be completed.');
+      });
+  }, [navigate, pushToast]);
 
   const pwScore = (() => {
     let score = 0;
@@ -38,16 +67,96 @@ export function S02AuthPage() {
     return score;
   })();
 
-  const strengthLabels = ['Empty', 'Weak', 'Standard', 'Strong', 'High Entropy'];
+  const strengthLabels = ['Empty', 'Weak', 'Fair', 'Strong', 'Very Strong'];
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleGoogleSignIn = async () => {
+    setAuthError(null);
+    if (!fbConfigured) {
+      setAuthError('Firebase is not configured in .env.local yet. You can continue as Guest.');
+      return;
+    }
+    setLoading(true);
+    try {
+      const user = await signInWithGoogle();
+      if (user) {
+        pushToast({
+          title: `Signed in as ${user.displayName ?? user.email ?? 'Scholar'}`,
+          variant: 'success',
+        });
+        navigate('/dashboard');
+      }
+    } catch (err) {
+      setAuthError(err instanceof Error ? err.message : 'Google sign-in failed.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    pushToast({
-      title: mode === 'signin' ? 'Workspace Shell Opened' : 'Profile Draft Initialized',
-      description: 'Phase 01 UI preview: continuing to personalized onboarding.',
-      variant: 'info',
-    });
-    navigate('/onboarding');
+    setAuthError(null);
+    if (!fbConfigured) {
+      setAuthError('Firebase Auth keys are not configured in .env.local. Continue as Guest to study locally.');
+      return;
+    }
+    if (!emailValid) {
+      setAuthError('Enter a valid email address.');
+      return;
+    }
+    if (mode === 'signup' && password !== confirmPassword) {
+      setAuthError('Passwords do not match.');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      if (mode === 'signin') {
+        const user = await signInWithEmail(email, password);
+        pushToast({
+          title: `Welcome back, ${user.displayName ?? user.email ?? 'Scholar'}`,
+          variant: 'success',
+        });
+        navigate('/dashboard');
+      } else {
+        await signUpWithEmail(email, password, displayName);
+        setVerificationSent(true);
+        pushToast({
+          title: 'Account created',
+          description: 'Verification email sent. Check your inbox to verify your account.',
+          variant: 'success',
+        });
+        navigate('/onboarding');
+      }
+    } catch (err) {
+      setAuthError(err instanceof Error ? err.message : 'Authentication failed.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleForgotPassword = async () => {
+    setAuthError(null);
+    if (!fbConfigured) {
+      setAuthError('Configure Firebase keys in .env.local to send password reset emails.');
+      return;
+    }
+    if (!emailValid) {
+      setAuthError('Enter your email address above first, then click Forgot password.');
+      return;
+    }
+    setLoading(true);
+    try {
+      await resetPassword(email);
+      pushToast({
+        title: 'Password reset link sent',
+        description: 'If an account exists for that email, a reset link is on the way.',
+        variant: 'info',
+      });
+    } catch (err) {
+      setAuthError(err instanceof Error ? err.message : 'Could not send reset email.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -55,7 +164,7 @@ export function S02AuthPage() {
       style={{ backgroundColor: 'var(--rl-canvas)', color: 'var(--rl-text-primary)' }}
       className="min-h-dvh grid grid-cols-1 lg:grid-cols-12"
     >
-      {/* Left Architectural Value Column */}
+      {/* Left Value Column */}
       <div
         style={{
           backgroundColor: 'var(--rl-surface-low)',
@@ -68,52 +177,34 @@ export function S02AuthPage() {
             <BrandMark size={36} />
             <div>
               <div className="font-display text-base font-bold leading-tight">ResilientLearn AI</div>
-              <div className="font-mono text-[10px] uppercase tracking-wider" style={{ color: 'var(--rl-text-muted)' }}>
-                Intelligence without interruption
+              <div className="text-[11px]" style={{ color: 'var(--rl-text-muted)' }}>
+                Your calm, offline-ready study workspace
               </div>
             </div>
           </Link>
-          <div className="flex items-center gap-2">
-            <ExecutionBadge mode="on-device" label="Local Vault Ready" />
-            <ThemeSwitcher variant="compact" />
-          </div>
+          <ThemeSwitcher variant="compact" />
         </div>
 
         <div className="max-w-xl space-y-6">
-          <div
-            style={{
-              backgroundColor: 'var(--rl-surface)',
-              border: '1px solid var(--rl-border-default)',
-              color: 'var(--rl-cloud-fg)',
-            }}
-            className="inline-block px-2.5 py-1 rounded-[6px] font-mono text-[11px]"
-          >
-            // HYBRID RESILIENT WORKSPACE
-          </div>
           <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight leading-tight">
-            Autonomous Learning.{' '}
-            <span style={{ color: 'var(--rl-primary-subtle-fg)' }}>Unbroken Continuity.</span>
+            Study deeply.{' '}
+            <span style={{ color: 'var(--rl-primary-subtle-fg)' }}>Anywhere, even offline.</span>
           </h1>
           <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--rl-text-secondary)' }}>
-            Authenticate to sync across devices, or use Guest Local-Only Access to study directly inside your browser sandbox without creating an account.
+            Sign in to sync your notes, flashcards, and quiz progress across devices, or continue as a guest to keep everything private on this device.
           </p>
 
           <div className="space-y-3">
             {[
               {
                 icon: <ShieldCheck className="w-5 h-5" style={{ color: 'var(--rl-on-device-fg)' }} aria-hidden="true" />,
-                title: 'Zero-Egress Local Privacy',
-                desc: 'Keep documents, notes, and active recall progress inside local browser storage.',
+                title: 'Private by Default',
+                desc: 'Keep your study materials and notes on your device with optional Private Mode.',
               },
               {
-                icon: <Cpu className="w-5 h-5" style={{ color: 'var(--rl-primary-subtle-fg)' }} aria-hidden="true" />,
-                title: 'Hybrid Resilience Engine',
-                desc: 'Pair on-device WebGPU inference with optional cloud fallback when explicitly enabled.',
-              },
-              {
-                icon: <GitBranch className="w-5 h-5" style={{ color: 'var(--rl-cloud-fg)' }} aria-hidden="true" />,
-                title: 'Source-Grounded Knowledge DNA',
-                desc: 'Anchor every tutor response, flashcard, and quiz item to verifiable local passages.',
+                icon: <Sparkles className="w-5 h-5" style={{ color: 'var(--rl-primary-subtle-fg)' }} aria-hidden="true" />,
+                title: 'Source-Grounded Answers',
+                desc: 'Every AI explanation and practice quiz links directly back to pages in your library.',
               },
             ].map((p) => (
               <div
@@ -149,11 +240,11 @@ export function S02AuthPage() {
           className="rounded-[12px] p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs"
         >
           <span style={{ color: 'var(--rl-text-secondary)' }}>
-            Phase 01 UI Foundation: authentication connects in Phase 02.
+            {fbConfigured ? 'Cloud sync and account sign-in ready' : 'Offline guest mode ready'}
           </span>
-          <span className="font-mono text-[11px] flex items-center gap-1" style={{ color: 'var(--rl-on-device-fg)' }}>
+          <span className="text-[11px] flex items-center gap-1" style={{ color: 'var(--rl-on-device-fg)' }}>
             <Lock className="w-3.5 h-3.5" aria-hidden="true" />
-            Local-First Ready
+            Private & Local-First
           </span>
         </div>
       </div>
@@ -161,7 +252,6 @@ export function S02AuthPage() {
       {/* Right Focused Auth Card */}
       <main className="lg:col-span-6 xl:col-span-5 flex flex-col justify-center items-center p-6 sm:p-10">
         <div className="w-full max-w-md space-y-5">
-          {/* Segmented Tab */}
           <div
             role="tablist"
             aria-label="Authentication mode"
@@ -179,7 +269,10 @@ export function S02AuthPage() {
                   type="button"
                   role="tab"
                   aria-selected={active}
-                  onClick={() => setMode(tab)}
+                  onClick={() => {
+                    setMode(tab);
+                    setAuthError(null);
+                  }}
                   style={
                     active
                       ? {
@@ -202,46 +295,106 @@ export function S02AuthPage() {
           <Card padding="lg" className="space-y-5">
             <div>
               <h2 className="font-display text-xl font-bold">
-                {mode === 'signin' ? 'Welcome back' : 'Initialize Local Workspace'}
+                {mode === 'signin' ? 'Welcome back' : 'Create your account'}
               </h2>
               <p className="text-xs mt-1" style={{ color: 'var(--rl-text-secondary)' }}>
                 {mode === 'signin'
-                  ? 'Sign in to mount your study workspace and sync preferences.'
-                  : 'Create a learner profile for local-first study and optional cloud sync.'}
+                  ? 'Sign in to access your subjects, notes, and progress.'
+                  : 'Save your study materials and sync across devices.'}
               </p>
             </div>
 
             <Button
               variant="secondary"
               className="w-full"
-              onClick={() => navigate('/onboarding')}
+              loading={loading}
+              onClick={() => void handleGoogleSignIn()}
             >
-              Continue with Google (Prototype)
+              Continue with Google
             </Button>
 
             <div className="relative flex items-center justify-center">
               <div className="w-full h-px" style={{ backgroundColor: 'var(--rl-border-default)' }} />
               <span
                 style={{ backgroundColor: 'var(--rl-surface)', color: 'var(--rl-text-muted)' }}
-                className="px-3 text-[10px] font-mono uppercase tracking-wider absolute"
+                className="px-3 text-[11px] absolute"
               >
                 or continue with email
               </span>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-4">
+            {authError && (
+              <div
+                role="alert"
+                style={{
+                  backgroundColor: 'var(--rl-error-bg)',
+                  border: '1px solid var(--rl-error-border)',
+                  color: 'var(--rl-error-fg)',
+                }}
+                className="p-3 rounded-[8px] text-xs"
+              >
+                {authError}
+              </div>
+            )}
+
+            {verificationSent && (
+              <div
+                style={{
+                  backgroundColor: 'var(--rl-on-device-bg)',
+                  border: '1px solid var(--rl-on-device-border)',
+                  color: 'var(--rl-on-device-fg)',
+                }}
+                className="p-3 rounded-[8px] text-xs flex items-center justify-between gap-2"
+              >
+                <span className="inline-flex items-center gap-1.5">
+                  <MailCheck className="w-4 h-4" aria-hidden="true" />
+                  Verification email sent.
+                </span>
+                <button
+                  type="button"
+                  onClick={() => void resendVerificationEmail()}
+                  className="underline font-medium cursor-pointer"
+                >
+                  Resend
+                </button>
+              </div>
+            )}
+
+            <form onSubmit={(e) => void handleSubmit(e)} className="space-y-4">
+              {mode === 'signup' && (
+                <div className="space-y-1.5">
+                  <label htmlFor="auth-name" className="text-xs font-medium">
+                    Full Name
+                  </label>
+                  <input
+                    id="auth-name"
+                    type="text"
+                    autoComplete="name"
+                    value={displayName}
+                    onChange={(e) => setDisplayName(e.target.value)}
+                    placeholder="Your name"
+                    style={{
+                      backgroundColor: 'var(--rl-input-surface)',
+                      color: 'var(--rl-text-primary)',
+                      border: '1px solid var(--rl-border-default)',
+                    }}
+                    className="w-full h-10 px-3 rounded-[8px] text-sm"
+                  />
+                </div>
+              )}
+
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
                   <label htmlFor="auth-email" className="text-xs font-medium">
-                    Institutional or Personal Email
+                    Email
                   </label>
                   {emailValid && (
                     <span
-                      className="inline-flex items-center gap-1 font-mono text-[10px]"
+                      className="inline-flex items-center gap-1 text-[11px]"
                       style={{ color: 'var(--rl-on-device-fg)' }}
                     >
                       <CheckCircle2 className="w-3 h-3" aria-hidden="true" />
-                      Valid Syntax
+                      Valid
                     </span>
                   )}
                 </div>
@@ -253,13 +406,13 @@ export function S02AuthPage() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="scholar@university.edu"
+                  placeholder="you@example.com"
                   style={{
                     backgroundColor: 'var(--rl-input-surface)',
                     color: 'var(--rl-text-primary)',
                     border: '1px solid var(--rl-border-default)',
                   }}
-                  className="w-full h-10 px-3 rounded-[8px] text-sm focus:border-[var(--rl-primary)]"
+                  className="w-full h-10 px-3 rounded-[8px] text-sm"
                 />
               </div>
 
@@ -271,13 +424,7 @@ export function S02AuthPage() {
                   {mode === 'signin' && (
                     <button
                       type="button"
-                      onClick={() =>
-                        pushToast({
-                          title: 'Password recovery unavailable in Phase 01',
-                          description: 'Use Guest Access or Sign In to explore the UI.',
-                          variant: 'info',
-                        })
-                      }
+                      onClick={() => void handleForgotPassword()}
                       className="text-[11px] font-medium hover:underline cursor-pointer"
                       style={{ color: 'var(--rl-primary-subtle-fg)' }}
                     >
@@ -312,59 +459,65 @@ export function S02AuthPage() {
                   </button>
                 </div>
 
-                {/* Strength meter */}
-                <div className="space-y-1 pt-0.5">
-                  <div className="flex items-center justify-between text-[11px]">
-                    <span style={{ color: 'var(--rl-text-muted)' }}>Passphrase strength</span>
-                    <span
-                      className="font-mono font-medium"
-                      style={{ color: pwScore >= 3 ? 'var(--rl-on-device-fg)' : 'var(--rl-text-secondary)' }}
-                    >
-                      {strengthLabels[pwScore]}
-                    </span>
+                {mode === 'signup' && (
+                  <div className="space-y-1 pt-0.5">
+                    <div className="flex items-center justify-between text-[11px]">
+                      <span style={{ color: 'var(--rl-text-muted)' }}>Password strength</span>
+                      <span style={{ color: pwScore >= 3 ? 'var(--rl-on-device-fg)' : 'var(--rl-text-secondary)' }}>
+                        {strengthLabels[pwScore]}
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-4 gap-1.5 h-1">
+                      {[1, 2, 3, 4].map((step) => (
+                        <div
+                          key={step}
+                          className="rounded-full transition-colors"
+                          style={{
+                            backgroundColor:
+                              pwScore >= step ? 'var(--rl-on-device-brand)' : 'var(--rl-surface-container)',
+                          }}
+                        />
+                      ))}
+                    </div>
                   </div>
-                  <div className="grid grid-cols-4 gap-1.5 h-1">
-                    {[1, 2, 3, 4].map((step) => (
-                      <div
-                        key={step}
-                        className="rounded-full transition-colors"
-                        style={{
-                          backgroundColor:
-                            pwScore >= step ? 'var(--rl-on-device-brand)' : 'var(--rl-surface-container)',
-                        }}
-                      />
-                    ))}
-                  </div>
-                </div>
+                )}
               </div>
 
-              <label className="flex items-start gap-2.5 cursor-pointer select-none">
-                <input
-                  type="checkbox"
-                  checked={rememberDevice}
-                  onChange={(e) => setRememberDevice(e.target.checked)}
-                  className="mt-0.5 w-4 h-4 accent-[#635BFF]"
-                />
-                <span className="text-xs">
-                  <span className="font-medium block">Remember this device for offline sessions</span>
-                  <span className="text-[11px]" style={{ color: 'var(--rl-text-muted)' }}>
-                    Persists workspace preferences in local browser storage
-                  </span>
-                </span>
-              </label>
+              {mode === 'signup' && (
+                <div className="space-y-1.5">
+                  <label htmlFor="auth-confirm-password" className="text-xs font-medium">
+                    Confirm Password
+                  </label>
+                  <input
+                    id="auth-confirm-password"
+                    type={showPw ? 'text' : 'password'}
+                    autoComplete="new-password"
+                    required
+                    value={confirmPassword}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
+                    placeholder="••••••••••••"
+                    style={{
+                      backgroundColor: 'var(--rl-input-surface)',
+                      color: 'var(--rl-text-primary)',
+                      border: '1px solid var(--rl-border-default)',
+                    }}
+                    className="w-full h-10 px-3 rounded-[8px] text-sm"
+                  />
+                </div>
+              )}
 
               <Button
                 type="submit"
                 variant="primary"
                 size="lg"
+                loading={loading}
                 className="w-full"
                 iconRight={<ArrowRight className="w-4 h-4" aria-hidden="true" />}
               >
-                {mode === 'signin' ? 'Sign In to Workspace' : 'Create Local Workspace'}
+                {mode === 'signin' ? 'Sign In' : 'Create Account'}
               </Button>
             </form>
 
-            {/* Guest Local Access */}
             <button
               type="button"
               onClick={() => navigate('/onboarding')}
@@ -377,12 +530,12 @@ export function S02AuthPage() {
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-2 text-xs font-semibold">
                   <UserX className="w-4 h-4" style={{ color: 'var(--rl-on-device-fg)' }} aria-hidden="true" />
-                  Continue with Guest Access (Local-Only)
+                  Continue as Guest
                 </span>
                 <ArrowRight className="w-4 h-4" style={{ color: 'var(--rl-text-muted)' }} aria-hidden="true" />
               </div>
               <p className="text-[11px]" style={{ color: 'var(--rl-text-secondary)' }}>
-                Explore study packs, flashcards, and local-first tools without creating a cloud account.
+                Study locally on this device without creating an account.
               </p>
             </button>
           </Card>

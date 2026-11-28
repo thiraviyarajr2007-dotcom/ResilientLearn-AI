@@ -226,3 +226,69 @@ export async function withTimeout<T>(
     );
   });
 }
+
+export function isTransientError(err: unknown): boolean {
+  if (err instanceof DOMException && err.name === 'AbortError') return false;
+  const msg = err instanceof Error ? err.message.toLowerCase() : String(err).toLowerCase();
+  return (
+    msg.includes('429') ||
+    msg.includes('503') ||
+    msg.includes('502') ||
+    msg.includes('504') ||
+    msg.includes('rate') ||
+    msg.includes('unavailable') ||
+    msg.includes('timeout') ||
+    msg.includes('network')
+  );
+}
+
+/**
+ * Retries transient failures using exponential backoff with full jitter, respecting AbortSignal.
+ */
+export async function retryWithBackoff<T>(
+  fn: () => Promise<T>,
+  opts: {
+    maxRetries?: number;
+    baseDelayMs?: number;
+    maxDelayMs?: number;
+    signal?: AbortSignal;
+    shouldRetry?: (err: unknown) => boolean;
+  } = {}
+): Promise<T> {
+  const maxRetries = Math.max(0, opts.maxRetries ?? 2);
+  const baseDelayMs = Math.max(50, opts.baseDelayMs ?? 250);
+  const maxDelayMs = Math.max(baseDelayMs, opts.maxDelayMs ?? 4000);
+  const shouldRetry = opts.shouldRetry ?? isTransientError;
+
+  let attempt = 0;
+  while (true) {
+    if (opts.signal?.aborted) {
+      throw new DOMException('Aborted', 'AbortError');
+    }
+    try {
+      return await fn();
+    } catch (err) {
+      if (attempt >= maxRetries || !shouldRetry(err)) {
+        throw err;
+      }
+      const cap = Math.min(maxDelayMs, baseDelayMs * Math.pow(2, attempt));
+      const jitterDelay = Math.floor(Math.random() * cap);
+      attempt += 1;
+      await new Promise<void>((resolve, reject) => {
+        if (opts.signal?.aborted) {
+          reject(new DOMException('Aborted', 'AbortError'));
+          return;
+        }
+        const timer = setTimeout(() => {
+          opts.signal?.removeEventListener('abort', onAbort);
+          resolve();
+        }, jitterDelay);
+        const onAbort = () => {
+          clearTimeout(timer);
+          reject(new DOMException('Aborted', 'AbortError'));
+        };
+        opts.signal?.addEventListener('abort', onAbort, { once: true });
+      });
+    }
+  }
+}

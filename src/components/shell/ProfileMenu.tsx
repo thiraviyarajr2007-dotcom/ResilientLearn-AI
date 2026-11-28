@@ -1,12 +1,27 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { LogOut, Settings, Shield, User } from 'lucide-react';
+import { useAppState } from '../../context/AppStateContext';
 import { Drawer } from '../ui/Drawer';
 import { Button } from '../ui/Button';
+
+function getInitials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return 'RL';
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
 
 export function ProfileMenu() {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
+  const { currentUser, signOutAndReset } = useAppState();
+
+  const displayName = currentUser.isGuest ? 'Guest Learner' : currentUser.displayName;
+  const initials = getInitials(displayName);
+  const subtitle = currentUser.isGuest
+    ? 'Local-only guest workspace'
+    : currentUser.email ?? 'Signed-in account';
 
   return (
     <>
@@ -27,21 +42,21 @@ export function ProfileMenu() {
           }}
           className="w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-bold"
         >
-          AR
+          {initials}
         </span>
         <span
-          className="hidden sm:inline text-xs font-medium truncate max-w-[110px]"
+          className="hidden sm:inline text-xs font-medium truncate max-w-[120px]"
           style={{ color: 'var(--rl-text-primary)' }}
         >
-          Alex Rivera
+          {displayName}
         </span>
       </button>
 
       <Drawer
         open={open}
         onClose={() => setOpen(false)}
-        title="Scholar Workspace Profile"
-        subtitle="Illustrative Local Profile • OPFS Isolated"
+        title="Account & Workspace"
+        subtitle={subtitle}
       >
         <div className="space-y-5">
           <div
@@ -58,14 +73,14 @@ export function ProfileMenu() {
               }}
               className="w-11 h-11 rounded-full flex items-center justify-center font-display font-bold"
             >
-              AR
+              {initials}
             </div>
             <div className="min-w-0">
               <div className="font-display text-sm font-semibold" style={{ color: 'var(--rl-text-primary)' }}>
-                Alex Rivera (Sample Profile)
+                {displayName}
               </div>
               <div className="text-xs truncate" style={{ color: 'var(--rl-text-secondary)' }}>
-                CS & Machine Learning • Local Vault Active
+                {subtitle}
               </div>
             </div>
           </div>
@@ -80,7 +95,7 @@ export function ProfileMenu() {
                 navigate('/settings');
               }}
             >
-              Settings & Privacy Governance (S18)
+              Settings & Privacy
             </Button>
             <Button
               variant="secondary"
@@ -91,7 +106,7 @@ export function ProfileMenu() {
                 navigate('/observability');
               }}
             >
-              Hybrid AI Transparency Center (S17)
+              AI Activity
             </Button>
             <Button
               variant="secondary"
@@ -102,7 +117,7 @@ export function ProfileMenu() {
                 navigate('/onboarding');
               }}
             >
-              Re-run Onboarding Preferences (S03)
+              Study Preferences
             </Button>
             <Button
               variant="ghost"
@@ -110,10 +125,10 @@ export function ProfileMenu() {
               iconLeft={<LogOut className="w-4 h-4" aria-hidden="true" />}
               onClick={() => {
                 setOpen(false);
-                navigate('/auth');
+                void signOutAndReset().then(() => navigate('/auth'));
               }}
             >
-              Switch Account / Guest Mode (S02)
+              {currentUser.isGuest ? 'Sign In or Create Account' : 'Sign Out'}
             </Button>
           </div>
         </div>

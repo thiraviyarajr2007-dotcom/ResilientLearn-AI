@@ -28,14 +28,14 @@ import { SUBJECTS_DATA } from '../../data/mockData';
 
 export function S05DashboardPage() {
   const navigate = useNavigate();
-  const { sources, quizAttempts, flashcardState, executionEvents, pendingSyncCount, reducedMotion } = useAppState();
+  const { currentUser, sources, quizAttempts, flashcardState, reducedMotion } = useAppState();
   const latestAccuracy = quizAttempts[0]?.scorePercent ?? null;
   const reviewedCount = Object.keys(flashcardState.ratings).length;
 
   const quickActions = [
     {
-      title: 'Import Notes',
-      subtitle: 'PDF, Audio, or Markdown',
+      title: 'Import Materials',
+      subtitle: 'PDF, Notes, or Markdown',
       shortcut: '⌘I',
       icon: <FileUp className="w-4 h-4" aria-hidden="true" />,
       to: '/import',
@@ -43,15 +43,15 @@ export function S05DashboardPage() {
     },
     {
       title: 'Ask AI Tutor',
-      subtitle: 'Source-grounded Socratic studio',
+      subtitle: 'Grounded in your materials',
       shortcut: '⌘T',
       icon: <BrainCircuit className="w-4 h-4" aria-hidden="true" />,
       to: '/tutor',
       tone: 'on-device',
     },
     {
-      title: 'Configure Quiz',
-      subtitle: 'Adaptive practice from sources',
+      title: 'Practice Quiz',
+      subtitle: 'Generate from your sources',
       shortcut: '⌘G',
       icon: <ClipboardCheck className="w-4 h-4" aria-hidden="true" />,
       to: '/quiz/new',
@@ -59,8 +59,8 @@ export function S05DashboardPage() {
     },
     {
       title: 'Review Flashcards',
-      subtitle: 'FSRS-4.5 active recall deck',
-      shortcut: '14 due',
+      subtitle: 'Spaced repetition practice',
+      shortcut: `${reviewedCount} done`,
       icon: <Layers className="w-4 h-4" aria-hidden="true" />,
       to: '/flashcards',
       tone: 'primary',
@@ -70,31 +70,27 @@ export function S05DashboardPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Student Learning Dashboard"
-        description="Local-first workspace overview for active subjects, spaced recall, and device readiness."
+        title={`Welcome back${currentUser.isGuest ? '' : `, ${currentUser.displayName}`}`}
+        description="Your personal workspace for notes, grounded tutoring, quizzes, and spaced repetition."
         badges={
-          <>
-            <ExecutionBadge mode="on-device" label="Local-First Workspace" />
-            <Badge tone="neutral">FSRS-4.5 Active</Badge>
-          </>
+          <ExecutionBadge
+            mode="on-device"
+            label={currentUser.isGuest ? 'Guest Workspace' : 'Personal Workspace'}
+          />
         }
         meta={
-          <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px] font-mono">
+          <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px]">
             <Badge tone="on-device">
-              Sources: <CountUp to={sources.length} duration={reducedMotion ? 0.01 : 0.6} />
+              Materials: <CountUp to={sources.length} duration={reducedMotion ? 0.01 : 0.6} />
             </Badge>
             <Badge tone="primary">
               Quizzes Completed: <CountUp to={quizAttempts.length} duration={reducedMotion ? 0.01 : 0.6} />
             </Badge>
             <Badge tone="neutral">
-              Latest Accuracy: {latestAccuracy !== null ? `${latestAccuracy}%` : 'Unassessed'}
+              Latest Score: {latestAccuracy !== null ? `${latestAccuracy}%` : 'No quizzes yet'}
             </Badge>
             <Badge tone="neutral">
               Cards Reviewed: <CountUp to={reviewedCount} duration={reducedMotion ? 0.01 : 0.6} />
-            </Badge>
-            <Badge tone="neutral">AI Events: {executionEvents.length}</Badge>
-            <Badge tone={pendingSyncCount > 0 ? 'warning' : 'on-device'}>
-              Sync Queue: {pendingSyncCount}
             </Badge>
           </div>
         }
@@ -103,16 +99,16 @@ export function S05DashboardPage() {
             <Button
               variant="secondary"
               iconLeft={<History className="w-4 h-4" aria-hidden="true" />}
-              onClick={() => navigate('/subjects/cs-408')}
+              onClick={() => navigate('/library')}
             >
-              Resume Session
+              Open Library
             </Button>
             <Button
               variant="primary"
               iconLeft={<BrainCircuit className="w-4 h-4" aria-hidden="true" />}
               onClick={() => navigate('/tutor')}
             >
-              Socratic Drill
+              Ask AI Tutor
             </Button>
           </>
         }

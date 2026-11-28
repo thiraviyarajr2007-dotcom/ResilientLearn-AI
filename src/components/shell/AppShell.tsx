@@ -47,8 +47,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           {screen && screen.tier !== 'mvp' && (
             <RoadmapBanner
               version={screen.tier}
-              title={`${screen.title} (${screen.id})`}
-              summary="Planned roadmap specification. Functional AI engines, synchronization, and billing workflows are not implemented in Phase 01."
+              title={screen.title}
+              summary="Coming soon — this feature preview is under active development."
             />
           )}
           <Breadcrumbs />
@@ -63,9 +63,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px]"
         >
           <span>ResilientLearn AI — Intelligence without interruption.</span>
-          <span className="font-mono">
-            Phase 01 UI Foundation • Sample telemetry & metrics shown are illustrative
-          </span>
+          <span>Offline-ready, source-grounded learning workspace</span>
         </footer>
       </div>
 
