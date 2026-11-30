@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
@@ -24,6 +24,7 @@ import {
   signInWithEmail,
   signInWithGoogle,
   signUpWithEmail,
+  subscribeAuthState,
 } from '../../services/firebaseClient';
 
 export function S02AuthPage() {
@@ -38,11 +39,32 @@ export function S02AuthPage() {
   const [loading, setLoading] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
   const [verificationSent, setVerificationSent] = useState(false);
+  const [verificationProblem, setVerificationProblem] = useState(false);
+  const [authRestoring, setAuthRestoring] = useState(getFirebaseConfigStatus().configured);
+  const initialAuthResolved = useRef(false);
 
-  const fbConfigured = getFirebaseConfigStatus().configured;
+  const configStatus = getFirebaseConfigStatus();
+  const fbConfigured = configStatus.configured;
+  const missingConfigMessage = [
+    configStatus.missingKeys.length
+      ? `Add these public Firebase web app settings to the deployment environment (or .env.local for local development): ${configStatus.missingKeys.join(', ')}.`
+      : '',
+    configStatus.invalidKeys.includes('VITE_FIREBASE_PROJECT_ID')
+      ? 'VITE_FIREBASE_PROJECT_ID must be resilientlearn-ai for this repository.'
+      : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
   const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
 
   useEffect(() => {
+    const unsubscribe = subscribeAuthState((user) => {
+      if (!initialAuthResolved.current) {
+        initialAuthResolved.current = true;
+        setAuthRestoring(false);
+        if (user) navigate('/dashboard', { replace: true });
+      }
+    });
     void completeGoogleRedirect()
       .then((user) => {
         if (user) {
@@ -56,6 +78,7 @@ export function S02AuthPage() {
       .catch((err) => {
         setAuthError(err instanceof Error ? err.message : 'Google sign-in could not be completed.');
       });
+    return unsubscribe;
   }, [navigate, pushToast]);
 
   const pwScore = (() => {
@@ -72,7 +95,7 @@ export function S02AuthPage() {
   const handleGoogleSignIn = async () => {
     setAuthError(null);
     if (!fbConfigured) {
-      setAuthError('Firebase is not configured in .env.local yet. You can continue as Guest.');
+      setAuthError(missingConfigMessage);
       return;
     }
     setLoading(true);
@@ -96,7 +119,7 @@ export function S02AuthPage() {
     e.preventDefault();
     setAuthError(null);
     if (!fbConfigured) {
-      setAuthError('Firebase Auth keys are not configured in .env.local. Continue as Guest to study locally.');
+      setAuthError(missingConfigMessage);
       return;
     }
     if (!emailValid) {
@@ -118,13 +141,21 @@ export function S02AuthPage() {
         });
         navigate('/dashboard');
       } else {
-        await signUpWithEmail(email, password, displayName);
+        const { verificationSent: didSendVerification } = await signUpWithEmail(email, password, displayName);
         setVerificationSent(true);
+        setVerificationProblem(!didSendVerification);
         pushToast({
           title: 'Account created',
-          description: 'Verification email sent. Check your inbox to verify your account.',
-          variant: 'success',
+          description: didSendVerification
+            ? 'Verification email sent. Check your inbox to verify your account.'
+            : 'Your account was created, but the verification email could not be sent. Sign in and resend it from your account.',
+          variant: didSendVerification ? 'success' : 'warning',
         });
+        if (!didSendVerification) {
+          setAuthError('Your account was created, but Firebase could not send the verification email. Use the resend action below.');
+          setMode('signin');
+          return;
+        }
         navigate('/onboarding');
       }
     } catch (err) {
@@ -137,7 +168,7 @@ export function S02AuthPage() {
   const handleForgotPassword = async () => {
     setAuthError(null);
     if (!fbConfigured) {
-      setAuthError('Configure Firebase keys in .env.local to send password reset emails.');
+      setAuthError(missingConfigMessage);
       return;
     }
     if (!emailValid) {
@@ -154,6 +185,20 @@ export function S02AuthPage() {
       });
     } catch (err) {
       setAuthError(err instanceof Error ? err.message : 'Could not send reset email.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleResendVerification = async () => {
+    setAuthError(null);
+    setLoading(true);
+    try {
+      await resendVerificationEmail();
+      setVerificationProblem(false);
+      pushToast({ title: 'Verification email sent', variant: 'success' });
+    } catch (err) {
+      setAuthError(err instanceof Error ? err.message : 'Could not resend verification email.');
     } finally {
       setLoading(false);
     }
@@ -240,7 +285,7 @@ export function S02AuthPage() {
           className="rounded-[12px] p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs"
         >
           <span style={{ color: 'var(--rl-text-secondary)' }}>
-            {fbConfigured ? 'Cloud sync and account sign-in ready' : 'Offline guest mode ready'}
+            {fbConfigured ? 'Firebase client settings loaded' : 'Offline guest mode ready'}
           </span>
           <span className="text-[11px] flex items-center gap-1" style={{ color: 'var(--rl-on-device-fg)' }}>
             <Lock className="w-3.5 h-3.5" aria-hidden="true" />
@@ -308,6 +353,7 @@ export function S02AuthPage() {
               variant="secondary"
               className="w-full"
               loading={loading}
+              disabled={!fbConfigured || authRestoring}
               onClick={() => void handleGoogleSignIn()}
             >
               Continue with Google
@@ -337,6 +383,26 @@ export function S02AuthPage() {
               </div>
             )}
 
+            {!fbConfigured && (
+              <div
+                role="status"
+                style={{
+                  backgroundColor: 'var(--rl-warning-bg)',
+                  border: '1px solid var(--rl-warning-border)',
+                  color: 'var(--rl-warning-fg)',
+                }}
+                className="p-3 rounded-[8px] text-xs"
+              >
+                Firebase sign-in setup is incomplete. {missingConfigMessage}
+              </div>
+            )}
+
+            {authRestoring && (
+              <div role="status" aria-live="polite" className="text-xs" style={{ color: 'var(--rl-text-secondary)' }}>
+                Checking for a saved Firebase session…
+              </div>
+            )}
+
             {verificationSent && (
               <div
                 style={{
@@ -348,11 +414,14 @@ export function S02AuthPage() {
               >
                 <span className="inline-flex items-center gap-1.5">
                   <MailCheck className="w-4 h-4" aria-hidden="true" />
-                  Verification email sent.
+                  {verificationProblem
+                    ? 'Verification email could not be sent.'
+                    : 'Verification email sent.'}
                 </span>
                 <button
                   type="button"
-                  onClick={() => void resendVerificationEmail()}
+                  onClick={() => void handleResendVerification()}
+                  disabled={loading}
                   className="underline font-medium cursor-pointer"
                 >
                   Resend
@@ -511,6 +580,7 @@ export function S02AuthPage() {
                 variant="primary"
                 size="lg"
                 loading={loading}
+                disabled={!fbConfigured || authRestoring}
                 className="w-full"
                 iconRight={<ArrowRight className="w-4 h-4" aria-hidden="true" />}
               >

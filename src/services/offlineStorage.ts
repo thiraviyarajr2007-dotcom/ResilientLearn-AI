@@ -10,6 +10,11 @@ const STORES = {
   kv: 'kv_store',
 } as const;
 
+/** Stable IndexedDB key that prevents identical document ids crossing accounts. */
+export function getUserScopedOfflineKey(userId: string, recordId: string): string {
+  return `${userId}:${recordId}`;
+}
+
 let dbPromise: Promise<IDBDatabase> | null = null;
 
 function openDb(): Promise<IDBDatabase> {

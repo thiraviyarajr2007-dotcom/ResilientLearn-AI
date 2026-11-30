@@ -4,6 +4,7 @@ import { chunkPages } from '../src/services/ingestionEngine';
 import { generateQuizFromSources } from '../src/services/quizEngine';
 import { BM25RetrievalEngine, tokenize } from '../src/services/retrievalEngine';
 import { getUserStorageKey } from '../src/storage/persistence';
+import { getUserScopedOfflineKey } from '../src/services/offlineStorage';
 
 describe('Phase 10 — Multilingual BM25, Page Citations, Dynamic Quiz & User Isolation', () => {
   it('tokenizes English, Tamil, and Japanese text with Unicode normalization', () => {
@@ -74,5 +75,14 @@ describe('Phase 10 — Multilingual BM25, Page Citations, Dynamic Quiz & User Is
     const userBKey = getUserStorageKey('uid-bob-456');
     expect(guestKey).not.toBe(userAKey);
     expect(userAKey).not.toBe(userBKey);
+  });
+
+  it('uses separate offline database keys for guest and authenticated owners', () => {
+    const guestDocumentKey = getUserScopedOfflineKey('guest-local', 'source-1');
+    const accountDocumentKey = getUserScopedOfflineKey('uid-alice', 'source-1');
+    expect(guestDocumentKey).not.toBe(accountDocumentKey);
+    expect(getUserScopedOfflineKey('uid-alice', 'chunk-1')).not.toBe(
+      getUserScopedOfflineKey('uid-bob', 'chunk-1')
+    );
   });
 });

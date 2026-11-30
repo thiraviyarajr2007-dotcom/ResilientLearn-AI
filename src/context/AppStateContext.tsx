@@ -40,7 +40,7 @@ import { ensureUserProfile } from '../services/firestoreRepository';
 import { scheduleNextReview, type FSRSCardState } from '../services/fsrsEngine';
 import { chunkText, ingestSourceInput } from '../services/ingestionEngine';
 import { MultiTabCoordinator } from '../services/multiTabSync';
-import { idbDelete, idbGetAll, idbPut, PersistentSyncQueue, writeOpfsFile } from '../services/offlineStorage';
+import { getUserScopedOfflineKey, idbDelete, idbGetAll, idbPut, PersistentSyncQueue, writeOpfsFile } from '../services/offlineStorage';
 import {
   generateQuizFromSources,
   scoreQuizAttempt,
@@ -238,6 +238,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   }, [zeroEgressActive, executionMode, cloudConsentGranted, multiTab]);
 
   const indexedChunksRef = useRef<Map<string, SourceChunk[]>>(new Map());
+  const indexedChunkOwnersRef = useRef<Map<string, string>>(new Map());
 
   const retrievalEngine = useMemo(() => {
     const engine = new BM25RetrievalEngine();
@@ -254,6 +255,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     for (const [sid, list] of Object.entries(persistedChunks)) {
       if (Array.isArray(list) && list.length > 0) {
         indexedChunksRef.current.set(sid, list);
+        indexedChunkOwnersRef.current.set(sid, 'guest-local');
         engine.addChunks(list);
       }
     }
@@ -279,9 +281,21 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     return subscribeAuthState((fbUser) => {
       const nextUid = fbUser ? fbUser.uid : 'guest-local';
       if (nextUid !== hydratedUidRef.current) {
+        const previousUid = hydratedUidRef.current;
         activeAbortRef.current?.abort();
         activeAbortRef.current = null;
-        aiService.invalidateUserCache(hydratedUidRef.current);
+        aiService.invalidateUserCache(previousUid);
+
+        // Remove the prior account's imported materials from the in-memory
+        // retrieval index before hydrating the next UID. Shared starter
+        // content has no owner and remains available to every local workspace.
+        for (const [sourceId, ownerUid] of indexedChunkOwnersRef.current) {
+          if (ownerUid === previousUid) {
+            retrievalEngine.removeSource(sourceId);
+            indexedChunksRef.current.delete(sourceId);
+            indexedChunkOwnersRef.current.delete(sourceId);
+          }
+        }
 
         // Hydrate account-scoped preferences & consent strictly from nextUid's storage
         const nextPersisted = loadPersistedState(nextUid);
@@ -313,6 +327,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         for (const [sid, list] of Object.entries(nextPersisted.userChunksBySource ?? {})) {
           if (Array.isArray(list) && list.length > 0) {
             indexedChunksRef.current.set(sid, list);
+            indexedChunkOwnersRef.current.set(sid, nextUid);
             retrievalEngine.addChunks(list);
           }
         }
@@ -447,20 +462,31 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     let active = true;
     const targetUid = currentUser.uid;
     void Promise.all([
-      idbGetAll<{ id: string; userId?: string }>('documents').catch(() => []),
-      idbGetAll<SourceChunk>('chunks').catch(() => []),
+      idbGetAll<{ id: string; sourceId?: string; userId?: string }>('documents').catch(() => []),
+      idbGetAll<SourceChunk & { userId?: string }>('chunks').catch(() => []),
     ]).then(([docs, allChunks]) => {
       if (!active || hydratedUidRef.current !== targetUid) return;
-      const ownedDocIds = new Set(docs.filter((d) => !d.userId || d.userId === targetUid).map((d) => d.id));
+      const ownedDocIds = new Set(
+        docs
+          .filter((d) => d.userId === targetUid)
+          .map((d) => d.sourceId ?? d.id.replace(`${targetUid}:`, ''))
+      );
       const grouped: Record<string, SourceChunk[]> = {};
       for (const ch of allChunks) {
-        if (ownedDocIds.size > 0 && !ownedDocIds.has(ch.sourceId)) continue;
+        // Chunks without an explicit owner belong to no account. This prevents
+        // legacy/guest records from appearing in an authenticated workspace.
+        if (ch.userId !== targetUid || !ownedDocIds.has(ch.sourceId)) continue;
         if (!grouped[ch.sourceId]) grouped[ch.sourceId] = [];
-        grouped[ch.sourceId].push(ch);
+        const storagePrefix = `${targetUid}:`;
+        grouped[ch.sourceId].push({
+          ...ch,
+          id: ch.id.startsWith(storagePrefix) ? ch.id.slice(storagePrefix.length) : ch.id,
+        });
       }
       for (const [sid, list] of Object.entries(grouped)) {
         if (!indexedChunksRef.current.has(sid) && list.length > 0) {
           indexedChunksRef.current.set(sid, list);
+          indexedChunkOwnersRef.current.set(sid, targetUid);
           retrievalEngine.addChunks(list);
         }
       }
@@ -633,10 +659,11 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     async (sourceId: string) => {
       const existing = indexedChunksRef.current.get(sourceId) ?? [];
       for (const ch of existing) {
-        await idbDelete('chunks', ch.id).catch(() => {});
+        await idbDelete('chunks', getUserScopedOfflineKey(currentUser.uid, ch.id)).catch(() => {});
       }
-      await idbDelete('documents', sourceId).catch(() => {});
+      await idbDelete('documents', getUserScopedOfflineKey(currentUser.uid, sourceId)).catch(() => {});
       indexedChunksRef.current.delete(sourceId);
+      indexedChunkOwnersRef.current.delete(sourceId);
       retrievalEngine.removeSource(sourceId);
       aiService.invalidateSourceCache(sourceId);
       setUserSources((prev) => prev.filter((s) => s.id !== sourceId));
@@ -647,7 +674,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
       });
       setSelectedSourceIds((prev) => prev.filter((id) => id !== sourceId));
     },
-    [retrievalEngine, aiService]
+    [retrievalEngine, aiService, currentUser.uid]
   );
 
   const ingestDocumentAsync = useCallback(
@@ -680,16 +707,25 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
 
       const doc = res.document;
       try {
-        await idbPut('documents', doc);
+        await idbPut('documents', {
+          ...doc,
+          id: getUserScopedOfflineKey(currentUser.uid, doc.id),
+          sourceId: doc.id,
+        });
         for (const chunk of res.chunks) {
-          await idbPut('chunks', chunk);
+          await idbPut('chunks', {
+            ...chunk,
+            id: getUserScopedOfflineKey(currentUser.uid, chunk.id),
+            userId: currentUser.uid,
+          });
         }
-        await writeOpfsFile(`${doc.id}.txt`, res.chunks.map((c) => c.text).join('\n\n'));
+        await writeOpfsFile(`${currentUser.uid}--${doc.id}.txt`, res.chunks.map((c) => c.text).join('\n\n'));
       } catch {
         // IndexedDB may be unavailable in restricted/headless test contexts; continue with in-memory index
       }
 
       indexedChunksRef.current.set(doc.id, res.chunks);
+      indexedChunkOwnersRef.current.set(doc.id, currentUser.uid);
       retrievalEngine.addChunks(res.chunks);
       aiService.invalidateSourceCache(doc.id);
 

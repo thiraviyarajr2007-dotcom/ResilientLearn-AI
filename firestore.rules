@@ -200,12 +200,14 @@ service cloud.firestore {
     // ===============================================================
 
     function isValidUserProfile(data, userId) {
-      return hasOnlyAllowedFields(['uid', 'userId', 'email', 'displayName', 'isGuest', 'createdAt', 'updatedAt']) &&
+      return hasOnlyAllowedFields(['uid', 'userId', 'email', 'displayName', 'photoURL', 'emailVerified', 'isGuest', 'createdAt', 'updatedAt']) &&
              hasRequiredFields(['displayName', 'isGuest', 'createdAt']) &&
              (('uid' in data && data.uid == userId) || ('userId' in data && data.userId == userId)) &&
              (!('uid' in data) || data.uid == userId) &&
              (!('userId' in data) || data.userId == userId) &&
              (!('email' in data) || data.email == null || isValidEmail(data.email)) &&
+             (!('photoURL' in data) || data.photoURL == null || isBoundedString(data.photoURL, 1, 2048)) &&
+             (!('emailVerified' in data) || data.emailVerified is bool) &&
              isBoundedString(data.displayName, 1, 100) &&
              data.isGuest is bool && data.isGuest == false &&
              isValidTimestamp(data.createdAt) &&
@@ -374,7 +376,8 @@ service cloud.firestore {
       allow create: if uidUnchanged(userId) && isValidUserProfile(request.resource.data, userId);
       allow update: if uidNotModified(userId) &&
                        isValidUserProfile(request.resource.data, userId) &&
-                       areImmutableFieldsUnchanged(['uid', 'userId', 'createdAt']);
+                       areImmutableFieldsUnchanged(['uid', 'userId']) &&
+                       (!('createdAt' in resource.data) || request.resource.data.createdAt == resource.data.createdAt);
       allow delete: if isOwner(userId);
 
       match /subjects/{subjectId} {

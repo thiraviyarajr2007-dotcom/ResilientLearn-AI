@@ -14,10 +14,12 @@ import {
 import { DEFAULT_CLOUD_AI_MODEL, isSupportedGeminiModel } from './modelConfig';
 import {
   createUserWithEmailAndPassword,
+  browserLocalPersistence,
   deleteUser,
   getAuth,
   getRedirectResult,
   GoogleAuthProvider,
+  initializeAuth,
   onAuthStateChanged,
   reload,
   sendEmailVerification,
@@ -43,6 +45,7 @@ export interface FirebaseConfigStatus {
   projectId: string | null;
   measurementId: string | null;
   missingKeys: string[];
+  invalidKeys: string[];
 }
 
 function readEnvConfig() {
@@ -63,6 +66,8 @@ function readEnvConfig() {
   if (!authDomain) missingKeys.push('VITE_FIREBASE_AUTH_DOMAIN');
   if (!projectId) missingKeys.push('VITE_FIREBASE_PROJECT_ID');
   if (!appId) missingKeys.push('VITE_FIREBASE_APP_ID');
+  const invalidKeys: string[] = [];
+  if (projectId && projectId !== 'resilientlearn-ai') invalidKeys.push('VITE_FIREBASE_PROJECT_ID');
 
   return {
     apiKey,
@@ -74,16 +79,18 @@ function readEnvConfig() {
     measurementId,
     recaptchaKey,
     missingKeys,
+    invalidKeys,
   };
 }
 
 export function getFirebaseConfigStatus(): FirebaseConfigStatus {
-  const { missingKeys, projectId, measurementId } = readEnvConfig();
+  const { missingKeys, invalidKeys, projectId, measurementId } = readEnvConfig();
   return {
-    configured: missingKeys.length === 0,
+    configured: missingKeys.length === 0 && invalidKeys.length === 0,
     projectId: projectId ?? null,
     measurementId: measurementId ?? null,
     missingKeys,
+    invalidKeys,
   };
 }
 
@@ -100,7 +107,7 @@ let analyticsInitPromise: Promise<Analytics | null> | null = null;
  */
 export function getFirebaseApp(): FirebaseApp | null {
   const cfg = readEnvConfig();
-  if (cfg.missingKeys.length > 0) return null;
+  if (cfg.missingKeys.length > 0 || cfg.invalidKeys.length > 0) return null;
 
   if (!cachedApp) {
     cachedApp =
@@ -124,9 +131,16 @@ export function getFirebaseAuth(): Auth | null {
   if (!app) return null;
   if (!cachedAuth) {
     try {
-      cachedAuth = getAuth(app);
+      // Keep account sessions across reloads in this browser. Guest mode is a
+      // separate local profile and is never upgraded or merged automatically.
+      cachedAuth = initializeAuth(app, { persistence: browserLocalPersistence });
     } catch {
-      return null;
+      // HMR / another Firebase module may already have initialized Auth.
+      try {
+        cachedAuth = getAuth(app);
+      } catch {
+        return null;
+      }
     }
   }
   return cachedAuth;
@@ -270,6 +284,10 @@ export function mapAuthError(err: unknown): string {
     case 'auth/user-not-found':
     case 'auth/wrong-password':
       return 'Invalid email or password. Please check your credentials and try again.';
+    case 'auth/invalid-api-key':
+      return 'Firebase rejected the web API key. Check VITE_FIREBASE_API_KEY in the deployment environment.';
+    case 'auth/invalid-auth-domain':
+      return 'Firebase rejected this auth domain. Check VITE_FIREBASE_AUTH_DOMAIN and the authorized domains in Firebase Console.';
     case 'auth/email-already-in-use':
       return 'An account with this email already exists. Try signing in instead.';
     case 'auth/weak-password':
@@ -357,7 +375,7 @@ export async function signUpWithEmail(
   email: string,
   password: string,
   displayName?: string
-): Promise<User> {
+): Promise<{ user: User; verificationSent: boolean }> {
   const auth = getFirebaseAuth();
   if (!auth) throw new Error('Firebase Auth is not configured.');
   try {
@@ -365,8 +383,13 @@ export async function signUpWithEmail(
     if (displayName?.trim()) {
       await updateProfile(cred.user, { displayName: displayName.trim() });
     }
-    await sendEmailVerification(cred.user).catch(() => {});
-    return cred.user;
+    let verificationSent = true;
+    try {
+      await sendEmailVerification(cred.user);
+    } catch {
+      verificationSent = false;
+    }
+    return { user: cred.user, verificationSent };
   } catch (err) {
     throw new Error(mapAuthError(err));
   }
