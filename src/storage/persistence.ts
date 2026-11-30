@@ -50,6 +50,9 @@ export interface PersistedCardSchedule {
 
 export interface PersistedAppState {
   schemaVersion?: number;
+  onboardingStatus?: 'pending' | 'skipped' | 'completed';
+  learningGoal?: string;
+  dailyStudyMinutes?: number;
   activeSubjectId: string;
   selectedSourceIds: string[];
   activeLibrarySourceId: string;

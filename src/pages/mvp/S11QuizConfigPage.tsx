@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  CheckCircle2,
   CheckSquare,
   Cpu,
   Play,
@@ -12,16 +11,7 @@ import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { ExecutionBadge } from '../../components/ui/ExecutionBadge';
-import { LaTeXBlock } from '../../components/ui/LaTeXBlock';
 import { useAppState } from '../../context/AppStateContext';
-
-const CONCEPTS = [
-  { id: 'c1', title: 'Scaled Dot-Product Attention', mastery: 82, tone: 'on-device' as const },
-  { id: 'c2', title: 'Multi-Head Projection Invariants', mastery: 64, tone: 'warning' as const },
-  { id: 'c3', title: 'Softmax Temperature & Gradients', mastery: 42, tone: 'error' as const },
-  { id: 'c4', title: 'Positional Encodings (RoPE / Sinusoidal)', mastery: 58, tone: 'cloud' as const },
-  { id: 'c5', title: 'LayerNorm & Residual Connections', mastery: 94, tone: 'on-device' as const },
-];
 
 export function S11QuizConfigPage() {
   const navigate = useNavigate();
@@ -35,7 +25,6 @@ export function S11QuizConfigPage() {
     subjectsById,
     activeSubjectId,
   } = useAppState();
-  const [selectedConcepts, setSelectedConcepts] = useState<string[]>(['c1', 'c2', 'c3', 'c4']);
   const [questionCount, setQuestionCount] = useState<5 | 10 | 15 | 25>(10);
   const [depth, setDepth] = useState<'Foundational' | 'Rigorous / Graduate' | 'Frontier / Research'>(
     'Rigorous / Graduate'
@@ -43,12 +32,6 @@ export function S11QuizConfigPage() {
   const [adaptiveDifficulty, setAdaptiveDifficulty] = useState(true);
   const [mode, setMode] = useState<'practice' | 'exam'>('practice');
   const [timeLimit, setTimeLimit] = useState<'none' | '15m' | '30m'>('15m');
-
-  const toggleConcept = (id: string) => {
-    setSelectedConcepts((prev) =>
-      prev.includes(id) ? prev.filter((c) => c !== id) : [...prev, id]
-    );
-  };
 
   return (
     <div className="space-y-6">
@@ -81,8 +64,21 @@ export function S11QuizConfigPage() {
               </div>
               <Badge tone="primary">{selectedSourceIds.length} Selected</Badge>
             </div>
+            {sources.length === 0 ? (
+              <div
+                style={{ backgroundColor: 'var(--rl-surface-low)', border: '1px solid var(--rl-border-default)' }}
+                className="p-4 rounded-[12px] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+              >
+                <div className="text-xs" style={{ color: 'var(--rl-text-secondary)' }}>
+                  No study materials imported yet. Import a PDF, Markdown file, or note to generate grounded questions.
+                </div>
+                <Button variant="primary" size="sm" onClick={() => navigate('/import')}>
+                  Import Material
+                </Button>
+              </div>
+            ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {sources.slice(0, 4).map((src) => {
+              {sources.slice(0, 6).map((src) => {
                 const checked = selectedSourceIds.includes(src.id);
                 return (
                   <button
@@ -112,50 +108,10 @@ export function S11QuizConfigPage() {
                 );
               })}
             </div>
+            )}
           </Card>
 
-          {/* 2. Target Concepts */}
-          <Card padding="lg" className="space-y-4">
-            <div className="flex items-center justify-between flex-wrap gap-2">
-              <div>
-                <h2 className="font-display text-base font-semibold">2. Epistemic Nodes & Target Concepts</h2>
-                <p className="text-xs" style={{ color: 'var(--rl-text-secondary)' }}>
-                  Prioritize concepts with lower retention or flagged misconceptions.
-                </p>
-              </div>
-              <Badge tone="warning">{selectedConcepts.length} Nodes</Badge>
-            </div>
-            <div className="space-y-2">
-              {CONCEPTS.map((c) => {
-                const active = selectedConcepts.includes(c.id);
-                return (
-                  <button
-                    key={c.id}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => toggleConcept(c.id)}
-                    style={{
-                      backgroundColor: active ? 'var(--rl-surface-elevated)' : 'var(--rl-surface-low)',
-                      border: `1px solid ${active ? 'var(--rl-primary)' : 'var(--rl-border-default)'}`,
-                    }}
-                    className="w-full px-3.5 py-2.5 rounded-[10px] flex items-center justify-between gap-2 text-xs cursor-pointer"
-                  >
-                    <span className="flex items-center gap-2 font-medium">
-                      <CheckCircle2
-                        className="w-4 h-4 shrink-0"
-                        style={{ color: active ? 'var(--rl-on-device-fg)' : 'var(--rl-text-muted)' }}
-                        aria-hidden="true"
-                      />
-                      {c.title}
-                    </span>
-                    <Badge tone={c.tone}>{c.mastery}% Mastery</Badge>
-                  </button>
-                );
-              })}
-            </div>
-          </Card>
-
-          {/* 3. Parameters & Rigor */}
+          {/* 2. Parameters & Rigor */}
           <Card padding="lg" className="space-y-5">
             <div className="flex items-center gap-2">
               <Sliders className="w-4 h-4" style={{ color: 'var(--rl-primary-subtle-fg)' }} aria-hidden="true" />
@@ -340,15 +296,16 @@ export function S11QuizConfigPage() {
             </div>
 
             <div className="space-y-2 text-xs">
-              <div className="font-semibold">Sample Question Preview</div>
+              <div className="font-semibold">Grounding Summary</div>
               <div
                 style={{ backgroundColor: 'var(--rl-surface-low)', border: '1px solid var(--rl-border-default)' }}
-                className="p-3 rounded-[10px] space-y-2"
+                className="p-3 rounded-[10px]"
               >
-                <p style={{ color: 'var(--rl-text-primary)' }}>
-                  Why does scaled dot-product attention divide by √d_k rather than d_k?
+                <p style={{ color: 'var(--rl-text-secondary)' }}>
+                  {selectedSourceIds.length > 0
+                    ? `Questions will be synthesized from ${selectedSourceIds.length} selected source(s) in your library.`
+                    : 'Select at least one study material to generate a source-grounded quiz.'}
                 </p>
-                <LaTeXBlock math="\mathrm{Var}(q \cdot k) = d_k \implies \mathrm{Std}(q \cdot k) = \sqrt{d_k}" />
               </div>
             </div>
 
@@ -356,6 +313,7 @@ export function S11QuizConfigPage() {
               variant="primary"
               size="lg"
               className="w-full"
+              disabled={selectedSourceIds.length === 0}
               iconLeft={<Play className="w-4 h-4" aria-hidden="true" />}
               onClick={() => {
                 const subject = subjectsById.get(activeSubjectId);
@@ -366,6 +324,7 @@ export function S11QuizConfigPage() {
                   questionCount,
                   durationSec,
                 });
+                if (session.questions.length === 0) return;
                 navigate(`/quiz/${session.id}`);
               }}
             >

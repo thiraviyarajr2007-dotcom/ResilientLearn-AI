@@ -14,28 +14,26 @@ import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { EmptyState } from '../../components/ui/EmptyState';
-import { ErrorState } from '../../components/ui/ErrorState';
 import { ExecutionBadge } from '../../components/ui/ExecutionBadge';
 import { MetricCard } from '../../components/ui/MetricCard';
 import { SourceCitationChip } from '../../components/ui/SourceCitationChip';
 import { useAppState } from '../../context/AppStateContext';
-import { INITIAL_QUIZ_QUESTIONS } from '../../data/mockData';
-import { ROUTES, VALID_QUIZ_IDS } from '../../routes/registry';
+import { ROUTES } from '../../routes/registry';
 
 export function S13AssessmentResultsPage() {
   const navigate = useNavigate();
   const { id } = useParams<{ id: string }>();
   const { quizState, generatedQuizzes, retakeQuiz, pushToast } = useAppState();
   const [filter, setFilter] = useState<'all' | 'incorrect' | 'flagged' | 'correct'>('all');
-  const [previewEmpty, setPreviewEmpty] = useState(false);
 
   const activeQuiz = id ? generatedQuizzes[id] : undefined;
-  const isValidQuiz = Boolean(id && (activeQuiz || VALID_QUIZ_IDS.has(id)));
+  const isValidQuiz = Boolean(id && activeQuiz && activeQuiz.questions.length > 0);
   if (!isValidQuiz) {
     return (
-      <ErrorState
-        title="Assessment Report Not Found"
-        description={`No completed assessment matches "${id ?? ''}".`}
+      <EmptyState
+        icon={<ClipboardCheck className="w-5 h-5" aria-hidden="true" />}
+        title="No assessment report found"
+        description="Configure and submit a quiz from your study materials to view your score breakdown and mastery impact."
         action={
           <Button variant="primary" onClick={() => navigate(ROUTES.quizNew)}>
             Configure New Assessment
@@ -45,30 +43,7 @@ export function S13AssessmentResultsPage() {
     );
   }
 
-  if (previewEmpty) {
-    return (
-      <div className="space-y-5">
-        <div className="flex items-center justify-between gap-4 flex-wrap">
-          <h1 className="font-display text-2xl font-bold">Assessment Performance Report</h1>
-          <Button variant="secondary" size="sm" onClick={() => setPreviewEmpty(false)}>
-            Restore Sample Report
-          </Button>
-        </div>
-        <EmptyState
-          icon={<ClipboardCheck className="w-5 h-5" aria-hidden="true" />}
-          title="No completed assessments yet"
-          description="Once you submit a quiz or diagnostic sprint, your score breakdown, concept mastery deltas, and misconception analyses will appear here."
-          action={
-            <Button variant="primary" onClick={() => navigate('/quiz/new')}>
-              Configure New Assessment
-            </Button>
-          }
-        />
-      </div>
-    );
-  }
-
-  const questionsToGrade = activeQuiz?.questions ?? INITIAL_QUIZ_QUESTIONS;
+  const questionsToGrade = activeQuiz!.questions;
   const graded = questionsToGrade.map((q) => {
     const userAnswer = quizState.answers[q.id];
     const isCorrect = userAnswer === q.correctOptionId;
@@ -107,9 +82,6 @@ export function S13AssessmentResultsPage() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <Button variant="ghost" size="sm" onClick={() => setPreviewEmpty(true)}>
-            Preview Empty State
-          </Button>
           <Button
             variant="secondary"
             size="sm"
@@ -140,8 +112,8 @@ export function S13AssessmentResultsPage() {
             size="sm"
             iconLeft={<RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />}
             onClick={() => {
-              const newQuizId = retakeQuiz(id ?? 'q-04');
-              navigate(`/quiz/${newQuizId}`);
+              const newQuizId = retakeQuiz(id ?? '');
+              if (newQuizId) navigate(`/quiz/${newQuizId}`);
             }}
           >
             Retake Quiz

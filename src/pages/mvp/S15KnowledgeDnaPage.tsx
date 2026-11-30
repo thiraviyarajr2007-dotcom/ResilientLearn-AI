@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   AlertTriangle,
@@ -8,15 +8,13 @@ import {
   List,
   Network,
   TrendingUp,
-  ZoomIn,
-  ZoomOut,
 } from 'lucide-react';
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
+import { EmptyState } from '../../components/ui/EmptyState';
 import { ExecutionBadge } from '../../components/ui/ExecutionBadge';
 import { useAppState } from '../../context/AppStateContext';
-import { KNOWLEDGE_NODES } from '../../data/mockData';
 import type { KnowledgeNode, MasteryState } from '../../types/domain';
 
 const STATE_META: Record<
@@ -65,23 +63,18 @@ const STATE_META: Record<
   },
 };
 
-const EDGES: [string, string][] = [
-  ['n-qk', 'n-softmax'],
-  ['n-qk', 'n-mha'],
-  ['n-qk', 'n-ln'],
-  ['n-mha', 'n-rope'],
-  ['n-ln', 'n-res'],
-  ['n-softmax', 'n-res'],
-  ['n-mha', 'n-kv'],
-  ['n-rope', 'n-kv'],
-];
+function deriveState(score: number, evidenceCount: number): MasteryState {
+  if (evidenceCount === 0) return 'unassessed';
+  if (score >= 85) return 'demonstrated';
+  if (score >= 65) return 'developing';
+  return 'needs-practice';
+}
 
 export function S15KnowledgeDnaPage() {
   const navigate = useNavigate();
-  const { quizAttempts, flashcardState, sources } = useAppState();
+  const { subjects, sources, flashcards, quizAttempts, flashcardState } = useAppState();
   const [view, setView] = useState<'topology' | 'list'>('topology');
-  const [selectedId, setSelectedId] = useState<string>('n-softmax');
-  const [zoom, setZoom] = useState(1);
+  const [selectedId, setSelectedId] = useState<string>('');
 
   const reviewedCards = Object.keys(flashcardState.ratings).length;
   const answeredAttempts = quizAttempts.filter((a) => Object.keys(a.answers).length > 0);
@@ -90,8 +83,80 @@ export function S15KnowledgeDnaPage() {
       ? Math.round(answeredAttempts.reduce((acc, a) => acc + a.scorePercent, 0) / answeredAttempts.length)
       : null;
 
-  const selected: KnowledgeNode =
-    KNOWLEDGE_NODES.find((n) => n.id === selectedId) ?? KNOWLEDGE_NODES[1];
+  const nodes: KnowledgeNode[] = useMemo(() => {
+    const out: KnowledgeNode[] = [];
+    subjects.forEach((sub, idx) => {
+      const subAttempts = answeredAttempts.filter((a) => a.subjectId === sub.id);
+      const score =
+        subAttempts.length > 0
+          ? Math.round(subAttempts.reduce((acc, a) => acc + a.scorePercent, 0) / subAttempts.length)
+          : sub.masteryPercent;
+      out.push({
+        id: sub.id,
+        code: sub.code,
+        title: sub.title,
+        cluster: sub.code,
+        state: deriveState(score, subAttempts.length),
+        mastery: score,
+        quizzesTaken: subAttempts.length,
+        socraticRuns: 0,
+        cardsSolved: reviewedCards,
+        prerequisites: [],
+        retentionCurve: [],
+        x: 160 + (idx % 3) * 200,
+        y: 120 + Math.floor(idx / 3) * 140,
+      });
+    });
+
+    sources.forEach((src, idx) => {
+      out.push({
+        id: src.id,
+        code: src.fileType,
+        title: src.title,
+        cluster: src.subjectCode,
+        state: answeredAttempts.length > 0 && avgEvidenceScore !== null
+          ? deriveState(avgEvidenceScore, answeredAttempts.length)
+          : 'learning',
+        mastery: avgEvidenceScore ?? 0,
+        quizzesTaken: answeredAttempts.length,
+        socraticRuns: 0,
+        cardsSolved: reviewedCards,
+        prerequisites: [],
+        retentionCurve: [],
+        x: 160 + ((subjects.length + idx) % 3) * 200,
+        y: 120 + Math.floor((subjects.length + idx) / 3) * 140,
+      });
+    });
+    return out;
+  }, [subjects, sources, answeredAttempts, avgEvidenceScore, reviewedCards]);
+
+  if (nodes.length === 0 && flashcards.length === 0 && quizAttempts.length === 0) {
+    return (
+      <div className="space-y-6">
+        <div className="space-y-1.5 max-w-2xl">
+          <ExecutionBadge mode="on-device" label="Epistemic Mastery Graph" />
+          <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">
+            Knowledge DNA: Concept Mastery Map
+          </h1>
+          <p className="text-sm" style={{ color: 'var(--rl-text-secondary)' }}>
+            Your concept mastery map is generated strictly from your own subjects, study materials, flashcard reviews, and quiz attempts.
+          </p>
+        </div>
+        <EmptyState
+          icon={<Network className="w-5 h-5" aria-hidden="true" />}
+          title="No Knowledge DNA nodes yet"
+          description="Import a study material or create a subject to start building your personal concept mastery map."
+          action={
+            <Button variant="primary" onClick={() => navigate('/import')}>
+              Import Study Material
+            </Button>
+          }
+        />
+      </div>
+    );
+  }
+
+  const selected: KnowledgeNode = nodes.find((n) => n.id === selectedId) ?? nodes[0];
   const selectedMeta = STATE_META[selected.state];
 
   return (
@@ -100,270 +165,144 @@ export function S15KnowledgeDnaPage() {
         <div className="space-y-1.5 max-w-2xl">
           <div className="flex flex-wrap items-center gap-2">
             <ExecutionBadge mode="on-device" label="Epistemic Mastery Graph" />
-            <Badge tone="neutral">CS-408 Sample Corpus</Badge>
+            <Badge tone="neutral">{nodes.length} Concept Nodes</Badge>
           </div>
           <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">
-            Knowledge DNA: Epistemic Mastery Topology
+            Knowledge DNA: Concept Mastery Map
           </h1>
           <p className="text-sm" style={{ color: 'var(--rl-text-secondary)' }}>
-            Concept dependency network grounded in assessment evidence and spaced-repetition decay curves. Switch to Curriculum List View at any time for linear keyboard scanning.
+            Derived from your real subjects, imported sources, quiz attempts, and flashcard reviews.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
-          <div
-            role="tablist"
-            aria-label="Knowledge DNA view mode"
-            style={{ backgroundColor: 'var(--rl-surface-low)', border: '1px solid var(--rl-border-default)' }}
-            className="inline-flex p-1 rounded-[10px] gap-1"
+        <div
+          role="tablist"
+          aria-label="Knowledge DNA view mode"
+          style={{ backgroundColor: 'var(--rl-surface-low)', border: '1px solid var(--rl-border-default)' }}
+          className="inline-flex p-1 rounded-[10px] gap-1 shrink-0"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={view === 'topology'}
+            onClick={() => setView('topology')}
+            style={
+              view === 'topology'
+                ? { backgroundColor: 'var(--rl-primary)', color: 'var(--rl-primary-foreground)' }
+                : { color: 'var(--rl-text-secondary)' }
+            }
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[7px] text-xs font-medium cursor-pointer"
           >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={view === 'topology'}
-              onClick={() => setView('topology')}
-              style={
-                view === 'topology'
-                  ? { backgroundColor: 'var(--rl-primary)', color: 'var(--rl-primary-foreground)' }
-                  : { color: 'var(--rl-text-secondary)' }
-              }
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[7px] text-xs font-semibold cursor-pointer"
-            >
-              <Network className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>2D Topology</span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={view === 'list'}
-              onClick={() => setView('list')}
-              style={
-                view === 'list'
-                  ? { backgroundColor: 'var(--rl-primary)', color: 'var(--rl-primary-foreground)' }
-                  : { color: 'var(--rl-text-secondary)' }
-              }
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[7px] text-xs font-semibold cursor-pointer"
-            >
-              <List className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Accessible List</span>
-            </button>
-          </div>
+            <Network className="w-3.5 h-3.5" aria-hidden="true" />
+            Graph View
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={view === 'list'}
+            onClick={() => setView('list')}
+            style={
+              view === 'list'
+                ? { backgroundColor: 'var(--rl-primary)', color: 'var(--rl-primary-foreground)' }
+                : { color: 'var(--rl-text-secondary)' }
+            }
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[7px] text-xs font-medium cursor-pointer"
+          >
+            <List className="w-3.5 h-3.5" aria-hidden="true" />
+            List View
+          </button>
         </div>
       </div>
 
-      {/* Live Learner Evidence Strip (GW-007) */}
-      <Card padding="md" className="flex flex-wrap items-center justify-between gap-4">
-        <div className="space-y-0.5">
-          <div className="font-mono text-[10px] uppercase font-bold" style={{ color: 'var(--rl-on-device-fg)' }}>
-            Verified Learner Evidence (Separated from Sample Topology)
-          </div>
-          <div className="text-xs sm:text-sm font-semibold">
-            {avgEvidenceScore !== null
-              ? `Measured Quiz Mastery: ${avgEvidenceScore}% across ${answeredAttempts.length} answered attempt(s)`
-              : 'No answered quiz evidence recorded yet (0% mastery gain from blank attempts)'}
-          </div>
-        </div>
-        <div className="flex flex-wrap gap-2 text-xs font-mono">
-          <Badge tone="primary">{sources.length} Sources</Badge>
-          <Badge tone="on-device">{reviewedCards} Flashcards Reviewed</Badge>
-          <Badge tone="neutral">{quizAttempts.length} Quiz Attempts</Badge>
+      {/* Live Evidence Telemetry Banner */}
+      <Card padding="sm" className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          <Badge tone="on-device">Real Session Evidence</Badge>
+          <span style={{ color: 'var(--rl-text-secondary)' }}>
+            Quizzes Answered: <strong style={{ color: 'var(--rl-text-primary)' }}>{answeredAttempts.length}</strong>
+            {' • '}Cards Rated: <strong style={{ color: 'var(--rl-text-primary)' }}>{reviewedCards}</strong>
+            {' • '}Sources Indexed: <strong style={{ color: 'var(--rl-text-primary)' }}>{sources.length}</strong>
+            {avgEvidenceScore !== null ? (
+              <>
+                {' • '}Mean Quiz Accuracy: <strong style={{ color: 'var(--rl-on-device-fg)' }}>{avgEvidenceScore}%</strong>
+              </>
+            ) : null}
+          </span>
         </div>
       </Card>
 
-      {/* 5-State Mastery Legend */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
-        {(Object.entries(STATE_META) as [MasteryState, (typeof STATE_META)[MasteryState]][]).map(
-          ([key, meta]) => (
-            <div
-              key={key}
-              style={{
-                backgroundColor: meta.bg,
-                color: meta.fg,
-                border: `1px solid ${meta.ring}`,
-              }}
-              className="p-3 rounded-[12px] flex items-center gap-2.5"
-            >
-              <span className="shrink-0">{meta.icon}</span>
-              <div className="min-w-0">
-                <div className="text-xs font-semibold truncate">{meta.label}</div>
-                <div className="text-[10px] opacity-85 truncate">{meta.desc}</div>
-              </div>
-            </div>
-          )
-        )}
-      </div>
-
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Main Graph or Accessible List (8 cols) */}
         <div className="lg:col-span-8">
           {view === 'topology' ? (
-            <Card padding="none" className="overflow-hidden">
-              <div
-                style={{
-                  backgroundColor: 'var(--rl-surface-low)',
-                  borderBottom: '1px solid var(--rl-border-default)',
-                }}
-                className="px-4 py-2.5 flex items-center justify-between gap-2"
-              >
-                <span className="font-mono text-xs" style={{ color: 'var(--rl-text-secondary)' }}>
-                  {KNOWLEDGE_NODES.length} Concept Nodes • {EDGES.length} Dependency Edges
-                </span>
-                <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    aria-label="Zoom out graph"
-                    onClick={() => setZoom((z) => Math.max(0.8, Number((z - 0.1).toFixed(1))))}
-                    style={{ border: '1px solid var(--rl-border-default)' }}
-                    className="p-1.5 rounded-[6px] cursor-pointer"
-                  >
-                    <ZoomOut className="w-3.5 h-3.5" aria-hidden="true" />
-                  </button>
-                  <span className="font-mono text-xs w-11 text-center">{Math.round(zoom * 100)}%</span>
-                  <button
-                    type="button"
-                    aria-label="Zoom in graph"
-                    onClick={() => setZoom((z) => Math.min(1.3, Number((z + 0.1).toFixed(1))))}
-                    style={{ border: '1px solid var(--rl-border-default)' }}
-                    className="p-1.5 rounded-[6px] cursor-pointer"
-                  >
-                    <ZoomIn className="w-3.5 h-3.5" aria-hidden="true" />
-                  </button>
-                </div>
-              </div>
-
-              <div className="overflow-x-auto rl-scroll p-3" style={{ backgroundColor: 'var(--rl-surface-lowest)' }}>
-                <svg
-                  viewBox="0 0 920 460"
-                  style={{ transform: `scale(${zoom})`, transformOrigin: 'center center' }}
-                  className="w-full min-w-[640px] h-[420px] transition-transform duration-150"
-                  role="img"
-                  aria-label="Interactive concept mastery dependency graph"
-                >
-                  {/* Edges */}
-                  {EDGES.map(([fromId, toId]) => {
-                    const a = KNOWLEDGE_NODES.find((n) => n.id === fromId);
-                    const b = KNOWLEDGE_NODES.find((n) => n.id === toId);
-                    if (!a || !b) return null;
-                    return (
-                      <line
-                        key={`${fromId}-${toId}`}
-                        x1={a.x}
-                        y1={a.y}
-                        x2={b.x}
-                        y2={b.y}
-                        stroke="var(--rl-border-strong)"
-                        strokeWidth="2"
-                        strokeDasharray={b.state === 'unassessed' ? '4,4' : undefined}
-                      />
-                    );
-                  })}
-
-                  {/* Nodes */}
-                  {KNOWLEDGE_NODES.map((node) => {
-                    const m = STATE_META[node.state];
-                    const isSelected = node.id === selected.id;
-                    return (
-                      <g
-                        key={node.id}
-                        transform={`translate(${node.x}, ${node.y})`}
-                        onClick={() => setSelectedId(node.id)}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter' || e.key === ' ') {
-                            e.preventDefault();
-                            setSelectedId(node.id);
-                          }
-                        }}
-                        tabIndex={0}
-                        role="button"
-                        aria-label={`${node.title}, ${m.label}, ${node.mastery}%`}
-                        className="cursor-pointer focus:outline-none"
-                      >
-                        <rect
-                          x="-92"
-                          y="-34"
-                          width="184"
-                          height="68"
-                          rx="12"
-                          fill={m.bg}
-                          stroke={isSelected ? 'var(--rl-primary)' : m.ring}
-                          strokeWidth={isSelected ? 3 : 1.5}
-                          strokeDasharray={node.state === 'unassessed' ? '5,4' : undefined}
-                        />
-                        <text
-                          x="0"
-                          y="-6"
-                          textAnchor="middle"
-                          fill="var(--rl-text-primary)"
-                          fontSize="12"
-                          fontWeight="600"
-                          fontFamily="Plus Jakarta Sans, sans-serif"
-                        >
-                          {node.title.length > 24 ? `${node.title.slice(0, 22)}…` : node.title}
-                        </text>
-                        <text
-                          x="0"
-                          y="16"
-                          textAnchor="middle"
-                          fill={m.fg}
-                          fontSize="11"
-                          fontFamily="JetBrains Mono, monospace"
-                        >
-                          {m.label} • {node.mastery}%
-                        </text>
-                      </g>
-                    );
-                  })}
-                </svg>
-              </div>
-            </Card>
-          ) : (
-            <Card padding="md" className="space-y-2.5">
-              <h2 className="font-display text-sm font-semibold">Curriculum Mastery List</h2>
-              {KNOWLEDGE_NODES.map((node) => {
-                const m = STATE_META[node.state];
+            <Card padding="md" className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {nodes.map((node) => {
+                const meta = STATE_META[node.state];
                 const isSelected = node.id === selected.id;
                 return (
                   <button
                     key={node.id}
                     type="button"
+                    aria-pressed={isSelected}
                     onClick={() => setSelectedId(node.id)}
                     style={{
                       backgroundColor: isSelected ? 'var(--rl-primary-subtle)' : 'var(--rl-surface-low)',
                       border: `1px solid ${isSelected ? 'var(--rl-primary)' : 'var(--rl-border-default)'}`,
                     }}
-                    className="w-full p-3.5 rounded-[12px] text-left flex flex-col sm:flex-row sm:items-center justify-between gap-2 cursor-pointer"
+                    className="p-4 rounded-[12px] text-left space-y-2 cursor-pointer transition-colors"
                   >
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="font-mono text-[10px]" style={{ color: 'var(--rl-text-muted)' }}>
-                          {node.code}
-                        </span>
-                        <span className="text-xs font-semibold">{node.title}</span>
-                      </div>
-                      <div className="text-[11px] mt-0.5" style={{ color: 'var(--rl-text-secondary)' }}>
-                        Cluster: {node.cluster} • Prerequisites: {node.prerequisites.join(', ') || 'Root Concept'}
-                      </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-[10px] font-semibold" style={{ color: 'var(--rl-text-muted)' }}>
+                        {node.code}
+                      </span>
+                      <span
+                        style={{ backgroundColor: meta.bg, color: meta.fg }}
+                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold"
+                      >
+                        {meta.icon}
+                        {meta.label}
+                      </span>
                     </div>
-                    <span
-                      style={{ backgroundColor: m.bg, color: m.fg, border: `1px solid ${m.ring}` }}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0"
-                    >
-                      {m.icon}
-                      {m.label} ({node.mastery}%)
-                    </span>
+                    <div className="font-display text-sm font-semibold truncate">{node.title}</div>
                   </button>
                 );
               })}
             </Card>
+          ) : (
+            <Card padding="none" className="overflow-hidden">
+              <div className="divide-y" style={{ borderColor: 'var(--rl-border-default)' }}>
+                {nodes.map((node) => {
+                  const meta = STATE_META[node.state];
+                  return (
+                    <button
+                      key={node.id}
+                      type="button"
+                      onClick={() => setSelectedId(node.id)}
+                      className="w-full p-4 flex items-center justify-between gap-4 text-left hover:bg-[var(--rl-surface-low)] cursor-pointer"
+                    >
+                      <div className="min-w-0">
+                        <div className="font-mono text-[10px]" style={{ color: 'var(--rl-text-muted)' }}>{node.code}</div>
+                        <div className="font-display text-sm font-semibold truncate">{node.title}</div>
+                      </div>
+                      <span
+                        style={{ backgroundColor: meta.bg, color: meta.fg }}
+                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold shrink-0"
+                      >
+                        {meta.icon}
+                        {meta.label}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </Card>
           )}
         </div>
 
-        {/* Right Node Evidence Inspector (4 cols) */}
         <aside className="lg:col-span-4">
           <Card padding="lg" className="space-y-4">
             <div className="flex items-center justify-between gap-2">
               <span className="font-mono text-[11px]" style={{ color: 'var(--rl-text-muted)' }}>
-                NODE ID: {selected.code}
+                NODE: {selected.code}
               </span>
               <span
                 style={{ backgroundColor: selectedMeta.bg, color: selectedMeta.fg, border: `1px solid ${selectedMeta.ring}` }}
@@ -377,51 +316,35 @@ export function S15KnowledgeDnaPage() {
             <div>
               <h2 className="font-display text-lg font-bold">{selected.title}</h2>
               <p className="text-xs mt-0.5" style={{ color: 'var(--rl-text-secondary)' }}>
-                Sample Retention Stability: <strong className="font-mono">{selected.mastery}%</strong>
+                Measured Mastery: <strong className="font-mono">{selected.mastery}%</strong>
               </p>
             </div>
 
-            <div className="grid grid-cols-3 gap-2 text-center">
+            <div className="grid grid-cols-2 gap-2 text-center">
               <div style={{ backgroundColor: 'var(--rl-surface-low)' }} className="p-2.5 rounded-[10px]">
                 <div className="font-display text-base font-bold">{selected.quizzesTaken}</div>
                 <div className="text-[10px]" style={{ color: 'var(--rl-text-muted)' }}>Quizzes</div>
               </div>
               <div style={{ backgroundColor: 'var(--rl-surface-low)' }} className="p-2.5 rounded-[10px]">
-                <div className="font-display text-base font-bold">{selected.socraticRuns}</div>
-                <div className="text-[10px]" style={{ color: 'var(--rl-text-muted)' }}>Socratic</div>
-              </div>
-              <div style={{ backgroundColor: 'var(--rl-surface-low)' }} className="p-2.5 rounded-[10px]">
                 <div className="font-display text-base font-bold">{selected.cardsSolved}</div>
-                <div className="text-[10px]" style={{ color: 'var(--rl-text-muted)' }}>Cards</div>
+                <div className="text-[10px]" style={{ color: 'var(--rl-text-muted)' }}>Cards Rated</div>
               </div>
             </div>
-
-            {selected.misconception && (
-              <div
-                style={{ backgroundColor: 'var(--rl-error-bg)', border: '1px solid var(--rl-error-border)' }}
-                className="p-3 rounded-[10px] text-xs space-y-1"
-              >
-                <div className="font-semibold" style={{ color: 'var(--rl-error-fg)' }}>
-                  Flagged Misconception
-                </div>
-                <p style={{ color: 'var(--rl-text-primary)' }}>{selected.misconception}</p>
-              </div>
-            )}
 
             <div className="space-y-2 pt-1">
               <Button variant="primary" className="w-full" onClick={() => navigate('/tutor')}>
-                Launch Socratic Drill
+                Ask AI Tutor
               </Button>
               <div className="grid grid-cols-2 gap-2">
                 <Button variant="secondary" size="sm" onClick={() => navigate('/flashcards')}>
-                  Review Cards
+                  Flashcards
                 </Button>
-                <Button variant="secondary" size="sm" onClick={() => navigate('/quiz/q-04')}>
-                  Retake Quiz
+                <Button variant="secondary" size="sm" onClick={() => navigate('/quiz/new')}>
+                  New Quiz
                 </Button>
               </div>
             </div>
-            </Card>
+          </Card>
         </aside>
       </div>
     </div>

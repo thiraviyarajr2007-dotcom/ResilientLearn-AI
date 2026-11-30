@@ -251,4 +251,10 @@ export class PersistentSyncQueue {
   get pendingCount(): number {
     return this.queue.filter((o) => o.status === 'queued' || o.status === 'failed').length;
   }
+
+  getPendingCountForUser(userId: string): number {
+    return this.queue.filter(
+      (o) => o.userId === userId && (o.status === 'queued' || o.status === 'failed')
+    ).length;
+  }
 }

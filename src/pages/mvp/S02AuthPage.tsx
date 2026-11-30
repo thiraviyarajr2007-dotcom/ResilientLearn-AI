@@ -16,6 +16,7 @@ import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { ThemeSwitcher } from '../../components/ui/ThemeSwitcher';
 import { useAppState } from '../../context/AppStateContext';
+import { loadPersistedState } from '../../storage/persistence';
 import {
   completeGoogleRedirect,
   getFirebaseConfigStatus,
@@ -46,11 +47,13 @@ export function S02AuthPage() {
     void completeGoogleRedirect()
       .then((user) => {
         if (user) {
+          const persisted = loadPersistedState(user.uid);
+          const needsOnboarding = !persisted.onboardingStatus || persisted.onboardingStatus === 'pending';
           pushToast({
             title: `Welcome, ${user.displayName ?? user.email ?? 'Scholar'}`,
             variant: 'success',
           });
-          navigate('/dashboard');
+          navigate(needsOnboarding ? '/onboarding' : '/dashboard');
         }
       })
       .catch((err) => {
@@ -79,11 +82,13 @@ export function S02AuthPage() {
     try {
       const user = await signInWithGoogle();
       if (user) {
+        const persisted = loadPersistedState(user.uid);
+        const needsOnboarding = !persisted.onboardingStatus || persisted.onboardingStatus === 'pending';
         pushToast({
           title: `Signed in as ${user.displayName ?? user.email ?? 'Scholar'}`,
           variant: 'success',
         });
-        navigate('/dashboard');
+        navigate(needsOnboarding ? '/onboarding' : '/dashboard');
       }
     } catch (err) {
       setAuthError(err instanceof Error ? err.message : 'Google sign-in failed.');
@@ -112,11 +117,13 @@ export function S02AuthPage() {
     try {
       if (mode === 'signin') {
         const user = await signInWithEmail(email, password);
+        const persisted = loadPersistedState(user.uid);
+        const needsOnboarding = !persisted.onboardingStatus || persisted.onboardingStatus === 'pending';
         pushToast({
           title: `Welcome back, ${user.displayName ?? user.email ?? 'Scholar'}`,
           variant: 'success',
         });
-        navigate('/dashboard');
+        navigate(needsOnboarding ? '/onboarding' : '/dashboard');
       } else {
         await signUpWithEmail(email, password, displayName);
         setVerificationSent(true);
@@ -520,7 +527,12 @@ export function S02AuthPage() {
 
             <button
               type="button"
-              onClick={() => navigate('/onboarding')}
+              onClick={() => {
+                const guestState = loadPersistedState('guest-local');
+                const needsOnboarding =
+                  !guestState.onboardingStatus || guestState.onboardingStatus === 'pending';
+                navigate(needsOnboarding ? '/onboarding' : '/dashboard');
+              }}
               style={{
                 backgroundColor: 'var(--rl-surface-low)',
                 border: '1px solid var(--rl-border-default)',
@@ -530,12 +542,12 @@ export function S02AuthPage() {
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-2 text-xs font-semibold">
                   <UserX className="w-4 h-4" style={{ color: 'var(--rl-on-device-fg)' }} aria-hidden="true" />
-                  Continue as Guest
+                  Continue as Guest (Local Browser Only)
                 </span>
                 <ArrowRight className="w-4 h-4" style={{ color: 'var(--rl-text-muted)' }} aria-hidden="true" />
               </div>
               <p className="text-[11px]" style={{ color: 'var(--rl-text-secondary)' }}>
-                Study locally on this device without creating an account.
+                Stored only in this browser’s local workspace, separate from any signed-in Firebase account.
               </p>
             </button>
           </Card>

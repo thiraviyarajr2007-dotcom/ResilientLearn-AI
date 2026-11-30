@@ -16,70 +16,12 @@ import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { Dialog } from '../../components/ui/Dialog';
+import { EmptyState } from '../../components/ui/EmptyState';
 import { ErrorState } from '../../components/ui/ErrorState';
 import { MetricCard } from '../../components/ui/MetricCard';
 import { AlgorithmLab } from '../../components/shared/AlgorithmLab';
 import { useAppState } from '../../context/AppStateContext';
-import { SUBJECTS_DATA } from '../../data/mockData';
 import { ROUTES } from '../../routes/registry';
-
-const CHAPTERS = [
-  {
-    id: 'ch-1',
-    num: 1,
-    title: 'Foundations of Deep Optimization',
-    mastery: 100,
-    notes: 4,
-    quizzes: 2,
-    status: 'Mastered',
-    tone: 'on-device' as const,
-  },
-  {
-    id: 'ch-2',
-    num: 2,
-    title: 'Convolutional & Residual Architectures',
-    mastery: 95,
-    notes: 3,
-    quizzes: 1,
-    status: 'Verified',
-    tone: 'on-device' as const,
-  },
-  {
-    id: 'ch-3',
-    num: 3,
-    title: 'Sequence Modeling & Recurrent Bottlenecks',
-    mastery: 88,
-    notes: 5,
-    quizzes: 2,
-    status: 'Solidified',
-    tone: 'primary' as const,
-  },
-  {
-    id: 'ch-4',
-    num: 4,
-    title: 'Self-Attention & Transformers',
-    mastery: 64,
-    notes: 4,
-    quizzes: 2,
-    status: 'Active Loop',
-    tone: 'cloud' as const,
-    subtopics: [
-      { id: '4.1', title: '4.1 Query, Key, Value Dot-Product Invariants', state: 'Mastered', tone: 'on-device' as const },
-      { id: '4.2', title: '4.2 Multi-Head Projection & Positional Encoding', state: 'Needs Review', tone: 'error' as const },
-      { id: '4.3', title: '4.3 Scaled Softmax & Causal Masking', state: 'Active Drill', tone: 'primary' as const },
-    ],
-  },
-  {
-    id: 'ch-5',
-    num: 5,
-    title: 'Reinforcement Learning & Policy Gradients',
-    mastery: 0,
-    notes: 0,
-    quizzes: 0,
-    status: 'Locked (Ch. 4 ≥ 80%)',
-    tone: 'neutral' as const,
-  },
-];
 
 export function S06SubjectWorkspacePage() {
   const navigate = useNavigate();
@@ -102,8 +44,8 @@ export function S06SubjectWorkspacePage() {
   const [newSubTitle, setNewSubTitle] = useState('');
   const [newModTitle, setNewModTitle] = useState('');
 
-  const targetId = id ?? activeSubjectId;
-  const subject = subjectsById.get(targetId);
+  const targetId = id && id !== 'workspace' ? id : activeSubjectId;
+  const subject = subjectsById.get(targetId) ?? subjects[0];
 
   useEffect(() => {
     if (subject && subject.id !== activeSubjectId) {
@@ -113,12 +55,84 @@ export function S06SubjectWorkspacePage() {
 
   if (!subject) {
     return (
+      <div className="space-y-6">
+        <EmptyState
+          icon={<BookOpen className="w-5 h-5" aria-hidden="true" />}
+          title="No subjects in your workspace yet"
+          description="Create your first subject to organize study modules, linked sources, and quiz progress."
+          action={
+            <Button variant="primary" onClick={() => setNewSubjectOpen(true)}>
+              Create First Subject
+            </Button>
+          }
+        />
+        {newSubjectOpen && (
+          <Card padding="lg" className="max-w-xl mx-auto space-y-3">
+            <h2 className="font-display text-base font-semibold">Create Subject</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <input
+                type="text"
+                aria-label="Subject code"
+                value={newSubCode}
+                onChange={(e) => setNewSubCode(e.target.value)}
+                placeholder="Code (e.g. CS-101)"
+                style={{
+                  backgroundColor: 'var(--rl-input-surface)',
+                  color: 'var(--rl-text-primary)',
+                  border: '1px solid var(--rl-border-default)',
+                }}
+                className="h-9 px-3 rounded-[8px] text-xs"
+              />
+              <input
+                type="text"
+                aria-label="Subject title"
+                value={newSubTitle}
+                onChange={(e) => setNewSubTitle(e.target.value)}
+                placeholder="Subject title (e.g. Operating Systems)"
+                style={{
+                  backgroundColor: 'var(--rl-input-surface)',
+                  color: 'var(--rl-text-primary)',
+                  border: '1px solid var(--rl-border-default)',
+                }}
+                className="sm:col-span-2 h-9 px-3 rounded-[8px] text-xs"
+              />
+            </div>
+            <div className="flex justify-end gap-2">
+              <Button variant="ghost" size="sm" onClick={() => setNewSubjectOpen(false)}>
+                Cancel
+              </Button>
+              <Button
+                variant="primary"
+                size="sm"
+                onClick={() => {
+                  if (!newSubTitle.trim()) return;
+                  const created = createSubject({
+                    code: newSubCode.trim() || 'COURSE-01',
+                    title: newSubTitle.trim(),
+                  });
+                  setNewSubCode('');
+                  setNewSubTitle('');
+                  setNewSubjectOpen(false);
+                  navigate(ROUTES.subject(created.id));
+                }}
+              >
+                Create Subject
+              </Button>
+            </div>
+          </Card>
+        )}
+      </div>
+    );
+  }
+
+  if (id && id !== 'workspace' && !subjectsById.has(id)) {
+    return (
       <ErrorState
         title="Subject Not Found"
-        description={`No subject matches identifier "${targetId}". Select an active course from your workspace.`}
+        description={`No subject matches identifier "${id}".`}
         action={
-          <Button variant="primary" onClick={() => navigate(ROUTES.subject(SUBJECTS_DATA[0].id))}>
-            Open CS-408 Workspace
+          <Button variant="primary" onClick={() => navigate(ROUTES.subject(subject.id))}>
+            Open {subject.code}
           </Button>
         }
       />
@@ -292,17 +306,17 @@ export function S06SubjectWorkspacePage() {
         />
         <MetricCard
           label="Active Flashcards"
-          value="128"
+          value={String(sources.filter((s) => s.subjectId === subject.id).length)}
           delta={`${subject.flashcardsDue} due`}
-          deltaTone="warning"
-          footnote="FSRS-4.5 spacing active"
+          deltaTone="primary"
+          footnote="Indexed study materials in this subject"
           icon={<Layers className="w-4 h-4" aria-hidden="true" />}
         />
         <MetricCard
-          label="Local Offline Sync"
-          value="100%"
-          deltaTone="on-device"
-          footnote="Sample workspace snapshot"
+          label="Modules"
+          value={String((modulesBySubject[subject.id] ?? []).length)}
+          deltaTone="primary"
+          footnote="Curriculum modules added"
           icon={<Lock className="w-4 h-4" aria-hidden="true" />}
         />
       </div>
@@ -315,10 +329,10 @@ export function S06SubjectWorkspacePage() {
       >
         {(
           [
-            { id: 'chapters', label: 'Chapters & Curriculum (5)' },
-            { id: 'sources', label: `Grounded Sources (${subject.sourcesCount})` },
-            { id: 'notes', label: 'Generated Notes (18)' },
-            { id: 'quizzes', label: 'Quizzes & Assessments (6)' },
+            { id: 'chapters', label: `Modules (${(modulesBySubject[subject.id] ?? []).length})` },
+            { id: 'sources', label: `Grounded Sources (${sources.filter((s) => s.subjectId === subject.id).length})` },
+            { id: 'notes', label: 'Smart Notes' },
+            { id: 'quizzes', label: 'Quizzes' },
             { id: 'dsa-lab', label: 'Interactive DSA Lab' },
           ] as const
         ).map((tab) => {
@@ -355,7 +369,7 @@ export function S06SubjectWorkspacePage() {
         <div className="lg:col-span-6 space-y-3">
           <div className="flex items-center justify-between gap-2 flex-wrap">
             <h2 className="font-display text-base font-semibold">
-              Modules ({(modulesBySubject[subject.id] ?? (subject.id === 'sub-transformers' ? CHAPTERS : [])).length})
+              Modules ({(modulesBySubject[subject.id] ?? []).length})
             </h2>
             <div className="flex items-center gap-1.5">
               <input
@@ -387,7 +401,7 @@ export function S06SubjectWorkspacePage() {
           </div>
 
           {(() => {
-            const activeModules = modulesBySubject[subject.id] ?? (subject.id === 'sub-transformers' ? CHAPTERS : []);
+            const activeModules = modulesBySubject[subject.id] ?? [];
             if (activeModules.length === 0) {
               return (
                 <Card padding="md" className="text-center py-8 space-y-2">
@@ -478,12 +492,12 @@ export function S06SubjectWorkspacePage() {
                 </p>
                 <button
                   type="button"
-                  onClick={() => navigate('/summarize/src-vaswani')}
+                  onClick={() => navigate(sources[0] ? `/summarize/${sources[0].id}` : '/import')}
                   className="inline-flex items-center gap-1 text-xs font-semibold cursor-pointer"
                   style={{ color: 'var(--rl-primary-subtle-fg)' }}
                 >
                   <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-                  View Note →
+                  {sources[0] ? 'Open Notes →' : 'Import Material →'}
                 </button>
               </div>
 
@@ -503,12 +517,12 @@ export function S06SubjectWorkspacePage() {
                 </p>
                 <button
                   type="button"
-                  onClick={() => navigate('/summarize/src-vaswani')}
+                  onClick={() => navigate(sources[0] ? `/summarize/${sources[0].id}` : '/import')}
                   className="inline-flex items-center gap-1 text-xs font-semibold cursor-pointer"
                   style={{ color: 'var(--rl-primary-subtle-fg)' }}
                 >
                   <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-                  View Note →
+                  {sources[0] ? 'Open Notes →' : 'Import Material →'}
                 </button>
               </div>
             </div>

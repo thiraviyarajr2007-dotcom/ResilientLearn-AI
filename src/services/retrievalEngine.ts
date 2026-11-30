@@ -126,6 +126,18 @@ export class BM25RetrievalEngine {
   private readonly k1 = 1.5;
   private readonly b = 0.75;
 
+  /**
+   * Clears all indexed chunks and term frequencies (used on account switch).
+   */
+  clear(): void {
+    this.chunks.clear();
+    this.invertedIndex.clear();
+    this.docLengths.clear();
+    this.sourceToChunks.clear();
+    this.chunkToTerms.clear();
+    this.totalDocLength = 0;
+  }
+
   addChunks(newChunks: readonly SourceChunk[]): void {
     for (const chunk of newChunks) {
       if (this.chunks.has(chunk.id)) {

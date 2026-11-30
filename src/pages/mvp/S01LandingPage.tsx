@@ -2,11 +2,9 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
-  BookOpen,
   Cloud,
   Cpu,
   Database,
-  FileCode2,
   GraduationCap,
   Layers,
   Lock,
@@ -14,7 +12,6 @@ import {
   PlayCircle,
   ShieldCheck,
   Sparkles,
-  Terminal,
   Zap,
 } from 'lucide-react';
 import { BrandMark } from '../../components/ui/BrandMark';
@@ -25,68 +22,14 @@ import { ThemeSwitcher } from '../../components/ui/ThemeSwitcher';
 import { HybridCoreInteractive } from '../../components/shared/HybridCoreInteractive';
 import { useAppState } from '../../context/AppStateContext';
 
-const PREVIEW_DOCS = [
-  {
-    id: 'doc-1',
-    title: 'Silberschatz_OS_Ch8_Deadlocks.pdf',
-    meta: '42 Pages • Embedded Locally',
-    conceptNode: 'Concept Node #104 • Resource Allocation Graph',
-    heading: 'Cycle Detection via Wait-For Dependency Graphs',
-    summary:
-      'When each resource type has a single instance, a cycle in the Wait-For graph is both necessary and sufficient for deadlock. With multiple instances, topological reduction is required.',
-    codeFile: 'topological_cycle.rs',
-    code: `pub fn has_deadlock(graph: &DependencyGraph) -> bool {
-    // In-degree analysis executed inside local sandbox
-    let mut visited = HashSet::new();
-    let mut stack = HashSet::new();
-    graph.nodes.iter().any(|&n| dfs(n, &mut visited, &mut stack))
-}`,
-    citations: ['Silberschatz §8.5 • p.324', 'Lec14_Notes.ocr [line 88]'],
-  },
-  {
-    id: 'doc-2',
-    title: 'Vaswani_Attention_All_You_Need.pdf',
-    meta: '12 Pages • Active Context Root',
-    conceptNode: 'Concept Node #208 • Scaled Dot-Product Attention',
-    heading: 'Variance Stabilization via 1 / √d_k Scaling',
-    summary:
-      'Scaling query-key dot products by 1 / √d_k keeps logit variance at 1 when vector components are independent unit-variance variables, preventing softmax gradient saturation.',
-    codeFile: 'scaled_attention.py',
-    code: `def scaled_dot_product(q, k, v):
-    d_k = q.shape[-1]
-    scores = (q @ k.transpose(-2, -1)) / math.sqrt(d_k)
-    return softmax(scores, dim=-1) @ v`,
-    citations: ['Vaswani et al. §3.2 • p.3', 'CS224N Lec05 [Eq. 1]'],
-  },
-  {
-    id: 'doc-3',
-    title: 'MIT_6.824_Raft_Consensus.md',
-    meta: '18 Chunks • Verified Hash',
-    conceptNode: 'Concept Node #312 • Linearizable Quorum Reads',
-    heading: 'Split-Brain Prevention with ReadIndex & Majority Leases',
-    summary:
-      'Before serving a linearizable read, a Raft leader records commitIndex as readIndex and verifies leadership via majority heartbeat quorum without appending disk log entries.',
-    codeFile: 'raft_read_index.go',
-    code: `func (rf *Raft) ConfirmReadQuorum(term int) bool {
-    // Majority heartbeat round prevents stale leader reads
-    acks := rf.broadcastHeartbeat(term)
-    return acks >= (len(rf.peers)/2 + 1)
-}`,
-    citations: ['Ongaro & Ousterhout §6.4', 'MIT 6.824 Lec06 [28:14]'],
-  },
-];
-
 export function S01LandingPage() {
   const navigate = useNavigate();
   const { reducedMotion } = useAppState();
-  const [activeDocId, setActiveDocId] = useState('doc-1');
   const [privacyToggles, setPrivacyToggles] = useState({
     localEmbeddings: true,
     cloudOptIn: false,
     zeroTelemetry: true,
   });
-
-  const activeDoc = PREVIEW_DOCS.find((d) => d.id === activeDocId) ?? PREVIEW_DOCS[0];
 
   return (
     <div
@@ -116,7 +59,7 @@ export function S01LandingPage() {
 
           <nav aria-label="Landing navigation" className="hidden md:flex items-center gap-6 text-[13px] font-medium">
             <a href="#demo-preview" className="hover:text-[var(--rl-primary-subtle-fg)] transition-colors" style={{ color: 'var(--rl-text-secondary)' }}>
-              Workspace Preview
+              How It Works
             </a>
             <a href="#hybrid-architecture" className="hover:text-[var(--rl-primary-subtle-fg)] transition-colors" style={{ color: 'var(--rl-text-secondary)' }}>
               Hybrid Architecture
@@ -213,7 +156,7 @@ export function S01LandingPage() {
                 }}
                 iconLeft={<PlayCircle className="w-4 h-4" style={{ color: 'var(--rl-on-device-fg)' }} aria-hidden="true" />}
               >
-                Explore Workspace Preview
+                Explore How It Works
               </Button>
             </div>
 
@@ -242,285 +185,49 @@ export function S01LandingPage() {
           <HybridCoreInteractive />
         </section>
 
-        {/* Interactive 3-Pane Workspace Preview */}
-        <section id="demo-preview" className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-          <div
-            style={{
-              backgroundColor: 'var(--rl-surface-lowest)',
-              border: '1px solid var(--rl-border-strong)',
-              boxShadow: 'var(--rl-shadow-lg)',
-            }}
-            className="rounded-[20px] p-2.5 sm:p-3"
-          >
-            {/* Window Header */}
-            <div
-              style={{
-                backgroundColor: 'var(--rl-surface-low)',
-                border: '1px solid var(--rl-border-default)',
-              }}
-              className="rounded-[12px] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-3"
-            >
-              <div className="flex items-center gap-3 min-w-0">
-                <div className="flex items-center gap-1.5" aria-hidden="true">
-                  <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: 'var(--rl-error-brand)' }} />
-                  <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: 'var(--rl-warning-brand)' }} />
-                  <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: 'var(--rl-on-device-brand)' }} />
-                </div>
-                <div
-                  style={{
-                    backgroundColor: 'var(--rl-surface)',
-                    border: '1px solid var(--rl-border-default)',
-                    color: 'var(--rl-text-secondary)',
-                  }}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[7px] font-mono text-[11px] truncate"
-                >
-                  <Terminal className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--rl-primary-subtle-fg)' }} aria-hidden="true" />
-                  <span className="truncate">workspace://resilient-study-session.rl</span>
-                </div>
-              </div>
-              <div className="flex flex-wrap items-center gap-2">
-                <ExecutionBadge mode="airgap" label="Illustrative Workspace Preview" />
-                <span
-                  style={{
-                    backgroundColor: 'var(--rl-surface)',
-                    border: '1px solid var(--rl-border-default)',
-                    color: 'var(--rl-text-secondary)',
-                  }}
-                  className="font-mono text-[11px] px-2.5 py-1 rounded-[7px]"
-                >
-                  Interactive Sample
-                </span>
-              </div>
+        {/* Non-Interactive Product Workflow Overview */}
+        <section id="demo-preview" className="max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+          <div className="space-y-6">
+            <div className="text-center space-y-2 max-w-2xl mx-auto">
+              <ExecutionBadge mode="on-device" label="Empty-Start Private Workspace" />
+              <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">
+                Your materials, your pace — zero prefilled sample clutter
+              </h2>
+              <p className="text-sm" style={{ color: 'var(--rl-text-secondary)' }}>
+                Every new account and guest workspace begins genuinely empty. Import your own notes or PDFs to unlock grounded summaries, flashcards, and quizzes.
+              </p>
             </div>
 
-            {/* 3-Pane Canvas */}
-            <div className="mt-2.5 grid grid-cols-1 lg:grid-cols-12 gap-2.5">
-              {/* Left Pane: Indexed Documents */}
-              <div
-                style={{
-                  backgroundColor: 'var(--rl-surface-low)',
-                  border: '1px solid var(--rl-border-default)',
-                }}
-                className="lg:col-span-3 rounded-[14px] p-4 flex flex-col justify-between gap-4"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--rl-text-muted)' }}>
-                      Indexed Sources
-                    </span>
-                    <span className="font-mono text-[10px]" style={{ color: 'var(--rl-text-muted)' }}>
-                      3 Sample Docs
-                    </span>
-                  </div>
-                  <div className="space-y-1.5">
-                    {PREVIEW_DOCS.map((doc) => {
-                      const active = doc.id === activeDoc.id;
-                      return (
-                        <button
-                          key={doc.id}
-                          type="button"
-                          onClick={() => setActiveDocId(doc.id)}
-                          style={{
-                            backgroundColor: active ? 'var(--rl-surface-elevated)' : 'var(--rl-surface)',
-                            border: `1px solid ${active ? 'var(--rl-primary)' : 'var(--rl-border-default)'}`,
-                          }}
-                          className="w-full text-left p-2.5 rounded-[10px] flex items-start gap-2.5 transition-colors cursor-pointer"
-                        >
-                          <BookOpen
-                            className="w-4 h-4 shrink-0 mt-0.5"
-                            style={{ color: active ? 'var(--rl-on-device-fg)' : 'var(--rl-primary-subtle-fg)' }}
-                            aria-hidden="true"
-                          />
-                          <div className="min-w-0">
-                            <div className="text-xs font-semibold truncate" style={{ color: 'var(--rl-text-primary)' }}>
-                              {doc.title}
-                            </div>
-                            <div className="text-[11px]" style={{ color: active ? 'var(--rl-on-device-fg)' : 'var(--rl-text-muted)' }}>
-                              {doc.meta}
-                            </div>
-                          </div>
-                        </button>
-                      );
-                    })}
-                  </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <Card padding="lg" className="space-y-2.5">
+                <div className="font-mono text-[11px] font-semibold" style={{ color: 'var(--rl-primary-subtle-fg)' }}>
+                  01 • IMPORT LOCALLY
                 </div>
+                <h3 className="font-display text-base font-semibold">Add PDFs, Markdown, or Notes</h3>
+                <p className="text-xs leading-relaxed" style={{ color: 'var(--rl-text-secondary)' }}>
+                  Files are parsed and indexed locally in your browser with BM25 lexical search so citations always trace back to your own uploaded text.
+                </p>
+              </Card>
 
-                <div
-                  style={{
-                    backgroundColor: 'var(--rl-surface)',
-                    border: '1px solid var(--rl-border-default)',
-                  }}
-                  className="rounded-[10px] p-3 space-y-2"
-                >
-                  <div className="flex items-center justify-between text-[11px]">
-                    <span style={{ color: 'var(--rl-text-secondary)' }}>Memory Retention Curve</span>
-                    <span className="font-mono font-semibold" style={{ color: 'var(--rl-on-device-fg)' }}>
-                      FSRS-4.5
-                    </span>
-                  </div>
-                  <svg className="w-full h-10" viewBox="0 0 200 40" fill="none" aria-hidden="true">
-                    <path
-                      d="M4,10 Q55,26 105,15 T196,28"
-                      stroke="var(--rl-on-device-brand)"
-                      strokeWidth="2.2"
-                      strokeLinecap="round"
-                    />
-                    <circle cx="196" cy="28" r="3.5" fill="var(--rl-on-device-brand)" />
-                  </svg>
-                  <div className="flex justify-between font-mono text-[10px]" style={{ color: 'var(--rl-text-muted)' }}>
-                    <span>Day 1</span>
-                    <span>Review Scheduled</span>
-                  </div>
+              <Card padding="lg" className="space-y-2.5">
+                <div className="font-mono text-[11px] font-semibold" style={{ color: 'var(--rl-on-device-fg)' }}>
+                  02 • PRACTICE & RETAIN
                 </div>
-              </div>
+                <h3 className="font-display text-base font-semibold">Socratic Tutor, Quizzes & FSRS</h3>
+                <p className="text-xs leading-relaxed" style={{ color: 'var(--rl-text-secondary)' }}>
+                  Generate source-grounded quizzes and FSRS-4.5 flashcards from your library. Mastery scores and schedules update strictly from your real attempts.
+                </p>
+              </Card>
 
-              {/* Middle Pane: Concept & Code Verification */}
-              <div
-                style={{
-                  backgroundColor: 'var(--rl-surface)',
-                  border: '1px solid var(--rl-border-default)',
-                }}
-                className="lg:col-span-5 rounded-[14px] p-5 flex flex-col justify-between gap-4"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <span className="font-mono text-[11px] font-semibold" style={{ color: 'var(--rl-primary-subtle-fg)' }}>
-                      {activeDoc.conceptNode}
-                    </span>
-                    <ExecutionBadge mode="on-device" label="Strict Citations" />
-                  </div>
-                  <h2 className="font-display text-lg font-semibold leading-snug">{activeDoc.heading}</h2>
-                  <p className="text-xs sm:text-[13px] leading-relaxed" style={{ color: 'var(--rl-text-secondary)' }}>
-                    {activeDoc.summary}
-                  </p>
-
-                  <div
-                    style={{
-                      backgroundColor: 'var(--rl-surface-lowest)',
-                      border: '1px solid var(--rl-border-default)',
-                    }}
-                    className="rounded-[10px] p-3.5"
-                  >
-                    <div className="flex items-center justify-between mb-2 text-[11px]">
-                      <span className="font-mono flex items-center gap-1.5" style={{ color: 'var(--rl-cloud-fg)' }}>
-                        <FileCode2 className="w-3.5 h-3.5" aria-hidden="true" />
-                        {activeDoc.codeFile}
-                      </span>
-                      <span className="font-mono" style={{ color: 'var(--rl-on-device-fg)' }}>
-                        Reference Snippet
-                      </span>
-                    </div>
-                    <pre className="m-0 overflow-x-auto font-mono text-[11px] leading-relaxed" style={{ color: 'var(--rl-text-primary)' }}>
-                      <code>{activeDoc.code}</code>
-                    </pre>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-[11px]" style={{ color: 'var(--rl-text-muted)' }}>
-                      Citations:
-                    </span>
-                    {activeDoc.citations.map((c) => (
-                      <span
-                        key={c}
-                        style={{
-                          backgroundColor: 'var(--rl-primary-subtle)',
-                          color: 'var(--rl-primary-subtle-fg)',
-                        }}
-                        className="font-mono text-[11px] px-2 py-0.5 rounded-[6px]"
-                      >
-                        {c}
-                      </span>
-                    ))}
-                  </div>
+              <Card padding="lg" className="space-y-2.5">
+                <div className="font-mono text-[11px] font-semibold" style={{ color: 'var(--rl-cloud-fg)' }}>
+                  03 • ISOLATED BY ACCOUNT
                 </div>
-
-                <div
-                  style={{
-                    backgroundColor: 'var(--rl-surface-low)',
-                    border: '1px solid var(--rl-border-default)',
-                  }}
-                  className="rounded-[10px] p-3 flex items-center justify-between gap-3"
-                >
-                  <div>
-                    <div className="text-xs font-semibold">Interactive Study Workspace</div>
-                    <div className="text-[11px]" style={{ color: 'var(--rl-text-secondary)' }}>
-                      Explore full Socratic Tutor & Quiz modules
-                    </div>
-                  </div>
-                  <Button variant="primary" size="sm" onClick={() => navigate('/tutor')}>
-                    Open Tutor
-                  </Button>
-                </div>
-              </div>
-
-              {/* Right Pane: Socratic Dialogue Preview */}
-              <div
-                style={{
-                  backgroundColor: 'var(--rl-surface-low)',
-                  border: '1px solid var(--rl-border-default)',
-                }}
-                className="lg:col-span-4 rounded-[14px] p-4 flex flex-col justify-between gap-3"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="font-display text-sm font-semibold">Socratic Tutor</span>
-                    <ExecutionBadge mode="on-device" label="On-Device Edge" />
-                  </div>
-
-                  <div className="space-y-2.5 text-xs">
-                    <div
-                      style={{
-                        backgroundColor: 'var(--rl-surface)',
-                        border: '1px solid var(--rl-border-default)',
-                      }}
-                      className="rounded-[10px] p-3 space-y-1"
-                    >
-                      <div className="font-mono text-[10px] font-semibold" style={{ color: 'var(--rl-on-device-fg)' }}>
-                        Socratic Inquisitor
-                      </div>
-                      <p style={{ color: 'var(--rl-text-primary)' }}>
-                        Look at the active source excerpt. Which condition fails first if multiple instances exist without preemption?
-                      </p>
-                    </div>
-                    <div
-                      style={{
-                        backgroundColor: 'var(--rl-primary-subtle)',
-                        border: '1px solid var(--rl-primary-border)',
-                      }}
-                      className="rounded-[10px] p-3 ml-6"
-                    >
-                      <p style={{ color: 'var(--rl-text-primary)' }}>
-                        A cycle becomes necessary rather than sufficient unless topological reduction confirms zero unblocked sinks.
-                      </p>
-                    </div>
-                    <div
-                      style={{
-                        backgroundColor: 'var(--rl-surface)',
-                        border: '1px solid var(--rl-border-default)',
-                      }}
-                      className="rounded-[10px] p-3 space-y-1"
-                    >
-                      <div className="flex items-center justify-between font-mono text-[10px]">
-                        <span style={{ color: 'var(--rl-on-device-fg)' }}>Grounded Verification</span>
-                        <span style={{ color: 'var(--rl-on-device-fg)' }}>✓ Source Anchored</span>
-                      </div>
-                      <p style={{ color: 'var(--rl-text-secondary)' }}>
-                        Correct reasoning. Next step: verify how this maps to Banker’s safety sequence.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  className="w-full"
-                  onClick={() => navigate('/tutor')}
-                  iconRight={<ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />}
-                >
-                  Try Interactive Tutor Studio
-                </Button>
-              </div>
+                <h3 className="font-display text-base font-semibold">Strict Account & Guest Separation</h3>
+                <p className="text-xs leading-relaxed" style={{ color: 'var(--rl-text-secondary)' }}>
+                  Signed-in Firebase accounts are scoped by user ID, while Guest mode stays isolated in local browser storage. Cloud AI runs only with your explicit opt-in.
+                </p>
+              </Card>
             </div>
           </div>
         </section>
@@ -634,8 +341,8 @@ export function S01LandingPage() {
                 icon: <GraduationCap className="w-5 h-5" style={{ color: 'var(--rl-primary-subtle-fg)' }} aria-hidden="true" />,
                 title: 'University & Technical Study',
                 desc: 'Turn textbooks, lecture notes, and problem sets into citation-grounded Socratic notebooks.',
-                cta: 'Explore Subject Workspace',
-                to: '/subjects/cs-408',
+                cta: 'Open Study Library',
+                to: '/library',
               },
               {
                 icon: <Layers className="w-5 h-5" style={{ color: 'var(--rl-on-device-fg)' }} aria-hidden="true" />,

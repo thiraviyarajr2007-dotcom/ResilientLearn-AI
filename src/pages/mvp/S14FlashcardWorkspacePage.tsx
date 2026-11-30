@@ -14,6 +14,7 @@ import { MOTION_EASINGS } from '../../styles/motion';
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
+import { EmptyState } from '../../components/ui/EmptyState';
 import { ExecutionBadge } from '../../components/ui/ExecutionBadge';
 import { LaTeXBlock } from '../../components/ui/LaTeXBlock';
 import { useAppState } from '../../context/AppStateContext';
@@ -76,8 +77,9 @@ export function S14FlashcardWorkspacePage() {
             Active Recall & Flashcard Studio
           </h1>
           <p className="text-sm" style={{ color: 'var(--rl-text-secondary)' }}>
-            {card?.deckId ?? 'Active Recall Deck'} • Card {flashcardState.currentIndex + 1} of{' '}
-            {flashcards.length}
+            {flashcards.length === 0
+              ? '0 cards in deck'
+              : `${card?.deckId ?? 'Active Recall Deck'} • Card ${flashcardState.currentIndex + 1} of ${flashcards.length}`}
           </p>
         </div>
 
@@ -103,7 +105,13 @@ export function S14FlashcardWorkspacePage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Main Flashcard Stage (8 cols) */}
         <div className="lg:col-span-8 space-y-4">
-          {sessionComplete ? (
+          {flashcards.length === 0 ? (
+            <EmptyState
+              icon={<Layers className="w-5 h-5" aria-hidden="true" />}
+              title="No flashcards yet"
+              description="Synthesize active recall cards from your imported study materials or add a card manually using the panel on the right."
+            />
+          ) : sessionComplete ? (
             <Card padding="lg" className="space-y-4 text-center py-10">
               <CheckCircle2 className="w-8 h-8 mx-auto" style={{ color: 'var(--rl-on-device-fg)' }} aria-hidden="true" />
               <h2 className="font-display text-xl font-bold">Deck Review Complete</h2>

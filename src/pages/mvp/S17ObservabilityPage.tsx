@@ -17,17 +17,15 @@ import { ExecutionBadge } from '../../components/ui/ExecutionBadge';
 import { MetricCard } from '../../components/ui/MetricCard';
 import { PageHeader } from '../../components/ui/PageHeader';
 import { useAppState } from '../../context/AppStateContext';
-import { TELEMETRY_LEDGER } from '../../data/mockData';
 import { getConfiguredAiModel } from '../../services/firebaseClient';
 
 export function S17ObservabilityPage() {
   const { zeroEgressActive, executionEvents, pushToast } = useAppState();
   const [filter, setFilter] = useState<'all' | 'on-device' | 'cloud' | 'failed'>('all');
-  const [showSample, setShowSample] = useState(false);
   const configuredModel = getConfiguredAiModel().modelId;
 
   const combinedRows = useMemo(() => {
-    const liveRows = executionEvents.map((e) => ({
+    return executionEvents.map((e) => ({
       id: e.id,
       timestamp: new Date(e.timestamp).toLocaleTimeString(),
       operation: `Live ${e.task}`,
@@ -44,9 +42,7 @@ export function S17ObservabilityPage() {
       fallbackReason: e.fallbackReason,
       success: e.success,
     }));
-    if (!showSample) return liveRows;
-    return [...liveRows, ...TELEMETRY_LEDGER.map((r) => ({ ...r, success: true }))];
-  }, [executionEvents, showSample]);
+  }, [executionEvents]);
 
   const totalLive = executionEvents.length;
   const onDeviceLive = executionEvents.filter((e) => e.verifiedLocation === 'on-device').length;
@@ -89,13 +85,6 @@ export function S17ObservabilityPage() {
         }
         actions={
           <>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => setShowSample((s) => !s)}
-            >
-              {showSample ? 'Hide Sample Rows' : 'Show Sample Reference'}
-            </Button>
             <Button
               variant="secondary"
               size="sm"
@@ -260,7 +249,7 @@ export function S17ObservabilityPage() {
           <div className="flex flex-wrap gap-1.5">
             {(
               [
-                { id: 'all', label: `All (${TELEMETRY_LEDGER.length})` },
+                { id: 'all', label: `All (${combinedRows.length})` },
                 { id: 'on-device', label: 'On-Device AI' },
                 { id: 'cloud', label: 'Cloud AI' },
                 { id: 'failed', label: 'Failed (0)' },

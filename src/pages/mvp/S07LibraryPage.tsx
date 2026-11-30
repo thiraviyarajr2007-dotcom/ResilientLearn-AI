@@ -18,15 +18,14 @@ import { Card } from '../../components/ui/Card';
 import { EmptyState } from '../../components/ui/EmptyState';
 import { ExecutionBadge } from '../../components/ui/ExecutionBadge';
 import { useAppState } from '../../context/AppStateContext';
-import { SUBJECTS_DATA } from '../../data/mockData';
 
 export function S07LibraryPage() {
   const navigate = useNavigate();
-  const { sources, activeLibrarySourceId, setActiveLibrarySourceId, searchLibraryContent, pushToast } = useAppState();
+  const { subjects, sources, activeLibrarySourceId, setActiveLibrarySourceId, searchLibraryContent, pushToast } = useAppState();
   const [search, setSearch] = useState('');
   const [typeFilter, setTypeFilter] = useState<string>('ALL');
   const [viewMode, setViewMode] = useState<'table' | 'grid'>('table');
-  const [checkedIds, setCheckedIds] = useState<string[]>(['src-vaswani']);
+  const [checkedIds, setCheckedIds] = useState<string[]>([]);
 
   const bodySnippets = useMemo(() => searchLibraryContent(search), [search, searchLibraryContent]);
 
@@ -57,7 +56,7 @@ export function S07LibraryPage() {
         <div className="space-y-1.5">
           <div className="flex items-center gap-2 flex-wrap">
             <ExecutionBadge mode="on-device" label="OPFS Local Corpus" />
-            <Badge tone="neutral">{sources.length} Sample Sources</Badge>
+            <Badge tone="neutral">{sources.length} Sources</Badge>
           </div>
           <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">
             Document & Notes Library
@@ -85,8 +84,9 @@ export function S07LibraryPage() {
       </div>
 
       {/* Subject Folders */}
+      {subjects.length > 0 && (
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        {SUBJECTS_DATA.map((sub) => {
+        {subjects.map((sub) => {
           const subjectSources = sources.filter((s) => s.subjectId === sub.id);
           const isFiltered = search.trim().toUpperCase() === sub.code.toUpperCase();
           const accentBg =
@@ -135,6 +135,7 @@ export function S07LibraryPage() {
           );
         })}
       </div>
+      )}
 
       {/* Filter Toolbar */}
       <Card padding="sm" className="flex flex-col md:flex-row md:items-center justify-between gap-3">
@@ -355,9 +356,20 @@ export function S07LibraryPage() {
 
         {/* Source Intelligence Preview */}
         <aside className="xl:col-span-4">
+          {!activeSource ? (
+            <Card padding="md" className="space-y-3">
+              <h2 className="font-display text-sm font-semibold">Source Inspector</h2>
+              <p className="text-xs" style={{ color: 'var(--rl-text-secondary)' }}>
+                No source selected yet. Import a PDF, Markdown file, or note to inspect its chunks and SHA-256 integrity.
+              </p>
+              <Button variant="primary" size="sm" onClick={() => navigate('/import')}>
+                Import First Material
+              </Button>
+            </Card>
+          ) : (
           <Card padding="md" className="space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="font-display text-sm font-semibold">Source Intelligence Preview</h2>
+              <h2 className="font-display text-sm font-semibold">Source Inspector</h2>
               <Badge tone="on-device">
                 <ShieldCheck className="w-3 h-3" aria-hidden="true" />
                 SHA: {activeSource.sha256Short}
@@ -376,7 +388,7 @@ export function S07LibraryPage() {
 
             <div className="space-y-1.5">
               <div className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--rl-text-muted)' }}>
-                Sample Grounded Chunk
+                Grounded Chunk Excerpt
               </div>
               <blockquote
                 style={{
@@ -425,6 +437,7 @@ export function S07LibraryPage() {
               </Button>
             </div>
           </Card>
+          )}
         </aside>
       </div>
     </div>

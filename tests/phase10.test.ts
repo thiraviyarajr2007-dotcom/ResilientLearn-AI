@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { INITIAL_QUIZ_QUESTIONS } from '../src/data/mockData';
+import { INITIAL_QUIZ_QUESTIONS } from './fixtures/mockData';
 import { chunkPages } from '../src/services/ingestionEngine';
 import { generateQuizFromSources } from '../src/services/quizEngine';
 import { BM25RetrievalEngine, tokenize } from '../src/services/retrievalEngine';

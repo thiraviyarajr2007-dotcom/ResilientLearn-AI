@@ -1,16 +1,15 @@
 import { useNavigate } from 'react-router-dom';
 import {
-  AlertTriangle,
   ArrowRight,
+  BookOpen,
   BrainCircuit,
   CheckCircle2,
   Circle,
   ClipboardCheck,
   Clock,
   Cpu,
+  FileText,
   FileUp,
-  Flame,
-  GitBranch,
   History,
   Layers,
   Lock,
@@ -18,23 +17,59 @@ import {
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
+import { EmptyState } from '../../components/ui/EmptyState';
 import { ExecutionBadge } from '../../components/ui/ExecutionBadge';
 import { MetricCard } from '../../components/ui/MetricCard';
 import { PageHeader } from '../../components/ui/PageHeader';
 import { useAppState } from '../../context/AppStateContext';
-import { SUBJECTS_DATA } from '../../data/mockData';
+import { ROUTES } from '../../routes/registry';
 
 export function S05DashboardPage() {
   const navigate = useNavigate();
-  const { currentUser, sources, quizAttempts, flashcardState } = useAppState();
+  const {
+    currentUser,
+    subjects,
+    sources,
+    flashcards,
+    quizAttempts,
+    flashcardState,
+    learningGoal,
+    dailyStudyMinutes,
+    zeroEgressActive,
+    onboardingStatus,
+    completeOnboarding,
+  } = useAppState();
+
   const latestAccuracy = quizAttempts[0]?.scorePercent ?? null;
   const reviewedCount = Object.keys(flashcardState.ratings).length;
+
+  const setupSteps = [
+    {
+      label: 'Create a subject',
+      done: subjects.length > 0,
+      to: '/subjects/workspace',
+      cta: 'Create Subject',
+    },
+    {
+      label: 'Import your first study material or note',
+      done: sources.length > 0,
+      to: '/import',
+      cta: 'Import Material',
+    },
+    {
+      label: 'Complete a quiz or review a flashcard',
+      done: quizAttempts.length > 0 || reviewedCount > 0,
+      to: sources.length > 0 ? '/quiz/new' : '/flashcards',
+      cta: sources.length > 0 ? 'Generate Quiz' : 'Open Flashcards',
+    },
+  ];
+  const completedSteps = setupSteps.filter((s) => s.done).length;
 
   const quickActions = [
     {
       title: 'Import Materials',
       subtitle: 'PDF, Notes, or Markdown',
-      shortcut: '⌘I',
+      shortcut: `${sources.length} saved`,
       icon: <FileUp className="w-4 h-4" aria-hidden="true" />,
       to: '/import',
       tone: 'primary',
@@ -50,7 +85,7 @@ export function S05DashboardPage() {
     {
       title: 'Practice Quiz',
       subtitle: 'Generate from your sources',
-      shortcut: '⌘G',
+      shortcut: `${quizAttempts.length} taken`,
       icon: <ClipboardCheck className="w-4 h-4" aria-hidden="true" />,
       to: '/quiz/new',
       tone: 'cloud',
@@ -58,7 +93,7 @@ export function S05DashboardPage() {
     {
       title: 'Review Flashcards',
       subtitle: 'Spaced repetition practice',
-      shortcut: `${reviewedCount} done`,
+      shortcut: `${reviewedCount} rated`,
       icon: <Layers className="w-4 h-4" aria-hidden="true" />,
       to: '/flashcards',
       tone: 'primary',
@@ -68,28 +103,22 @@ export function S05DashboardPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title={`Welcome back${currentUser.isGuest ? '' : `, ${currentUser.displayName}`}`}
-        description="Your personal workspace for notes, grounded tutoring, quizzes, and spaced repetition."
+        title={`Welcome${currentUser.isGuest ? '' : `, ${currentUser.displayName}`}`}
+        description="Your private workspace for study materials, grounded tutoring, quizzes, and spaced repetition."
         badges={
           <ExecutionBadge
-            mode="on-device"
-            label={currentUser.isGuest ? 'Guest Workspace' : 'Personal Workspace'}
+            mode={zeroEgressActive ? 'airgap' : 'on-device'}
+            label={currentUser.isGuest ? 'Guest Local Workspace' : 'Personal Workspace'}
           />
         }
         meta={
           <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px]">
-            <Badge tone="on-device">
-              Materials: {sources.length}
-            </Badge>
-            <Badge tone="primary">
-              Quizzes Completed: {quizAttempts.length}
-            </Badge>
+            <Badge tone="on-device">Materials: {sources.length}</Badge>
+            <Badge tone="primary">Quizzes Completed: {quizAttempts.length}</Badge>
             <Badge tone="neutral">
               Latest Score: {latestAccuracy !== null ? `${latestAccuracy}%` : 'No quizzes yet'}
             </Badge>
-            <Badge tone="neutral">
-              Cards Reviewed: {reviewedCount}
-            </Badge>
+            <Badge tone="neutral">Cards Reviewed: {reviewedCount}</Badge>
           </div>
         }
         actions={
@@ -103,83 +132,110 @@ export function S05DashboardPage() {
             </Button>
             <Button
               variant="primary"
-              iconLeft={<BrainCircuit className="w-4 h-4" aria-hidden="true" />}
-              onClick={() => navigate('/tutor')}
+              iconLeft={<FileUp className="w-4 h-4" aria-hidden="true" />}
+              onClick={() => navigate('/import')}
             >
-              Ask AI Tutor
+              Import Material
             </Button>
           </>
         }
       />
 
-      {/* 4-Card Metric Row */}
+      {/* Skippable / Resumable First-Run Setup Guide */}
+      {onboardingStatus !== 'completed' && (
+        <Card accent="primary" padding="lg" className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div className="font-mono text-[10px] font-bold uppercase" style={{ color: 'var(--rl-primary-subtle-fg)' }}>
+                GETTING STARTED • {completedSteps} OF {setupSteps.length} COMPLETE
+              </div>
+              <h2 className="font-display text-base sm:text-lg font-bold mt-0.5">
+                Set up your personal learning workspace
+              </h2>
+              <p className="text-xs mt-0.5" style={{ color: 'var(--rl-text-secondary)' }}>
+                {currentUser.isGuest
+                  ? 'Guest mode stores data only in this browser, separate from signed-in Firebase accounts.'
+                  : 'Your workspace is empty until you add your own subjects and study materials.'}
+              </p>
+            </div>
+            <div className="flex items-center gap-2">
+              <Button variant="secondary" size="sm" onClick={() => navigate('/onboarding')}>
+                Resume Setup
+              </Button>
+              <Button variant="ghost" size="sm" onClick={() => completeOnboarding()}>
+                Dismiss
+              </Button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            {setupSteps.map((step) => (
+              <div
+                key={step.label}
+                style={{
+                  backgroundColor: 'var(--rl-surface-low)',
+                  border: '1px solid var(--rl-border-default)',
+                }}
+                className="p-3 rounded-[10px] flex items-center justify-between gap-2"
+              >
+                <div className="flex items-center gap-2 min-w-0">
+                  {step.done ? (
+                    <CheckCircle2 className="w-4 h-4 shrink-0" style={{ color: 'var(--rl-on-device-fg)' }} aria-hidden="true" />
+                  ) : (
+                    <Circle className="w-4 h-4 shrink-0" style={{ color: 'var(--rl-text-muted)' }} aria-hidden="true" />
+                  )}
+                  <span className="text-xs font-medium truncate">{step.label}</span>
+                </div>
+                {!step.done && (
+                  <button
+                    type="button"
+                    onClick={() => navigate(step.to)}
+                    className="text-[11px] font-semibold shrink-0 hover:underline cursor-pointer"
+                    style={{ color: 'var(--rl-primary-subtle-fg)' }}
+                  >
+                    {step.cta} →
+                  </button>
+                )}
+              </div>
+            ))}
+          </div>
+        </Card>
+      )}
+
+      {/* 4 Real Derived Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <MetricCard
-          label="Daily Objective (Sample)"
-          value="45m"
-          subValue="/ 60m"
-          footnote="15m remaining • 4.8 concepts/hr"
+          label="Study Materials"
+          value={String(sources.length)}
+          deltaTone={sources.length > 0 ? 'on-device' : 'primary'}
+          footnote={sources.length > 0 ? 'Indexed locally for search & grounding' : 'Import a PDF, Markdown, or note'}
+          icon={<FileText className="w-4 h-4" aria-hidden="true" />}
+        />
+
+        <MetricCard
+          label="Subjects"
+          value={String(subjects.length)}
           deltaTone="primary"
-          icon={<Clock className="w-4 h-4" aria-hidden="true" />}
-          visual={
-            <div className="relative w-12 h-12">
-              <svg className="w-full h-full -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
-                <circle cx="18" cy="18" r="15" fill="none" stroke="var(--rl-surface-container)" strokeWidth="3.5" />
-                <circle
-                  cx="18"
-                  cy="18"
-                  r="15"
-                  fill="none"
-                  stroke="var(--rl-primary)"
-                  strokeWidth="3.5"
-                  strokeDasharray="75, 100"
-                  strokeLinecap="round"
-                />
-              </svg>
-              <span className="absolute inset-0 flex items-center justify-center font-mono text-[10px] font-bold">
-                75%
-              </span>
-            </div>
-          }
+          footnote={subjects.length > 0 ? 'Active study domains' : 'No subjects created yet'}
+          icon={<BookOpen className="w-4 h-4" aria-hidden="true" />}
         />
 
         <MetricCard
-          label="Active Retention (Sample)"
-          value="94.2%"
-          delta="+2.4%"
-          deltaTone="on-device"
-          footnote="FSRS-4.5 retrievability index"
-          icon={<BrainCircuit className="w-4 h-4" aria-hidden="true" />}
-          visual={
-            <svg className="w-16 h-8" viewBox="0 0 80 30" fill="none" aria-hidden="true">
-              <path
-                d="M2 24 L16 19 L30 22 L44 13 L58 15 L76 4"
-                stroke="var(--rl-on-device-brand)"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <circle cx="76" cy="4" r="3" fill="var(--rl-on-device-brand)" />
-            </svg>
-          }
+          label="Flashcards"
+          value={String(flashcards.length)}
+          delta={reviewedCount > 0 ? `${reviewedCount} reviewed` : undefined}
+          deltaTone={flashcards.length > 0 ? 'on-device' : 'primary'}
+          footnote={flashcards.length > 0 ? 'Scheduled with FSRS-4.5' : 'Synthesize from sources or add manually'}
+          icon={<Layers className="w-4 h-4" aria-hidden="true" />}
         />
 
         <MetricCard
-          label="On-Device AI Share (Sample)"
-          value="98%"
-          delta="0 B Egress"
-          deltaTone="on-device"
-          footnote="Zero-Egress fence policy active"
-          icon={<Lock className="w-4 h-4" aria-hidden="true" />}
-        />
-
-        <MetricCard
-          label="Knowledge Invariants"
-          value="142"
-          subValue="Nodes"
-          deltaTone="cloud"
-          footnote="Across 3 illustrative subjects"
-          icon={<GitBranch className="w-4 h-4" aria-hidden="true" />}
+          label="Latest Quiz Score"
+          value={latestAccuracy !== null ? `${latestAccuracy}%` : '—'}
+          delta={quizAttempts.length > 0 ? `${quizAttempts.length} completed` : undefined}
+          deltaTone={latestAccuracy !== null && latestAccuracy >= 75 ? 'on-device' : 'primary'}
+          footnote={quizAttempts.length > 0 ? 'From your real quiz attempts' : 'No quizzes completed yet'}
+          icon={<ClipboardCheck className="w-4 h-4" aria-hidden="true" />}
         />
       </div>
 
@@ -242,313 +298,147 @@ export function S05DashboardPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left 8 Cols */}
         <div className="lg:col-span-8 space-y-6 min-w-0">
-          {/* Active Study Module */}
-          <Card accent="primary" padding="lg" className="space-y-4 w-full">
-            <div className="flex items-center justify-between flex-wrap gap-2">
-              <div className="flex items-center gap-2">
-                <Badge tone="primary">Active Session</Badge>
-                <span className="text-xs" style={{ color: 'var(--rl-text-secondary)' }}>
-                  CS-452 • Distributed Database Systems
-                </span>
-              </div>
-              <span className="font-mono text-xs flex items-center gap-1" style={{ color: 'var(--rl-on-device-fg)' }}>
-                <Clock className="w-3.5 h-3.5" aria-hidden="true" />
-                18 mins remaining
-              </span>
-            </div>
-
-            <div>
-              <h2 className="font-display text-lg sm:text-xl font-bold">
-                Two-Phase Locking & Paxos Consensus Invariants
-              </h2>
-              <p className="text-xs sm:text-sm mt-1" style={{ color: 'var(--rl-text-secondary)' }}>
-                Multi-decree consensus proofs, safe state machine replication under partitions, and strict serializability boundaries.
-              </p>
-            </div>
-
-            <div className="space-y-1.5">
-              <div className="flex justify-between text-xs">
-                <span style={{ color: 'var(--rl-text-secondary)' }}>Curriculum Completion</span>
-                <span className="font-mono font-semibold" style={{ color: 'var(--rl-on-device-fg)' }}>
-                  68% (17/25 Blocks)
-                </span>
-              </div>
-              <div className="w-full h-2 rounded-full overflow-hidden" style={{ backgroundColor: 'var(--rl-surface-container)' }}>
-                <div className="h-full rounded-full" style={{ width: '68%', backgroundColor: 'var(--rl-primary)' }} />
-              </div>
-            </div>
-
-            <div className="flex flex-wrap gap-2.5">
-              <Button variant="primary" onClick={() => navigate('/tutor')}>
-                Resume Socratic Dialogue
-              </Button>
-              <Button variant="secondary" onClick={() => navigate('/summarize/src-vaswani')}>
-                Review Grounded Notes
-              </Button>
-            </div>
-          </Card>
-
-          {/* Enrolled Knowledge Domains */}
+          {/* Your Subjects */}
           <section className="space-y-3">
             <div className="flex items-center justify-between">
-              <h2 className="font-display text-base font-semibold">Enrolled Knowledge Domains</h2>
+              <h2 className="font-display text-base font-semibold">Your Subjects</h2>
               <button
                 type="button"
-                onClick={() => navigate('/subjects/cs-408')}
+                onClick={() => navigate('/subjects/workspace')}
                 className="text-xs font-semibold hover:underline cursor-pointer"
                 style={{ color: 'var(--rl-primary-subtle-fg)' }}
               >
-                Open Subject Workspace →
+                Manage Subjects →
               </button>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {SUBJECTS_DATA.map((sub) => (
-                <Card key={sub.id} interactive className="flex flex-col justify-between gap-4">
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between gap-2">
-                      <Badge tone={sub.accentVariant === 'on-device' ? 'on-device' : sub.accentVariant === 'cloud' ? 'cloud' : 'primary'}>
-                        {sub.statusLabel}
-                      </Badge>
-                      <span className="font-mono text-xs font-semibold">{sub.masteryPercent}%</span>
-                    </div>
-                    <h3 className="font-display text-sm font-semibold leading-snug">{sub.title}</h3>
-                    <p className="text-[11px]" style={{ color: 'var(--rl-text-secondary)' }}>
-                      {sub.sourcesCount} sources • {sub.conceptsMastered} concepts
-                    </p>
-                  </div>
-
-                  <div className="space-y-2">
-                    <div className="w-full h-1.5 rounded-full overflow-hidden" style={{ backgroundColor: 'var(--rl-surface-container)' }}>
-                      <div
-                        className="h-full rounded-full"
-                        style={{
-                          width: `${sub.masteryPercent}%`,
-                          backgroundColor:
-                            sub.accentVariant === 'on-device'
-                              ? 'var(--rl-on-device-brand)'
-                              : sub.accentVariant === 'cloud'
-                                ? 'var(--rl-cloud-brand)'
-                                : 'var(--rl-primary)',
-                        }}
-                      />
+            {subjects.length === 0 ? (
+              <EmptyState
+                title="No subjects yet"
+                description="Create your first subject to organize notes, modules, and study progress."
+                icon={<BookOpen className="w-5 h-5" aria-hidden="true" />}
+                action={
+                  <Button variant="primary" onClick={() => navigate('/subjects/workspace')}>
+                    Create First Subject
+                  </Button>
+                }
+              />
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {subjects.map((sub) => (
+                  <Card key={sub.id} interactive className="flex flex-col justify-between gap-3">
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <Badge tone="primary">{sub.code}</Badge>
+                        <span className="font-mono text-xs font-semibold">{sub.masteryPercent}%</span>
+                      </div>
+                      <h3 className="font-display text-sm font-semibold leading-snug">{sub.title}</h3>
+                      <p className="text-[11px]" style={{ color: 'var(--rl-text-secondary)' }}>
+                        {sub.description}
+                      </p>
                     </div>
                     <div className="flex items-center justify-between text-[11px]">
-                      <span className="truncate" style={{ color: 'var(--rl-text-muted)' }}>
-                        Next: {sub.nextTopic}
+                      <span style={{ color: 'var(--rl-text-muted)' }}>
+                        {sub.sourcesCount} source(s)
                       </span>
                       <button
                         type="button"
                         aria-label={`Open ${sub.title}`}
-                        onClick={() => navigate('/subjects/cs-408')}
-                        className="p-1 rounded hover:bg-[var(--rl-surface-low)] cursor-pointer"
+                        onClick={() => navigate(ROUTES.subject(sub.id))}
+                        className="inline-flex items-center gap-1 font-semibold hover:underline cursor-pointer"
                         style={{ color: 'var(--rl-primary-subtle-fg)' }}
                       >
-                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                        Open <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                       </button>
                     </div>
-                  </div>
-                </Card>
-              ))}
-            </div>
+                  </Card>
+                ))}
+              </div>
+            )}
           </section>
 
-          {/* Today's Smart Revision Queue */}
-          <Card padding="lg" className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h2 className="font-display text-base font-semibold">Today’s Smart Revision Queue</h2>
-                <p className="text-xs mt-0.5" style={{ color: 'var(--rl-text-secondary)' }}>
-                  Prioritized by FSRS-4.5 predicted forgetting curves.
-                </p>
-              </div>
-              <Badge tone="warning">4 items due</Badge>
+          {/* Your Study Materials */}
+          <section className="space-y-3">
+            <div className="flex items-center justify-between">
+              <h2 className="font-display text-base font-semibold">Recent Study Materials</h2>
+              <button
+                type="button"
+                onClick={() => navigate('/library')}
+                className="text-xs font-semibold hover:underline cursor-pointer"
+                style={{ color: 'var(--rl-primary-subtle-fg)' }}
+              >
+                Open Library →
+              </button>
             </div>
-
-            <div className="space-y-2.5">
-              {[
-                {
-                  title: 'Softmax Temperature Scaling & Entropy Collapse',
-                  meta: 'CS-408 • Stability: 1.2d • Difficulty: 0.78',
-                  urgency: 'Urgent <4h',
-                  tone: 'error' as const,
-                  to: '/flashcards',
-                },
-                {
-                  title: 'Raft Leader Election Split-Brain Mitigation',
-                  meta: 'CS-452 • Stability: 3.4d • Difficulty: 0.62',
-                  urgency: 'Due Today',
-                  tone: 'cloud' as const,
-                  to: '/flashcards',
-                },
-                {
-                  title: 'Two-Phase Locking vs Serializable Snapshot Isolation',
-                  meta: 'CS-452 • Stability: 4.1d • Difficulty: 0.54',
-                  urgency: 'Due Today',
-                  tone: 'cloud' as const,
-                  to: '/tutor',
-                },
-                {
-                  title: 'Amortized Splay Tree Rotation Bounds',
-                  meta: 'CS-301 • Stability: 9.8d • Difficulty: 0.38',
-                  urgency: 'Optimal Gap',
-                  tone: 'on-device' as const,
-                  to: '/flashcards',
-                },
-              ].map((item) => (
-                <div
-                  key={item.title}
-                  style={{ backgroundColor: 'var(--rl-surface-low)', border: '1px solid var(--rl-border-default)' }}
-                  className="p-3 rounded-[10px] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-                >
-                  <div className="min-w-0 space-y-0.5">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-xs font-semibold">{item.title}</span>
-                      <Badge tone={item.tone}>{item.urgency}</Badge>
-                    </div>
-                    <div className="font-mono text-[11px]" style={{ color: 'var(--rl-text-muted)' }}>
-                      {item.meta}
-                    </div>
-                  </div>
-                  <Button variant="secondary" size="sm" onClick={() => navigate(item.to)}>
-                    Recall →
+            {sources.length === 0 ? (
+              <EmptyState
+                title="Your library is empty"
+                description="Import a PDF, Markdown file, or paste lecture notes to unlock grounded summaries, flashcards, and quizzes."
+                icon={<FileUp className="w-5 h-5" aria-hidden="true" />}
+                action={
+                  <Button variant="primary" onClick={() => navigate('/import')}>
+                    Import Study Material
                   </Button>
-                </div>
-              ))}
-            </div>
-          </Card>
+                }
+              />
+            ) : (
+              <div className="space-y-2.5">
+                {sources.slice(0, 5).map((src) => (
+                  <Card key={src.id} padding="sm" className="flex items-center justify-between gap-3">
+                    <div className="min-w-0">
+                      <div className="text-xs font-semibold truncate">{src.title}</div>
+                      <div className="font-mono text-[11px]" style={{ color: 'var(--rl-text-muted)' }}>
+                        {src.fileType} • {src.sizeLabel} • {src.chunksCount} chunks
+                      </div>
+                    </div>
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      onClick={() => navigate(ROUTES.summarize(src.id))}
+                    >
+                      Smart Notes
+                    </Button>
+                  </Card>
+                ))}
+              </div>
+            )}
+          </section>
         </div>
 
         {/* Right 4 Cols */}
         <div className="lg:col-span-4 space-y-5 min-w-0">
-          {/* Knowledge DNA Snapshot */}
-          <Card padding="md" className="space-y-3.5">
-            <div className="flex items-center justify-between">
-              <h2 className="font-display text-sm font-semibold">Knowledge DNA Snapshot</h2>
-              <button
-                type="button"
-                onClick={() => navigate('/knowledge-dna')}
-                className="font-mono text-[11px] hover:underline cursor-pointer"
-                style={{ color: 'var(--rl-primary-subtle-fg)' }}
-              >
-                Full Graph →
-              </button>
-            </div>
-            <div
-              style={{ backgroundColor: 'var(--rl-surface-low)', border: '1px solid var(--rl-border-default)' }}
-              className="rounded-[12px] p-3"
-            >
-              <svg className="w-full h-36" viewBox="0 0 300 140" aria-label="Sample knowledge topology preview">
-                <line x1="50" y1="35" x2="115" y2="75" stroke="var(--rl-border-strong)" strokeWidth="1.5" strokeDasharray="3,3" />
-                <line x1="115" y1="75" x2="185" y2="45" stroke="var(--rl-border-strong)" strokeWidth="1.5" />
-                <line x1="115" y1="75" x2="170" y2="112" stroke="var(--rl-border-strong)" strokeWidth="1.5" />
-                <line x1="185" y1="45" x2="250" y2="82" stroke="var(--rl-border-strong)" strokeWidth="1.5" />
-                <circle cx="50" cy="35" r="13" fill="var(--rl-on-device-brand)" />
-                <text x="50" y="39" textAnchor="middle" fill="#FFF" fontSize="10" fontFamily="JetBrains Mono">M</text>
-                <circle cx="115" cy="75" r="14" fill="var(--rl-primary)" />
-                <text x="115" y="79" textAnchor="middle" fill="#FFF" fontSize="10" fontFamily="JetBrains Mono">D</text>
-                <circle cx="185" cy="45" r="15" fill="var(--rl-error-brand)" />
-                <text x="185" y="49" textAnchor="middle" fill="#FFF" fontSize="11" fontFamily="JetBrains Mono">!</text>
-                <circle cx="170" cy="112" r="12" fill="var(--rl-cloud-brand)" />
-                <text x="170" y="116" textAnchor="middle" fill="#FFF" fontSize="9" fontFamily="JetBrains Mono">L</text>
-                <circle cx="250" cy="82" r="13" fill="var(--rl-on-device-brand)" />
-                <text x="250" y="86" textAnchor="middle" fill="#FFF" fontSize="10" fontFamily="JetBrains Mono">M</text>
-              </svg>
-            </div>
-
-            <div
-              style={{
-                backgroundColor: 'var(--rl-error-bg)',
-                borderLeft: '3px solid var(--rl-error-brand)',
-              }}
-              className="p-3 rounded-r-[10px] space-y-2"
-            >
-              <div className="flex items-start gap-2">
-                <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" style={{ color: 'var(--rl-error-fg)' }} aria-hidden="true" />
-                <div>
-                  <div className="text-xs font-semibold">Softmax Temperature Scaling</div>
-                  <p className="text-[11px] mt-0.5" style={{ color: 'var(--rl-text-secondary)' }}>
-                    Misconception flagged in sample Quiz #04: inverting high vs low τ distributions.
-                  </p>
-                </div>
-              </div>
-              <Button variant="danger" size="sm" className="w-full" onClick={() => navigate('/tutor')}>
-                Launch Remediation Drill
-              </Button>
-            </div>
-          </Card>
-
-          {/* Daily Micro-Goals */}
           <Card padding="md" className="space-y-3">
             <div className="flex items-center justify-between">
-              <h2 className="font-display text-sm font-semibold">Daily Micro-Goals</h2>
-              <span className="font-mono text-xs font-semibold" style={{ color: 'var(--rl-on-device-fg)' }}>
-                2 / 3 Done
-              </span>
-            </div>
-            <div className="space-y-2 text-xs">
-              {[
-                { label: 'Synthesize Lecture 14 Notes', time: '20m', done: true },
-                { label: '15 Flashcards on Attention', time: '15m', done: true },
-                { label: 'Solve 1 Algorithmic Proof', time: '15m', done: false },
-              ].map((g) => (
-                <div
-                  key={g.label}
-                  style={{ backgroundColor: 'var(--rl-surface-low)' }}
-                  className="p-2.5 rounded-[8px] flex items-center justify-between gap-2"
-                >
-                  <span className="flex items-center gap-2 min-w-0">
-                    {g.done ? (
-                      <CheckCircle2 className="w-4 h-4 shrink-0" style={{ color: 'var(--rl-on-device-fg)' }} aria-hidden="true" />
-                    ) : (
-                      <Circle className="w-4 h-4 shrink-0" style={{ color: 'var(--rl-text-muted)' }} aria-hidden="true" />
-                    )}
-                    <span className={g.done ? 'line-through opacity-75 truncate' : 'truncate'}>{g.label}</span>
-                  </span>
-                  <span className="font-mono text-[11px]" style={{ color: 'var(--rl-text-muted)' }}>
-                    {g.time}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </Card>
-
-          {/* Weekly Cadence */}
-          <Card padding="md" className="space-y-3">
-            <div className="flex items-center justify-between">
-              <h2 className="font-display text-sm font-semibold">Weekly Cadence</h2>
-              <Badge tone="on-device">
-                <Flame className="w-3 h-3" aria-hidden="true" />
-                18d Sample
+              <h2 className="font-display text-sm font-semibold">Your Learning Goal</h2>
+              <Badge tone="neutral">
+                <Clock className="w-3 h-3" aria-hidden="true" />
+                {dailyStudyMinutes}m / day
               </Badge>
             </div>
-            <div className="h-24 flex items-end justify-between gap-2 pt-2">
-              {[
-                { day: 'M', pct: 55 },
-                { day: 'T', pct: 75 },
-                { day: 'W', pct: 90 },
-                { day: 'T', pct: 45 },
-                { day: 'F', pct: 80 },
-                { day: 'S', pct: 65 },
-                { day: 'S', pct: 70 },
-              ].map((bar, idx) => (
-                <div key={idx} className="flex-1 flex flex-col items-center gap-1 h-full justify-end">
-                  <div
-                    className="w-full rounded-t-[4px] transition-all"
-                    style={{
-                      height: `${bar.pct}%`,
-                      backgroundColor: idx === 6 ? 'var(--rl-primary)' : 'var(--rl-on-device-brand)',
-                    }}
-                  />
-                  <span className="font-mono text-[10px]" style={{ color: 'var(--rl-text-muted)' }}>
-                    {bar.day}
-                  </span>
-                </div>
-              ))}
+            <p className="text-xs" style={{ color: 'var(--rl-text-secondary)' }}>
+              {learningGoal || 'No learning goal set yet. Set one in Setup or Settings.'}
+            </p>
+            <Button variant="secondary" size="sm" className="w-full" onClick={() => navigate('/onboarding')}>
+              Edit Goal & Setup
+            </Button>
+          </Card>
+
+          <Card padding="md" className="space-y-3">
+            <div className="flex items-center justify-between">
+              <h2 className="font-display text-sm font-semibold">Privacy & Device Status</h2>
+              <Badge tone={zeroEgressActive ? 'on-device' : 'cloud'}>
+                <Lock className="w-3 h-3" aria-hidden="true" />
+                {zeroEgressActive ? 'Local-Only' : 'Hybrid Opt-In'}
+              </Badge>
             </div>
+            <p className="text-xs" style={{ color: 'var(--rl-text-secondary)' }}>
+              {currentUser.isGuest
+                ? 'Guest data stays isolated in this browser. Sign in to keep a separate per-account workspace.'
+                : 'Workspace data is scoped to your signed-in Firebase account.'}
+            </p>
             <div className="flex items-center justify-between pt-2 text-[11px]" style={{ borderTop: '1px solid var(--rl-divider)', color: 'var(--rl-text-muted)' }}>
               <span className="inline-flex items-center gap-1.5">
                 <Cpu className="w-3.5 h-3.5" style={{ color: 'var(--rl-on-device-fg)' }} aria-hidden="true" />
-                On-Device Readiness
+                Hardware Readiness
               </span>
               <button
                 type="button"

@@ -19,8 +19,7 @@ import { ErrorState } from '../../components/ui/ErrorState';
 import { LaTeXBlock } from '../../components/ui/LaTeXBlock';
 import { SourceCitationChip } from '../../components/ui/SourceCitationChip';
 import { useAppState } from '../../context/AppStateContext';
-import { INITIAL_QUIZ_QUESTIONS } from '../../data/mockData';
-import { ROUTES, VALID_QUIZ_IDS } from '../../routes/registry';
+import { ROUTES } from '../../routes/registry';
 import { computeRemainingSeconds } from '../../services/quizEngine';
 import { isEditableTarget } from '../../utils/dsa';
 
@@ -56,12 +55,12 @@ export function S12QuizPlayerPage() {
   }, [deadlineMs, quizState.submitted]);
 
   const activeQuiz = id ? generatedQuizzes[id] : undefined;
-  const questions = activeQuiz?.questions ?? INITIAL_QUIZ_QUESTIONS;
-  const isValidQuiz = Boolean(id && (activeQuiz || VALID_QUIZ_IDS.has(id)));
+  const questions = activeQuiz?.questions ?? [];
+  const isValidQuiz = Boolean(id && activeQuiz && questions.length > 0);
   const question = questions[quizState.currentIndex] ?? questions[0];
-  const selectedOption = quizState.answers[question.id];
-  const isFlagged = quizState.flaggedIds.includes(question.id);
-  const confidence = quizState.confidenceByQuestion[question.id];
+  const selectedOption = question ? quizState.answers[question.id] : undefined;
+  const isFlagged = question ? quizState.flaggedIds.includes(question.id) : false;
+  const confidence = question ? quizState.confidenceByQuestion[question.id] : undefined;
 
   // Keyboard shortcuts: 1-4 select option, Alt+F flag, ArrowLeft/Right navigate
   useEffect(() => {

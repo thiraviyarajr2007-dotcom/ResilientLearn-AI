@@ -1,12 +1,4 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import {
-  INITIAL_FLASHCARDS,
-  INITIAL_NOTIFICATIONS,
-  INITIAL_QUIZ_QUESTIONS,
-  INITIAL_SOURCES,
-  INITIAL_TUTOR_MESSAGES,
-  SUBJECTS_DATA,
-} from '../data/mockData';
 import type {
   ConnectivityStatus,
   ExecutionMode,
@@ -98,6 +90,12 @@ interface AppStateContextValue {
   setCloudConsentGranted: (v: boolean) => void;
   currentUser: UserProfile;
   signOutAndReset: () => Promise<void>;
+  onboardingStatus: 'pending' | 'skipped' | 'completed';
+  learningGoal: string;
+  dailyStudyMinutes: number;
+  completeOnboarding: (options?: { learningGoal?: string; dailyStudyMinutes?: number }) => void;
+  skipOnboarding: () => void;
+  resumeOnboarding: () => void;
   runGroundedInference: (
     task: InferenceRequest['task'],
     prompt: string,
@@ -197,9 +195,12 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   const [reducedMotion, setReducedMotion] = useState(initial.reducedMotion ?? false);
   const [highContrast, setHighContrast] = useState(initial.highContrast ?? false);
   const [mathEngine, setMathEngine] = useState<MathEngine>(initial.mathEngine ?? 'katex');
-  const [activeSubjectId, setActiveSubjectId] = useState<string>(
-    initial.activeSubjectId ?? SUBJECTS_DATA[0].id
+  const [onboardingStatus, setOnboardingStatus] = useState<'pending' | 'skipped' | 'completed'>(
+    initial.onboardingStatus ?? 'pending'
   );
+  const [learningGoal, setLearningGoal] = useState<string>(initial.learningGoal ?? '');
+  const [dailyStudyMinutes, setDailyStudyMinutes] = useState<number>(initial.dailyStudyMinutes ?? 30);
+  const [activeSubjectId, setActiveSubjectId] = useState<string>(initial.activeSubjectId ?? '');
   const [currentUser, setCurrentUser] = useState<UserProfile>({
     uid: 'guest-local',
     email: null,
@@ -241,15 +242,6 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
 
   const retrievalEngine = useMemo(() => {
     const engine = new BM25RetrievalEngine();
-    for (const src of INITIAL_SOURCES) {
-      const chunks = chunkText(src.excerpt, {
-        sourceId: src.id,
-        sourceTitle: src.title,
-        pageCount: 1,
-      });
-      indexedChunksRef.current.set(src.id, chunks);
-      engine.addChunks(chunks);
-    }
     const persistedChunks = initial.userChunksBySource ?? {};
     for (const [sid, list] of Object.entries(persistedChunks)) {
       if (Array.isArray(list) && list.length > 0) {
@@ -265,9 +257,9 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     let active = true;
-    void syncQueue.hydrateFromStorage().then((restoredCount) => {
-      if (active && restoredCount > 0) {
-        setPendingSyncCount(syncQueue.pendingCount);
+    void syncQueue.hydrateFromStorage().then(() => {
+      if (active) {
+        setPendingSyncCount(syncQueue.getPendingCountForUser(hydratedUidRef.current));
       }
     });
     return () => {
@@ -283,13 +275,22 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         activeAbortRef.current = null;
         aiService.invalidateUserCache(hydratedUidRef.current);
 
-        // Hydrate account-scoped preferences & consent strictly from nextUid's storage
+        // Hydrate account-scoped preferences & workspace strictly from nextUid's storage
         const nextPersisted = loadPersistedState(nextUid);
         const nextZeroEgress = nextPersisted.zeroEgressActive ?? true;
         const nextMode = nextPersisted.executionMode ?? 'auto';
         const nextConsent = nextZeroEgress ? false : (nextPersisted.cloudConsentGranted ?? false);
 
         hydratedUidRef.current = nextUid;
+        retrievalEngine.clear();
+        indexedChunksRef.current.clear();
+
+        setOnboardingStatus(nextPersisted.onboardingStatus ?? 'pending');
+        setLearningGoal(nextPersisted.learningGoal ?? '');
+        setDailyStudyMinutes(nextPersisted.dailyStudyMinutes ?? 30);
+        setActiveSubjectId(nextPersisted.activeSubjectId ?? '');
+        setSelectedSourceIds(nextPersisted.selectedSourceIds ?? []);
+        setActiveLibrarySourceId(nextPersisted.activeLibrarySourceId ?? '');
         setZeroEgressActive(nextZeroEgress);
         setExecutionMode(nextMode);
         setCloudConsentGranted(nextConsent);
@@ -300,16 +301,39 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         setSourceSummaries(nextPersisted.sourceSummaries ?? {});
         setQuizAttempts(nextPersisted.quizAttempts ?? []);
         setFlashcardSchedule(nextPersisted.flashcardSchedule ?? {});
-        setTutorMessages(
-          nextPersisted.tutorMessages && nextPersisted.tutorMessages.length > 0
-            ? nextPersisted.tutorMessages
-            : INITIAL_TUTOR_MESSAGES
-        );
-        setFlashcards(
-          nextPersisted.flashcards && nextPersisted.flashcards.length > 0
-            ? nextPersisted.flashcards
-            : INITIAL_FLASHCARDS
-        );
+        setTutorMessages(nextPersisted.tutorMessages ?? []);
+        setFlashcards(nextPersisted.flashcards ?? []);
+        setExecutionEvents([]);
+        setNotifications([]);
+        setPendingSyncCount(syncQueue.getPendingCountForUser(nextUid));
+
+        const nextRawQuizzes = nextPersisted.generatedQuizzes ?? {};
+        const nextQuizzes: Record<string, GeneratedQuizSession> = {};
+        for (const [k, v] of Object.entries(nextRawQuizzes)) {
+          nextQuizzes[k] = { ...v, createdAt: Date.now() };
+        }
+        setGeneratedQuizzes(nextQuizzes);
+
+        const now = Date.now();
+        setQuizState({
+          activeQuizId: nextPersisted.activeQuizId ?? '',
+          startedAt: nextPersisted.quizStartedAt ?? now,
+          deadlineAt: nextPersisted.quizDeadlineAt ?? now + 900 * 1000,
+          currentIndex: nextPersisted.quizCurrentIndex ?? 0,
+          answers: nextPersisted.quizAnswers ?? {},
+          flaggedIds: nextPersisted.quizFlaggedIds ?? [],
+          confidenceByQuestion: {},
+          scratchpadNotes: {},
+          remainingSeconds: 900,
+          submitted: nextPersisted.quizSubmitted ?? false,
+        });
+        setFlashcardState({
+          currentIndex: nextPersisted.flashcardCurrentIndex ?? 0,
+          isFlipped: false,
+          ratings: nextPersisted.flashcardRatings ?? {},
+          shuffled: false,
+        });
+
         for (const [sid, list] of Object.entries(nextPersisted.userChunksBySource ?? {})) {
           if (Array.isArray(list) && list.length > 0) {
             indexedChunksRef.current.set(sid, list);
@@ -337,7 +361,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         });
       }
     });
-  }, [aiService, retrievalEngine]);
+  }, [aiService, retrievalEngine, syncQueue]);
 
   const signOutAndReset = useCallback(async () => {
     activeAbortRef.current?.abort();
@@ -345,19 +369,17 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     aiService.invalidateUserCache(currentUser.uid);
     await signOutAccount();
     setCloudConsentGranted(false);
-    setTutorMessages(INITIAL_TUTOR_MESSAGES);
+    setTutorMessages([]);
     setQuizAttempts([]);
     setExecutionEvents([]);
+    setNotifications([]);
   }, [aiService, currentUser.uid]);
 
   const [userSubjects, setUserSubjects] = useState<SubjectRecord[]>(initial.userSubjects ?? []);
   const [modulesBySubject, setModulesBySubject] = useState<Record<string, PersistedSubjectModule[]>>(
     initial.modulesBySubject ?? {}
   );
-  const subjects = useMemo(() => {
-    const userIds = new Set(userSubjects.map((s) => s.id));
-    return [...userSubjects, ...SUBJECTS_DATA.filter((s) => !userIds.has(s.id))];
-  }, [userSubjects]);
+  const subjects = userSubjects;
   const [userSources, setUserSources] = useState<LibrarySource[]>(initial.userSources ?? []);
   const [userChunksBySource, setUserChunksBySource] = useState<Record<string, SourceChunk[]>>(
     initial.userChunksBySource ?? {}
@@ -365,27 +387,16 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   const [sourceSummaries, setSourceSummaries] = useState<Record<string, PersistedSourceSummary>>(
     initial.sourceSummaries ?? {}
   );
-  const [flashcards, setFlashcards] = useState<FlashcardItem[]>(
-    initial.flashcards && initial.flashcards.length > 0 ? initial.flashcards : INITIAL_FLASHCARDS
-  );
+  const [flashcards, setFlashcards] = useState<FlashcardItem[]>(initial.flashcards ?? []);
   const [flashcardSchedule, setFlashcardSchedule] = useState<Record<string, PersistedCardSchedule>>(
     initial.flashcardSchedule ?? {}
   );
-  const sources = useMemo(() => {
-    const userIds = new Set(userSources.map((s) => s.id));
-    return [...userSources, ...INITIAL_SOURCES.filter((s) => !userIds.has(s.id))];
-  }, [userSources]);
-  const [selectedSourceIds, setSelectedSourceIds] = useState<string[]>(
-    initial.selectedSourceIds ?? ['src-vaswani', 'src-goodfellow', 'src-cs224n']
-  );
+  const sources = userSources;
+  const [selectedSourceIds, setSelectedSourceIds] = useState<string[]>(initial.selectedSourceIds ?? []);
   const [activeLibrarySourceId, setActiveLibrarySourceId] = useState<string>(
-    initial.activeLibrarySourceId ?? 'src-vaswani'
+    initial.activeLibrarySourceId ?? ''
   );
-  const [tutorMessages, setTutorMessages] = useState<TutorMessage[]>(
-    initial.tutorMessages && initial.tutorMessages.length > 0
-      ? initial.tutorMessages
-      : INITIAL_TUTOR_MESSAGES
-  );
+  const [tutorMessages, setTutorMessages] = useState<TutorMessage[]>(initial.tutorMessages ?? []);
 
   const [quizWorkflowStatus, setQuizWorkflowStatus] = useState<QuizWorkflowStatus>('active');
   const [importWorkflowStatus, setImportWorkflowStatus] = useState<ImportWorkflowStatus>('idle');
@@ -401,20 +412,15 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
 
   const [quizState, setQuizState] = useState<QuizSessionState>(() => {
     const now = Date.now();
-    const initialDuration = 684;
+    const initialDuration = 900;
     return {
-      activeQuizId: initial.activeQuizId ?? 'q-04',
+      activeQuizId: initial.activeQuizId ?? '',
       startedAt: initial.quizStartedAt ?? now,
       deadlineAt: initial.quizDeadlineAt ?? now + initialDuration * 1000,
-      currentIndex: initial.quizCurrentIndex ?? 3,
-      answers: initial.quizAnswers ?? {
-        'q-1': 'b',
-        'q-2': 'a',
-        'q-3': 'c',
-        'q-4': 'b',
-      },
-      flaggedIds: initial.quizFlaggedIds ?? ['q-4', 'q-5'],
-      confidenceByQuestion: { 'q-4': 3 },
+      currentIndex: initial.quizCurrentIndex ?? 0,
+      answers: initial.quizAnswers ?? {},
+      flaggedIds: initial.quizFlaggedIds ?? [],
+      confidenceByQuestion: {},
       scratchpadNotes: {},
       remainingSeconds: initialDuration,
       submitted: initial.quizSubmitted ?? false,
@@ -425,10 +431,10 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     currentIndex: initial.flashcardCurrentIndex ?? 0,
     isFlipped: false,
     ratings: initial.flashcardRatings ?? {},
-    shuffled: true,
+    shuffled: false,
   });
 
-  const [notifications, setNotifications] = useState<NotificationItem[]>(INITIAL_NOTIFICATIONS);
+  const [notifications, setNotifications] = useState<NotificationItem[]>([]);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
 
   const subjectsById = useMemo(() => indexById(subjects), [subjects]);
@@ -451,10 +457,10 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
       idbGetAll<SourceChunk>('chunks').catch(() => []),
     ]).then(([docs, allChunks]) => {
       if (!active || hydratedUidRef.current !== targetUid) return;
-      const ownedDocIds = new Set(docs.filter((d) => !d.userId || d.userId === targetUid).map((d) => d.id));
+      const ownedDocIds = new Set(docs.filter((d) => d.userId === targetUid).map((d) => d.id));
       const grouped: Record<string, SourceChunk[]> = {};
       for (const ch of allChunks) {
-        if (ownedDocIds.size > 0 && !ownedDocIds.has(ch.sourceId)) continue;
+        if (!ownedDocIds.has(ch.sourceId)) continue;
         if (!grouped[ch.sourceId]) grouped[ch.sourceId] = [];
         grouped[ch.sourceId].push(ch);
       }
@@ -476,6 +482,9 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     savePersistedState(
       {
         schemaVersion: CURRENT_PERSISTENCE_SCHEMA_VERSION,
+        onboardingStatus,
+        learningGoal,
+        dailyStudyMinutes,
         activeSubjectId,
         selectedSourceIds,
         activeLibrarySourceId,
@@ -510,6 +519,9 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     );
   }, [
     currentUser.uid,
+    onboardingStatus,
+    learningGoal,
+    dailyStudyMinutes,
     activeSubjectId,
     selectedSourceIds,
     activeLibrarySourceId,
@@ -746,8 +758,8 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         questionCount: params.questionCount,
         durationSec: params.durationSec,
         chunks: selectedChunks,
-        fallbackQuestions: INITIAL_QUIZ_QUESTIONS,
-        allowFallback: selectedSourceIds.length === 0,
+        fallbackQuestions: [],
+        allowFallback: false,
       });
       setGeneratedQuizzes((prev) => ({ ...prev, [session.id]: session }));
       const now = Date.now();
@@ -871,7 +883,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   const setQuizIndex = useCallback(
     (idx: number) => {
       const activeQuestions =
-        generatedQuizzes[quizState.activeQuizId]?.questions ?? INITIAL_QUIZ_QUESTIONS;
+        generatedQuizzes[quizState.activeQuizId]?.questions ?? [];
       const bounded = Math.max(0, Math.min(Math.max(0, activeQuestions.length - 1), idx));
       setQuizState((prev) => ({ ...prev, currentIndex: bounded }));
     },
@@ -894,8 +906,9 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
 
   const submitQuiz = useCallback(
     (quizId?: string) => {
-      const targetId = quizId ?? quizState.activeQuizId ?? 'q-04';
-      const activeQuestions = generatedQuizzes[targetId]?.questions ?? INITIAL_QUIZ_QUESTIONS;
+      const targetId = quizId ?? quizState.activeQuizId;
+      const activeQuestions = generatedQuizzes[targetId]?.questions ?? [];
+      if (!targetId || activeQuestions.length === 0) return;
       const { attempt } = scoreQuizAttempt({
         quizId: targetId,
         userId: currentUser.uid,
@@ -937,7 +950,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     const now = Date.now();
     setQuizWorkflowStatus('active');
     setQuizState({
-      activeQuizId: 'q-04',
+      activeQuizId: '',
       startedAt: now,
       deadlineAt: now + 900 * 1000,
       currentIndex: 0,
@@ -953,7 +966,8 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   const retakeQuiz = useCallback(
     (quizId: string): string => {
       const existing = generatedQuizzes[quizId];
-      const questions = existing?.questions ?? INITIAL_QUIZ_QUESTIONS;
+      if (!existing || existing.questions.length === 0) return '';
+      const questions = existing.questions;
       const newId = `quiz-${Date.now()}-retake`;
       const durationSec = existing?.durationSec ?? 900;
       const session: GeneratedQuizSession = {
@@ -1249,6 +1263,27 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     setFlashcardState((prev) => ({ ...prev, shuffled: !prev.shuffled }));
   }, []);
 
+  const completeOnboarding = useCallback(
+    (options?: { learningGoal?: string; dailyStudyMinutes?: number }) => {
+      if (options?.learningGoal !== undefined) {
+        setLearningGoal(options.learningGoal.trim());
+      }
+      if (options?.dailyStudyMinutes !== undefined) {
+        setDailyStudyMinutes(options.dailyStudyMinutes);
+      }
+      setOnboardingStatus('completed');
+    },
+    []
+  );
+
+  const skipOnboarding = useCallback(() => {
+    setOnboardingStatus('skipped');
+  }, []);
+
+  const resumeOnboarding = useCallback(() => {
+    setOnboardingStatus('pending');
+  }, []);
+
   const markAllNotificationsRead = useCallback(() => {
     setNotifications((prev) => prev.map((n) => ({ ...n, unread: false })));
   }, []);
@@ -1270,6 +1305,12 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         setCloudConsentGranted,
         currentUser,
         signOutAndReset,
+        onboardingStatus,
+        learningGoal,
+        dailyStudyMinutes,
+        completeOnboarding,
+        skipOnboarding,
+        resumeOnboarding,
         runGroundedInference,
         executionEvents,
         pendingSyncCount,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { INITIAL_SOURCES, SUBJECTS_DATA } from '../src/data/mockData';
+import { INITIAL_SOURCES, SUBJECTS_DATA } from './fixtures/mockData';
 import { SCREENS, getScreenByRoute } from '../src/data/navigation';
 import { ROUTES, VALID_QUIZ_IDS, isSafeInternalPath } from '../src/routes/registry';
 import {

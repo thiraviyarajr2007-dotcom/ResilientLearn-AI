@@ -273,15 +273,13 @@ export function S10TutorPage() {
                     </span>
                     <div className="flex items-center gap-1.5">
                       <Badge tone={msg.engine === 'cloud' ? 'cloud' : msg.engine === 'on-device' ? 'on-device' : 'neutral'}>
-                        {msg.id.startsWith('msg-demo')
-                          ? 'Sample Reference Turn'
-                          : msg.engine === 'cloud'
-                            ? 'Cloud AI'
-                            : msg.engine === 'on-device'
-                              ? 'On-Device AI'
-                              : msg.engine === 'retrieval-only'
-                                ? 'Retrieval-Only'
-                                : 'Policy / Error'}
+                        {msg.engine === 'cloud'
+                          ? 'Cloud AI'
+                          : msg.engine === 'on-device'
+                            ? 'On-Device AI'
+                            : msg.engine === 'retrieval-only'
+                              ? 'Retrieval-Only'
+                              : 'Policy / Error'}
                       </Badge>
                       <button
                         type="button"
@@ -508,9 +506,9 @@ export function S10TutorPage() {
               size="sm"
               className="flex-1"
               iconLeft={<FileText className="w-3.5 h-3.5" aria-hidden="true" />}
-              onClick={() => navigate('/summarize/src-vaswani')}
+              onClick={() => navigate(sources[0] ? `/summarize/${sources[0].id}` : '/import')}
             >
-              Open Note
+              {sources[0] ? 'Open Note' : 'Import Note'}
             </Button>
             <Button
               variant="secondary"

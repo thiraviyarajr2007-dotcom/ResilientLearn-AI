@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { INITIAL_QUIZ_QUESTIONS } from '../src/data/mockData';
+import { INITIAL_QUIZ_QUESTIONS } from './fixtures/mockData';
 import { DomainEventBus } from '../src/services/domainEvents';
 import { evaluateArbiterPolicy } from '../src/services/hybridArbiter';
 import { ingestSourceInput } from '../src/services/ingestionEngine';
