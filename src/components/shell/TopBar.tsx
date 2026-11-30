@@ -16,7 +16,7 @@ export function TopBar({ onOpenMobileNav }: { onOpenMobileNav: () => void }) {
         backgroundColor: 'var(--rl-overlay-surface)',
         borderBottom: '1px solid var(--rl-border-default)',
       }}
-      className="sticky top-0 z-30 h-16 backdrop-blur-md px-4 sm:px-6 flex items-center justify-between gap-3"
+      className="sticky top-0 z-30 h-16 backdrop-blur-md backdrop-saturate-150 px-4 sm:px-6 flex items-center justify-between gap-3"
     >
       <div className="flex items-center gap-2.5 flex-1 min-w-0">
         <button

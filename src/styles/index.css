@@ -78,6 +78,16 @@ dialog:modal {
     opacity: 0;
     transform: scale(0.98);
   }
+
+  dialog[data-drawer-side='right']:modal {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+
+  dialog[data-drawer-side='left']:modal {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
 }
 
 dialog::backdrop {

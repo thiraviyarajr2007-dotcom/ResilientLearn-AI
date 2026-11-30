@@ -65,6 +65,7 @@ export function Drawer({
     <dialog
       ref={ref}
       aria-labelledby={titleId}
+      data-drawer-side={side}
       style={positionStyle}
       className={`${widthClass} max-w-none overflow-hidden rounded-none`}
     >

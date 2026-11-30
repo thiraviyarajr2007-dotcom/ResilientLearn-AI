@@ -16,7 +16,7 @@ export function SourceCitationChip({ citation }: { citation: CitationChunk }) {
           color: 'var(--rl-primary-subtle-fg)',
           border: '1px solid var(--rl-primary-border)',
         }}
-        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[8px] text-xs font-medium hover:brightness-105 transition-all cursor-pointer"
+        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[8px] text-xs font-medium hover:brightness-105 active:scale-[0.97] transition-[filter,transform] duration-100 ease-out cursor-pointer"
       >
         <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
         <span className="truncate max-w-[200px]">

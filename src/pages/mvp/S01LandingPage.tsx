@@ -99,7 +99,7 @@ export function S01LandingPage() {
           backgroundColor: 'var(--rl-overlay-surface)',
           borderBottom: '1px solid var(--rl-border-default)',
         }}
-        className="sticky top-0 z-40 h-16 backdrop-blur-xl"
+        className="sticky top-0 z-40 h-16 backdrop-blur-xl backdrop-saturate-150"
       >
         <div className="max-w-[1320px] mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">

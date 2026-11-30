@@ -195,7 +195,7 @@ export function S05DashboardPage() {
               border: '1px solid var(--rl-border-default)',
               boxShadow: 'var(--rl-shadow-sm)',
             }}
-            className="p-4 rounded-[14px] text-left hover:border-[var(--rl-primary)] transition-all flex flex-col justify-between gap-3 cursor-pointer"
+            className="p-4 rounded-[14px] text-left hover:border-[var(--rl-primary)] active:scale-[0.985] transition-[border-color,transform] duration-100 ease-out flex flex-col justify-between gap-3 cursor-pointer"
           >
             <div className="flex items-center justify-between w-full">
               <span
