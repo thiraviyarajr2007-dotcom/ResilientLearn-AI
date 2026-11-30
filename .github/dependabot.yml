@@ -18,6 +18,14 @@ updates:
       # TypeScript 7 upgrade PRs until its peer range includes TypeScript 7.
       - dependency-name: "typescript"
         update-types: ["version-update:semver-major"]
+      # Keep ESLint's major upgrade coordinated with the React Hooks plugin
+      # and existing lint rules; the current ESLint 10 PR fails npm ci.
+      - dependency-name: "eslint"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@eslint/js"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "eslint-plugin-react-hooks"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
