@@ -1,4 +1,4 @@
-import { doc, serverTimestamp, setDoc, writeBatch } from 'firebase/firestore';
+import { doc, getDoc, serverTimestamp, setDoc, writeBatch } from 'firebase/firestore';
 import type { User } from 'firebase/auth';
 import type { SyncOperation } from '../types/domain';
 import { getFirebaseDb } from './firebaseClient';
@@ -15,16 +15,25 @@ export async function ensureUserProfile(user: User): Promise<boolean> {
   const db = getFirebaseDb();
   if (!db || user.isAnonymous) return false;
   try {
+    const profileRef = doc(db, 'users', user.uid);
+    const existing = await getDoc(profileRef);
+    const profile: Record<string, unknown> = {
+      uid: user.uid,
+      userId: user.uid,
+      displayName: user.displayName ?? user.email ?? 'Learner',
+      email: user.email ?? null,
+      photoURL: user.photoURL ?? null,
+      emailVerified: user.emailVerified,
+      isGuest: false,
+      updatedAt: serverTimestamp(),
+    };
+    // Firestore rules require createdAt for profiles; preserve it on updates.
+    if (!existing.exists() || !('createdAt' in existing.data())) {
+      profile.createdAt = serverTimestamp();
+    }
     await setDoc(
-      doc(db, 'users', user.uid),
-      {
-        uid: user.uid,
-        displayName: user.displayName ?? user.email ?? 'Learner',
-        email: user.email ?? null,
-        photoURL: user.photoURL ?? null,
-        emailVerified: user.emailVerified,
-        updatedAt: serverTimestamp(),
-      },
+      profileRef,
+      profile,
       { merge: true }
     );
     return true;

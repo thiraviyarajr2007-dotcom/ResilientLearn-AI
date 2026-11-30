@@ -68,6 +68,8 @@ try {
         uid: 'alice-uid',
         userId: 'alice-uid',
         email: 'alice@example.com',
+        photoURL: null,
+        emailVerified: true,
         displayName: 'Alice Scholar',
         isGuest: false,
         createdAt: nowMs,
@@ -76,6 +78,14 @@ try {
     );
     const snap = await assertSucceeds(getDoc(doc(db, 'users/alice-uid')));
     assert.equal(snap.exists(), true);
+
+    await assertSucceeds(
+      updateDoc(doc(db, 'users/alice-uid'), {
+        displayName: 'Alice Updated',
+        emailVerified: false,
+        updatedAt: nowMs + 1,
+      })
+    );
 
     await assertSucceeds(
       setDoc(doc(db, 'users/alice-uid/subjects/dsa'), {
