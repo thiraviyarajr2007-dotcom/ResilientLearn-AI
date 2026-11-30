@@ -1,11 +1,11 @@
 /* ==========================================================================
    ResilientLearn AI — Dual-Theme Semantic Design Token System
-   Themes: Dark Slate (Primary) & Clean Alabaster (Light)
+   Themes: Clean Alabaster (Light-First Default) & Dark Slate (Explicit Opt-In)
    All semantic tokens guarantee WCAG 2.2 AA contrast ratios (>= 4.5:1 body, >= 3:1 UI).
    ========================================================================== */
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   /* Typography Families (Self-hosted via @fontsource) */
   --rl-font-display: 'Plus Jakarta Sans', 'Noto Sans Tamil', system-ui, -apple-system, sans-serif;
@@ -22,87 +22,6 @@
 }
 
 :root,
-[data-theme='dark'],
-.dark-slate {
-  color-scheme: dark;
-
-  /* Surface & Canvas Hierarchies (Notion-Inspired Neutral Charcoal) */
-  --rl-canvas: #191919;
-  --rl-surface-lowest: #141414;
-  --rl-surface-low: #202020;
-  --rl-surface: #252525;
-  --rl-surface-container: #2B2B2B;
-  --rl-surface-elevated: #2B2B2B;
-  --rl-surface-bright: #303030;
-  --rl-sidebar-surface: #202020;
-  --rl-input-surface: #202020;
-  --rl-overlay-surface: rgba(25, 25, 25, 0.86);
-
-  /* Typography Colors (WCAG 2.2 AA verified against #191919 and #252525) */
-  --rl-text-primary: #F5F5F5;
-  --rl-text-secondary: #B4B4B4;
-  --rl-text-muted: #929292;
-  --rl-text-disabled: #636363;
-  --rl-text-inverse: #191919;
-
-  /* Borders & Dividers */
-  --rl-border-default: #363636;
-  --rl-border-strong: #4A4A4A;
-  --rl-divider: rgba(255, 255, 255, 0.08);
-
-  /* Brand Primary (Indigo + Soft Violet Dark Accent) */
-  --rl-primary: #635BFF;
-  --rl-primary-hover: #756EFF;
-  --rl-primary-pressed: #5148DB;
-  --rl-primary-foreground: #FFFFFF;
-  --rl-primary-subtle: rgba(167, 139, 250, 0.14);
-  --rl-primary-subtle-fg: #A78BFA;
-  --rl-primary-border: rgba(167, 139, 250, 0.32);
-
-  /* On-Device AI Semantics (Emerald) */
-  --rl-on-device-brand: #4ADE80;
-  --rl-on-device-bg: rgba(74, 222, 128, 0.12);
-  --rl-on-device-fg: #4ADE80;
-  --rl-on-device-border: rgba(74, 222, 128, 0.30);
-
-  /* Cloud AI Semantics (Blue) */
-  --rl-cloud-brand: #60A5FA;
-  --rl-cloud-bg: rgba(96, 165, 250, 0.12);
-  --rl-cloud-fg: #93C5FD;
-  --rl-cloud-border: rgba(96, 165, 250, 0.30);
-
-  /* Warning / Retention Decay (Amber) */
-  --rl-warning-brand: #FBBF24;
-  --rl-warning-bg: rgba(251, 191, 36, 0.12);
-  --rl-warning-fg: #FBBF24;
-  --rl-warning-border: rgba(251, 191, 36, 0.30);
-
-  /* Error / Conflict / Danger (Crimson) */
-  --rl-error-brand: #F87171;
-  --rl-error-bg: rgba(248, 113, 113, 0.12);
-  --rl-error-fg: #F87171;
-  --rl-error-border: rgba(248, 113, 113, 0.30);
-
-  /* Mastery State Tokens */
-  --rl-mastery-unassessed-bg: #2B2B2B;
-  --rl-mastery-unassessed-fg: #929292;
-  --rl-mastery-learning-bg: rgba(96, 165, 250, 0.14);
-  --rl-mastery-learning-fg: #93C5FD;
-  --rl-mastery-practice-bg: rgba(251, 191, 36, 0.14);
-  --rl-mastery-practice-fg: #FBBF24;
-  --rl-mastery-developing-bg: rgba(167, 139, 250, 0.16);
-  --rl-mastery-developing-fg: #A78BFA;
-  --rl-mastery-demonstrated-bg: rgba(74, 222, 128, 0.14);
-  --rl-mastery-demonstrated-fg: #4ADE80;
-
-  /* Elevation Shadows */
-  --rl-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --rl-shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.45);
-  --rl-shadow-lg: 0 16px 32px -6px rgba(0, 0, 0, 0.58);
-  --rl-focus-ring: #A78BFA;
-  --rl-focus-offset: #191919;
-}
-
 [data-theme='light'],
 .clean-alabaster {
   color-scheme: light;
@@ -117,7 +36,7 @@
   --rl-surface-bright: #E4EAF4;
   --rl-sidebar-surface: #FFFFFF;
   --rl-input-surface: #FFFFFF;
-  --rl-overlay-surface: rgba(246, 248, 252, 0.88);
+  --rl-overlay-surface: rgba(246, 248, 252, 0.84);
 
   /* Typography Colors (WCAG 2.2 AA verified against #FFFFFF and #F1F5F9) */
   --rl-text-primary: #0F172A;
@@ -182,4 +101,85 @@
   --rl-shadow-lg: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
   --rl-focus-ring: #635BFF;
   --rl-focus-offset: #FFFFFF;
+}
+
+[data-theme='dark'],
+.dark-slate {
+  color-scheme: dark;
+
+  /* Surface & Canvas Hierarchies (Neutral Charcoal) */
+  --rl-canvas: #191919;
+  --rl-surface-lowest: #141414;
+  --rl-surface-low: #202020;
+  --rl-surface: #252525;
+  --rl-surface-container: #2B2B2B;
+  --rl-surface-elevated: #2B2B2B;
+  --rl-surface-bright: #303030;
+  --rl-sidebar-surface: #202020;
+  --rl-input-surface: #202020;
+  --rl-overlay-surface: rgba(25, 25, 25, 0.84);
+
+  /* Typography Colors (WCAG 2.2 AA verified against #191919 and #252525) */
+  --rl-text-primary: #F5F5F5;
+  --rl-text-secondary: #B4B4B4;
+  --rl-text-muted: #929292;
+  --rl-text-disabled: #636363;
+  --rl-text-inverse: #191919;
+
+  /* Borders & Dividers */
+  --rl-border-default: #363636;
+  --rl-border-strong: #4A4A4A;
+  --rl-divider: rgba(255, 255, 255, 0.08);
+
+  /* Brand Primary (Indigo + Soft Violet Dark Accent) */
+  --rl-primary: #635BFF;
+  --rl-primary-hover: #756EFF;
+  --rl-primary-pressed: #5148DB;
+  --rl-primary-foreground: #FFFFFF;
+  --rl-primary-subtle: rgba(167, 139, 250, 0.14);
+  --rl-primary-subtle-fg: #A78BFA;
+  --rl-primary-border: rgba(167, 139, 250, 0.32);
+
+  /* On-Device AI Semantics (Emerald) */
+  --rl-on-device-brand: #4ADE80;
+  --rl-on-device-bg: rgba(74, 222, 128, 0.12);
+  --rl-on-device-fg: #4ADE80;
+  --rl-on-device-border: rgba(74, 222, 128, 0.30);
+
+  /* Cloud AI Semantics (Blue) */
+  --rl-cloud-brand: #60A5FA;
+  --rl-cloud-bg: rgba(96, 165, 250, 0.12);
+  --rl-cloud-fg: #93C5FD;
+  --rl-cloud-border: rgba(96, 165, 250, 0.30);
+
+  /* Warning / Retention Decay (Amber) */
+  --rl-warning-brand: #FBBF24;
+  --rl-warning-bg: rgba(251, 191, 36, 0.12);
+  --rl-warning-fg: #FBBF24;
+  --rl-warning-border: rgba(251, 191, 36, 0.30);
+
+  /* Error / Conflict / Danger (Crimson) */
+  --rl-error-brand: #F87171;
+  --rl-error-bg: rgba(248, 113, 113, 0.12);
+  --rl-error-fg: #F87171;
+  --rl-error-border: rgba(248, 113, 113, 0.30);
+
+  /* Mastery State Tokens */
+  --rl-mastery-unassessed-bg: #2B2B2B;
+  --rl-mastery-unassessed-fg: #929292;
+  --rl-mastery-learning-bg: rgba(96, 165, 250, 0.14);
+  --rl-mastery-learning-fg: #93C5FD;
+  --rl-mastery-practice-bg: rgba(251, 191, 36, 0.14);
+  --rl-mastery-practice-fg: #FBBF24;
+  --rl-mastery-developing-bg: rgba(167, 139, 250, 0.16);
+  --rl-mastery-developing-fg: #A78BFA;
+  --rl-mastery-demonstrated-bg: rgba(74, 222, 128, 0.14);
+  --rl-mastery-demonstrated-fg: #4ADE80;
+
+  /* Elevation Shadows */
+  --rl-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --rl-shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.45);
+  --rl-shadow-lg: 0 16px 32px -6px rgba(0, 0, 0, 0.58);
+  --rl-focus-ring: #A78BFA;
+  --rl-focus-offset: #191919;
 }

@@ -23,9 +23,6 @@ import { Card } from '../../components/ui/Card';
 import { ExecutionBadge } from '../../components/ui/ExecutionBadge';
 import { ThemeSwitcher } from '../../components/ui/ThemeSwitcher';
 import { HybridCoreInteractive } from '../../components/shared/HybridCoreInteractive';
-import RotatingText from '../../components/animations/RotatingText';
-import Magnet from '../../components/animations/Magnet';
-import StarBorder from '../../components/animations/StarBorder';
 import { useAppState } from '../../context/AppStateContext';
 
 const PREVIEW_DOCS = [
@@ -180,19 +177,15 @@ export function S01LandingPage() {
 
             <div className="mt-4 flex items-center justify-center gap-2 text-sm font-semibold min-h-[28px]">
               <span style={{ color: 'var(--rl-text-muted)' }}>Built to</span>
-              {reducedMotion ? (
-                <span style={{ color: 'var(--rl-primary-subtle-fg)' }}>Learn Smarter. Study Offline.</span>
-              ) : (
-                <RotatingText
-                  texts={['Learn Smarter.', 'Study Offline.', 'Master Concepts.', 'Build Knowledge.']}
-                  rotationInterval={2400}
-                  mainClassName="px-2.5 py-0.5 rounded-[8px] font-display"
-                  style={{
-                    backgroundColor: 'var(--rl-primary-subtle)',
-                    color: 'var(--rl-primary-subtle-fg)',
-                  }}
-                />
-              )}
+              <span
+                className="px-2.5 py-0.5 rounded-[8px] font-display"
+                style={{
+                  backgroundColor: 'var(--rl-primary-subtle)',
+                  color: 'var(--rl-primary-subtle-fg)',
+                }}
+              >
+                Learn Smarter. Study Offline. Master Concepts.
+              </span>
             </div>
 
             <p
@@ -203,24 +196,20 @@ export function S01LandingPage() {
             </p>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <Magnet disabled={reducedMotion} magnetStrength={4}>
-                <StarBorder as="div" color="var(--rl-primary)" className="rounded-[10px]">
-                  <Button
-                    variant="primary"
-                    size="lg"
-                    onClick={() => navigate('/auth')}
-                    iconRight={<ArrowRight className="w-4 h-4" aria-hidden="true" />}
-                  >
-                    Start Learning
-                  </Button>
-                </StarBorder>
-              </Magnet>
+              <Button
+                variant="primary"
+                size="lg"
+                onClick={() => navigate('/auth')}
+                iconRight={<ArrowRight className="w-4 h-4" aria-hidden="true" />}
+              >
+                Start Learning
+              </Button>
               <Button
                 variant="secondary"
                 size="lg"
                 onClick={() => {
                   const el = document.getElementById('demo-preview');
-                  el?.scrollIntoView({ behavior: 'smooth' });
+                  el?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
                 }}
                 iconLeft={<PlayCircle className="w-4 h-4" style={{ color: 'var(--rl-on-device-fg)' }} aria-hidden="true" />}
               >

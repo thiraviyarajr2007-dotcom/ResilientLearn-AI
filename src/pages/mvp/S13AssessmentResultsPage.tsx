@@ -18,7 +18,6 @@ import { ErrorState } from '../../components/ui/ErrorState';
 import { ExecutionBadge } from '../../components/ui/ExecutionBadge';
 import { MetricCard } from '../../components/ui/MetricCard';
 import { SourceCitationChip } from '../../components/ui/SourceCitationChip';
-import ClickSpark from '../../components/animations/ClickSpark';
 import { useAppState } from '../../context/AppStateContext';
 import { INITIAL_QUIZ_QUESTIONS } from '../../data/mockData';
 import { ROUTES, VALID_QUIZ_IDS } from '../../routes/registry';
@@ -26,7 +25,7 @@ import { ROUTES, VALID_QUIZ_IDS } from '../../routes/registry';
 export function S13AssessmentResultsPage() {
   const navigate = useNavigate();
   const { id } = useParams<{ id: string }>();
-  const { quizState, generatedQuizzes, retakeQuiz, reducedMotion, pushToast } = useAppState();
+  const { quizState, generatedQuizzes, retakeQuiz, pushToast } = useAppState();
   const [filter, setFilter] = useState<'all' | 'incorrect' | 'flagged' | 'correct'>('all');
   const [previewEmpty, setPreviewEmpty] = useState(false);
 
@@ -151,16 +150,15 @@ export function S13AssessmentResultsPage() {
       </div>
 
       {/* 4 Summary Metrics */}
-      <ClickSpark sparkColor="var(--rl-on-device-brand)" disabled={reducedMotion}>
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-          <MetricCard
-            label="Overall Score"
-            value={`${correctCount}/${questionsToGrade.length}`}
-            delta={`${accuracy}%`}
-            deltaTone={accuracy >= 75 ? 'on-device' : 'warning'}
-            footnote="Based on current session responses"
-            icon={<CheckCircle2 className="w-4 h-4" aria-hidden="true" />}
-          />
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <MetricCard
+          label="Overall Score"
+          value={`${correctCount}/${questionsToGrade.length}`}
+          delta={`${accuracy}%`}
+          deltaTone={accuracy >= 75 ? 'on-device' : 'warning'}
+          footnote="Based on current session responses"
+          icon={<CheckCircle2 className="w-4 h-4" aria-hidden="true" />}
+        />
         <MetricCard
           label="Questions Answered"
           value={String(answeredCount)}
@@ -185,8 +183,7 @@ export function S13AssessmentResultsPage() {
           footnote={answeredCount === 0 ? 'No mastery change without answers' : 'Updates spaced repetition weights'}
           icon={<Layers className="w-4 h-4" aria-hidden="true" />}
         />
-        </div>
-      </ClickSpark>
+      </div>
 
       {/* Evidence-Based Remediation / Assessment Summary Banner (WORK-005) */}
       {(() => {

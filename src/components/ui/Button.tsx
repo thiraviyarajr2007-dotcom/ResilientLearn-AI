@@ -62,7 +62,7 @@ export function Button({
       type={type}
       disabled={disabled || loading}
       style={variantStyles[variant]}
-      className={`inline-flex items-center justify-center font-medium rounded-[8px] transition-all duration-150 select-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed hover:brightness-105 active:scale-[0.98] whitespace-nowrap ${sizeClasses} ${className}`}
+      className={`inline-flex items-center justify-center font-medium rounded-[8px] transition-[transform,filter,background-color,border-color] duration-100 ease-out select-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed hover:brightness-105 active:scale-[0.97] whitespace-nowrap ${sizeClasses} ${className}`}
       {...rest}
     >
       {loading ? <Loader2 className="w-4 h-4 animate-spin shrink-0" aria-hidden="true" /> : iconLeft}

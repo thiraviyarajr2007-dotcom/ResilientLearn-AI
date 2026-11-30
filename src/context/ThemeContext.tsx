@@ -12,27 +12,18 @@ interface ThemeContextValue {
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
-function getSystemTheme(): ResolvedTheme {
-  if (typeof window === 'undefined' || !window.matchMedia) return 'dark';
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-}
-
 function readStoredPreference(): ThemePreference {
   try {
     const raw = localStorage.getItem(THEME_STORAGE_KEY);
-    if (raw === 'clean-alabaster' || raw === 'light') return 'clean-alabaster';
     if (raw === 'dark-slate' || raw === 'dark') return 'dark-slate';
-    if (raw === 'system') return 'system';
   } catch {
-    // ignore storage access errors
+    // ignore storage access errors and fall back to Clean Alabaster light mode
   }
-  return 'dark-slate';
+  return 'clean-alabaster';
 }
 
 function resolveTheme(pref: ThemePreference): ResolvedTheme {
-  if (pref === 'clean-alabaster') return 'light';
-  if (pref === 'dark-slate') return 'dark';
-  return getSystemTheme();
+  return pref === 'dark-slate' ? 'dark' : 'light';
 }
 
 function applyThemeToDocument(resolved: ResolvedTheme) {
@@ -48,22 +39,11 @@ function applyThemeToDocument(resolved: ResolvedTheme) {
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [preference, setPreferenceState] = useState<ThemePreference>(() => readStoredPreference());
-  const [systemTheme, setSystemTheme] = useState<ResolvedTheme>(() => getSystemTheme());
-
-  const resolvedTheme: ResolvedTheme =
-    preference === 'system' ? systemTheme : resolveTheme(preference);
+  const resolvedTheme: ResolvedTheme = resolveTheme(preference);
 
   useEffect(() => {
     applyThemeToDocument(resolvedTheme);
   }, [resolvedTheme]);
-
-  useEffect(() => {
-    if (!window.matchMedia) return;
-    const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    const onChange = () => setSystemTheme(mq.matches ? 'dark' : 'light');
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
-  }, []);
 
   useEffect(() => {
     const onStorage = (e: StorageEvent) => {
@@ -76,9 +56,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const setPreference = useCallback((pref: ThemePreference) => {
-    setPreferenceState(pref);
+    const normalized: ThemePreference = pref === 'dark-slate' ? 'dark-slate' : 'clean-alabaster';
+    setPreferenceState(normalized);
     try {
-      localStorage.setItem(THEME_STORAGE_KEY, pref);
+      localStorage.setItem(THEME_STORAGE_KEY, normalized);
     } catch {
       // ignore storage failure
     }

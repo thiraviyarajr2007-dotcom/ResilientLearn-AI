@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Cloud, Cpu, Database, FileText, GitBranch, Lock, Wifi, WifiOff } from 'lucide-react';
-import { useAdaptiveQuality } from '../../hooks/useAdaptiveQuality';
 import { Badge } from '../ui/Badge';
 import { Card } from '../ui/Card';
 
@@ -65,23 +64,12 @@ const CORE_NODES: CoreNodeSpec[] = [
 ];
 
 export function HybridCoreInteractive() {
-  const { tier, isPageVisible } = useAdaptiveQuality();
   const [selectedId, setSelectedId] = useState<CoreNodeId>('on-device');
   const [simOnline, setSimOnline] = useState(true);
   const [simLocalOnly, setSimLocalOnly] = useState(false);
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
 
   const selected = CORE_NODES.find((n) => n.id === selectedId) ?? CORE_NODES[0];
   const cloudActive = simOnline && !simLocalOnly;
-  const allowMotion = tier !== 'reduced' && tier !== 'low' && isPageVisible;
-
-  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!allowMotion) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 6;
-    const ny = ((e.clientY - rect.top) / rect.height - 0.5) * -6;
-    setTilt({ x: nx, y: ny });
-  };
 
   const renderIcon = (id: CoreNodeId) => {
     switch (id) {
@@ -102,8 +90,6 @@ export function HybridCoreInteractive() {
     <Card
       padding="lg"
       className="space-y-4 overflow-hidden"
-      onPointerMove={handlePointerMove}
-      onPointerLeave={() => setTilt({ x: 0, y: 0 })}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
@@ -146,13 +132,10 @@ export function HybridCoreInteractive() {
 
       {/* Interactive SVG Topology */}
       <div
-        className="relative rounded-[12px] p-3 transition-transform duration-200"
+        className="relative rounded-[12px] p-3"
         style={{
           backgroundColor: 'var(--rl-surface-low)',
           border: '1px solid var(--rl-border-default)',
-          transform: allowMotion
-            ? `perspective(900px) rotateX(${tilt.y}deg) rotateY(${tilt.x}deg)`
-            : undefined,
         }}
       >
         <svg viewBox="0 0 440 280" className="w-full h-56 select-none" role="img" aria-label="Interactive Hybrid Intelligence Core topology">

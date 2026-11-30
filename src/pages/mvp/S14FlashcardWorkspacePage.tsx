@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { motion } from 'motion/react';
 import {
   CheckCircle2,
   Cpu,
@@ -9,6 +10,7 @@ import {
   Sparkles,
   Trash2,
 } from 'lucide-react';
+import { MOTION_EASINGS } from '../../styles/motion';
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
@@ -126,11 +128,21 @@ export function S14FlashcardWorkspacePage() {
               type="button"
               onClick={flipFlashcard}
               aria-label={flashcardState.isFlipped ? 'Flip to question front' : 'Reveal flashcard answer'}
-              className="w-full text-left cursor-pointer focus-visible:outline-2"
+              className="w-full text-left cursor-pointer focus-visible:outline-2 active:scale-[0.99] transition-transform duration-100"
             >
+              <motion.div
+                key={`${card.id}-${flashcardState.isFlipped ? 'back' : 'front'}`}
+                initial={reducedMotion ? { opacity: 0 } : { opacity: 0, rotateX: 8, scale: 0.99 }}
+                animate={{ opacity: 1, rotateX: 0, scale: 1 }}
+                transition={
+                  reducedMotion
+                    ? { duration: 0.14 }
+                    : MOTION_EASINGS.springSnappy
+                }
+              >
               <Card
                 padding="lg"
-                className="min-h-[340px] flex flex-col justify-between gap-5 transition-transform duration-300"
+                className="min-h-[340px] flex flex-col justify-between gap-5"
               >
                 <div className="flex items-center justify-between flex-wrap gap-2">
                   <div className="flex flex-wrap gap-1.5">
@@ -188,6 +200,7 @@ export function S14FlashcardWorkspacePage() {
                   </span>
                 </div>
               </Card>
+              </motion.div>
             </button>
           </div>
           )}

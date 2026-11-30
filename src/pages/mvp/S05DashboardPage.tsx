@@ -21,14 +21,12 @@ import { Card } from '../../components/ui/Card';
 import { ExecutionBadge } from '../../components/ui/ExecutionBadge';
 import { MetricCard } from '../../components/ui/MetricCard';
 import { PageHeader } from '../../components/ui/PageHeader';
-import CountUp from '../../components/animations/CountUp';
-import GlareHover from '../../components/animations/GlareHover';
 import { useAppState } from '../../context/AppStateContext';
 import { SUBJECTS_DATA } from '../../data/mockData';
 
 export function S05DashboardPage() {
   const navigate = useNavigate();
-  const { currentUser, sources, quizAttempts, flashcardState, reducedMotion } = useAppState();
+  const { currentUser, sources, quizAttempts, flashcardState } = useAppState();
   const latestAccuracy = quizAttempts[0]?.scorePercent ?? null;
   const reviewedCount = Object.keys(flashcardState.ratings).length;
 
@@ -81,16 +79,16 @@ export function S05DashboardPage() {
         meta={
           <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px]">
             <Badge tone="on-device">
-              Materials: <CountUp to={sources.length} duration={reducedMotion ? 0.01 : 0.6} />
+              Materials: {sources.length}
             </Badge>
             <Badge tone="primary">
-              Quizzes Completed: <CountUp to={quizAttempts.length} duration={reducedMotion ? 0.01 : 0.6} />
+              Quizzes Completed: {quizAttempts.length}
             </Badge>
             <Badge tone="neutral">
               Latest Score: {latestAccuracy !== null ? `${latestAccuracy}%` : 'No quizzes yet'}
             </Badge>
             <Badge tone="neutral">
-              Cards Reviewed: <CountUp to={reviewedCount} duration={reducedMotion ? 0.01 : 0.6} />
+              Cards Reviewed: {reviewedCount}
             </Badge>
           </div>
         }
@@ -245,14 +243,6 @@ export function S05DashboardPage() {
         {/* Left 8 Cols */}
         <div className="lg:col-span-8 space-y-6 min-w-0">
           {/* Active Study Module */}
-          <GlareHover
-            width="100%"
-            height="auto"
-            background="transparent"
-            borderColor="transparent"
-            borderRadius="16px"
-            glareOpacity={reducedMotion ? 0 : 0.14}
-          >
           <Card accent="primary" padding="lg" className="space-y-4 w-full">
             <div className="flex items-center justify-between flex-wrap gap-2">
               <div className="flex items-center gap-2">
@@ -297,7 +287,6 @@ export function S05DashboardPage() {
               </Button>
             </div>
           </Card>
-          </GlareHover>
 
           {/* Enrolled Knowledge Domains */}
           <section className="space-y-3">

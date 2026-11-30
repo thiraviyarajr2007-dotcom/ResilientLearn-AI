@@ -17,10 +17,8 @@ import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { EmptyState } from '../../components/ui/EmptyState';
 import { ExecutionBadge } from '../../components/ui/ExecutionBadge';
-import Folder from '../../components/animations/Folder';
 import { useAppState } from '../../context/AppStateContext';
 import { SUBJECTS_DATA } from '../../data/mockData';
-import { ROUTES } from '../../routes/registry';
 
 export function S07LibraryPage() {
   const navigate = useNavigate();
@@ -86,39 +84,54 @@ export function S07LibraryPage() {
         </div>
       </div>
 
-      {/* Subject Folders (React Bits Folder) */}
+      {/* Subject Folders */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {SUBJECTS_DATA.map((sub) => {
           const subjectSources = sources.filter((s) => s.subjectId === sub.id);
+          const isFiltered = search.trim().toUpperCase() === sub.code.toUpperCase();
+          const accentBg =
+            sub.accentVariant === 'on-device'
+              ? 'var(--rl-on-device-bg)'
+              : sub.accentVariant === 'cloud'
+                ? 'var(--rl-cloud-bg)'
+                : 'var(--rl-primary-subtle)';
+          const accentFg =
+            sub.accentVariant === 'on-device'
+              ? 'var(--rl-on-device-fg)'
+              : sub.accentVariant === 'cloud'
+                ? 'var(--rl-cloud-fg)'
+                : 'var(--rl-primary-subtle-fg)';
           return (
-            <Card key={sub.id} padding="md" className="flex items-center gap-4 min-w-0">
-              <div className="w-20 h-16 shrink-0 flex items-center justify-center overflow-visible">
-                <Folder
-                  size={0.72}
-                  color={sub.accentVariant === 'on-device' ? '#10B981' : sub.accentVariant === 'cloud' ? '#3B82F6' : '#635BFF'}
-                  label={sub.code}
-                  items={subjectSources.slice(0, 3).map((s) => ({
-                    id: s.id,
-                    label: s.title,
-                    content: (
-                      <span className="text-[9px] font-mono truncate block px-1">
-                        {s.fileType}
-                      </span>
-                    ),
-                  }))}
-                  onItemClick={(_item, idx) => {
-                    const target = subjectSources[idx];
-                    if (target) navigate(ROUTES.summarize(target.id));
-                  }}
-                />
+            <button
+              key={sub.id}
+              type="button"
+              aria-pressed={isFiltered}
+              onClick={() => setSearch(isFiltered ? '' : sub.code)}
+              style={{
+                backgroundColor: 'var(--rl-surface)',
+                border: `1px solid ${isFiltered ? 'var(--rl-primary)' : 'var(--rl-border-default)'}`,
+                boxShadow: 'var(--rl-shadow-sm)',
+              }}
+              className="p-4 rounded-[16px] flex items-center gap-3.5 min-w-0 text-left hover:border-[var(--rl-border-strong)] active:scale-[0.985] transition-[border-color,transform] duration-150 cursor-pointer"
+            >
+              <div
+                style={{ backgroundColor: accentBg, color: accentFg }}
+                className="w-11 h-11 rounded-[12px] shrink-0 flex items-center justify-center"
+              >
+                <FolderOpen className="w-5 h-5" aria-hidden="true" />
               </div>
               <div className="min-w-0 flex-1 space-y-0.5">
+                <div className="flex items-center gap-2">
+                  <span className="font-mono text-[10px] font-semibold" style={{ color: accentFg }}>
+                    {sub.code}
+                  </span>
+                </div>
                 <div className="font-display text-sm font-semibold leading-snug break-words">{sub.title}</div>
                 <div className="text-xs" style={{ color: 'var(--rl-text-secondary)' }}>
                   {subjectSources.length} local source(s)
                 </div>
               </div>
-            </Card>
+            </button>
           );
         })}
       </div>

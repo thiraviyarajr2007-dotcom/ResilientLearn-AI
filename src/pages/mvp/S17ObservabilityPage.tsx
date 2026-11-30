@@ -16,7 +16,6 @@ import { EmptyState } from '../../components/ui/EmptyState';
 import { ExecutionBadge } from '../../components/ui/ExecutionBadge';
 import { MetricCard } from '../../components/ui/MetricCard';
 import { PageHeader } from '../../components/ui/PageHeader';
-import DecryptedText from '../../components/animations/DecryptedText';
 import { useAppState } from '../../context/AppStateContext';
 import { TELEMETRY_LEDGER } from '../../data/mockData';
 import { getConfiguredAiModel } from '../../services/firebaseClient';
@@ -84,7 +83,7 @@ export function S17ObservabilityPage() {
             <ExecutionBadge mode={zeroEgressActive ? 'airgap' : 'on-device'} />
             <Badge tone="neutral">AI Activity Ledger</Badge>
             <Badge tone="cloud">
-              Model: <DecryptedText text={configuredModel} animateOn="view" />
+              Model: {configuredModel}
             </Badge>
           </>
         }

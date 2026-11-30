@@ -48,7 +48,7 @@ export function Card({
         borderLeft: accentColor ? `3px solid ${accentColor}` : undefined,
         ...style,
       }}
-      className={`rounded-[16px] transition-all duration-150 ${
+      className={`rounded-[16px] transition-[border-color,box-shadow] duration-150 ${
         interactive ? 'hover:border-[var(--rl-border-strong)] hover:shadow-[var(--rl-shadow-md)]' : ''
       } ${padClass} ${className}`}
       {...rest}

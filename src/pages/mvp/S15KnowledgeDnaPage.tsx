@@ -15,8 +15,6 @@ import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { ExecutionBadge } from '../../components/ui/ExecutionBadge';
-import ElectricBorder from '../../components/animations/ElectricBorder';
-import TrueFocus from '../../components/animations/TrueFocus';
 import { useAppState } from '../../context/AppStateContext';
 import { KNOWLEDGE_NODES } from '../../data/mockData';
 import type { KnowledgeNode, MasteryState } from '../../types/domain';
@@ -80,7 +78,7 @@ const EDGES: [string, string][] = [
 
 export function S15KnowledgeDnaPage() {
   const navigate = useNavigate();
-  const { reducedMotion, quizAttempts, flashcardState, sources } = useAppState();
+  const { quizAttempts, flashcardState, sources } = useAppState();
   const [view, setView] = useState<'topology' | 'list'>('topology');
   const [selectedId, setSelectedId] = useState<string>('n-softmax');
   const [zoom, setZoom] = useState(1);
@@ -362,18 +360,7 @@ export function S15KnowledgeDnaPage() {
 
         {/* Right Node Evidence Inspector (4 cols) */}
         <aside className="lg:col-span-4">
-          <ElectricBorder active={!reducedMotion} color="var(--rl-primary)" borderRadius={16}>
-            <Card padding="lg" className="space-y-4">
-              {!reducedMotion && (
-                <div className="pb-1">
-                  <TrueFocus
-                    sentence={selected.title}
-                    focusStyle="brackets"
-                    borderColor="var(--rl-primary)"
-                    glowColor="rgba(99, 91, 255, 0.35)"
-                  />
-                </div>
-              )}
+          <Card padding="lg" className="space-y-4">
             <div className="flex items-center justify-between gap-2">
               <span className="font-mono text-[11px]" style={{ color: 'var(--rl-text-muted)' }}>
                 NODE ID: {selected.code}
@@ -435,7 +422,6 @@ export function S15KnowledgeDnaPage() {
               </div>
             </div>
             </Card>
-          </ElectricBorder>
         </aside>
       </div>
     </div>

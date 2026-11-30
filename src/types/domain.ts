@@ -1,4 +1,4 @@
-export type ThemePreference = 'dark-slate' | 'clean-alabaster' | 'system';
+export type ThemePreference = 'clean-alabaster' | 'dark-slate';
 export type ResolvedTheme = 'dark' | 'light';
 
 export type ExecutionMode = 'auto' | 'local-only' | 'cloud';

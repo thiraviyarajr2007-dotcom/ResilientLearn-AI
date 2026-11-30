@@ -4,7 +4,6 @@ import {
   CheckCircle2,
   Download,
   Lock,
-  Monitor,
   Moon,
   RotateCcw,
   Sun,
@@ -20,7 +19,7 @@ import { useTheme } from '../../context/ThemeContext';
 import type { ThemePreference } from '../../types/domain';
 
 export function S18SettingsPage() {
-  const { preference, resolvedTheme, setPreference } = useTheme();
+  const { preference, setPreference } = useTheme();
   const {
     currentUser,
     executionMode,
@@ -70,31 +69,22 @@ export function S18SettingsPage() {
     previewAccent: string;
   }[] = [
     {
-      id: 'dark-slate',
-      title: 'Dark Slate',
-      subtitle: 'Primary low-glare developer workspace',
-      icon: <Moon className="w-4 h-4" aria-hidden="true" />,
-      previewBg: '#0B1326',
-      previewCard: '#171F33',
-      previewAccent: '#635BFF',
-    },
-    {
       id: 'clean-alabaster',
-      title: 'Clean Alabaster',
-      subtitle: 'High-clarity daylight academic surface',
+      title: 'Clean Alabaster (Light)',
+      subtitle: 'Default high-clarity daylight academic workspace',
       icon: <Sun className="w-4 h-4" aria-hidden="true" />,
       previewBg: '#F6F8FC',
       previewCard: '#FFFFFF',
       previewAccent: '#635BFF',
     },
     {
-      id: 'system',
-      title: 'OS Synchronized',
-      subtitle: `Follows device setting (Currently ${resolvedTheme})`,
-      icon: <Monitor className="w-4 h-4" aria-hidden="true" />,
-      previewBg: 'linear-gradient(135deg, #0B1326 50%, #F6F8FC 50%)',
-      previewCard: '#635BFF',
-      previewAccent: '#10B981',
+      id: 'dark-slate',
+      title: 'Dark Slate (Dark)',
+      subtitle: 'Low-glare charcoal workspace (explicit opt-in)',
+      icon: <Moon className="w-4 h-4" aria-hidden="true" />,
+      previewBg: '#191919',
+      previewCard: '#252525',
+      previewAccent: '#635BFF',
     },
   ];
 
@@ -120,7 +110,7 @@ export function S18SettingsPage() {
             size="sm"
             iconLeft={<RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />}
             onClick={() => {
-              setPreference('dark-slate');
+              setPreference('clean-alabaster');
               setZeroEgressActive(true);
               setCloudConsentGranted(false);
               setExecutionMode('auto');
@@ -155,7 +145,7 @@ export function S18SettingsPage() {
           <Badge tone="on-device">Persisted Locally • Zero FOIT</Badge>
         </div>
 
-        <div role="radiogroup" aria-label="Workspace theme" className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div role="radiogroup" aria-label="Workspace theme" className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {themeCards.map((card) => {
             const active = preference === card.id;
             return (

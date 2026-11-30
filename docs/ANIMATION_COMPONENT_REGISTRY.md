@@ -1,17 +1,19 @@
-# ResilientLearn AI — Animation Component Registry (25 Evaluated)
+# ResilientLearn AI — Animation & Motion Component Registry
 
-| # | React Bits Component | Decision | Target Route / Reason |
+All decorative, looping, cursor-hijacking, and distracting React Bits animation components were audited against Apple Design principles and removed in favor of restrained, functional, compositor-friendly feedback.
+
+| # | Component / Pattern | Decision | Location / Notes |
 |---|---|---|---|
-| 1 | **Rotating Text** | **Integrated** | `S01` `/` — Hero supporting phrases with `reducedMotion` static fallback |
-| 2 | **Count Up** | **Integrated** | `S05` `/dashboard`, `S13` `/quiz/:id/results` — Real derived counters |
-| 3 | **Glare Hover** | **Integrated** | `S05` `/dashboard` — Active Study Module card (`glareOpacity={0}` on `reducedMotion`) |
-| 4 | **Magnet** | **Integrated** | `S01` `/` — Primary CTA (`disabled={reducedMotion}`) |
-| 5 | **Star Border** | **Integrated** | `S01` `/` — Primary CTA accent border |
-| 6 | **Folder** | **Integrated** | `S07` `/library` — Subject folders linked to `/summarize/:id` |
-| 7 | **True Focus** | **Integrated** | `S15` `/knowledge-dna` — Selected concept focus indicator |
-| 8 | **Electric Border** | **Integrated** | `S15` `/knowledge-dna` — Inspected concept inspector border |
-| 9 | **Decrypted Text** | **Integrated** | `S17` `/observability` — Verified model ID label |
-| 10 | **Click Spark** | **Integrated** | `S13` `/quiz/:id/results` — Score card feedback (`disabled={reducedMotion}`) |
-| 11–13 | **Split Text**, **Fade Content**, **Animated Content** | **Deferred** | Official registry variants require `gsap@^3.13.0`; `motion` already covers entrance transitions without adding a second animation runtime |
-| 14–16 | **Strands**, **Laser Flow**, **Cubes** | **Deferred** | Replaced on `S01` by lightweight pointer-responsive SVG/CSS-3D `HybridCoreInteractive` to avoid WebGL GPU contention with local AI inference |
-| 17–25 | **Magic Bento**, **Scroll Stack**, **Tilted Card**, **Animated List**, **Stack**, **Holo Card**, **Pill Nav**, **Gradual Blur**, **Pixel Transition** | **Deferred** | Existing Stitch `Card`, `AppShell`, `Sidebar`, and `S14` 3D flip card already satisfy layout & accessibility requirements |
+| 1 | **Rotating Text** | **Removed** | `S01` `/` — Replaced with a static, immediately readable supporting line |
+| 2 | **Count Up** | **Removed** | `S05` `/dashboard` — Replaced with immediate numeric values in status badges |
+| 3 | **Glare Hover** | **Removed** | `S05` `/dashboard` — Replaced with standard `Card` border/shadow states |
+| 4 | **Magnet** | **Removed** | `S01` `/` — Removed cursor-pulling on primary CTA so button hitboxes remain predictable |
+| 5 | **Star Border** | **Removed** | `S01` `/` — Removed continuous looping border beam around primary CTA |
+| 6 | **Folder** | **Removed** | `S07` `/library` — Replaced with accessible, keyboard-operable subject filter cards |
+| 7 | **True Focus** | **Removed** | `S15` `/knowledge-dna` — Removed looping word-blur cycle and duplicate title |
+| 8 | **Electric Border** | **Removed** | `S15` `/knowledge-dna` — Removed continuous canvas jitter around Node Evidence Inspector |
+| 9 | **Decrypted Text** | **Removed** | `S17` `/observability` — Replaced with plain, legible model ID badge text |
+| 10 | **Click Spark** | **Removed** | `S13` `/quiz/:id/results` — Removed decorative spark particles on summary metric cards |
+| 11 | **Flashcard Reveal Spring** | **Retained & Refined** | `S14` `/flashcards` — Interruptible critically damped spring (`MOTION_EASINGS.springSnappy`), collapsing to a `140ms` opacity cross-fade under `reducedMotion` |
+| 12 | **Native `<dialog>` Material Entrance** | **Retained & Refined** | `Dialog` & `Drawer` via `src/styles/index.css` — `@starting-style` fade/scale with `prefers-reduced-motion` and `prefers-reduced-transparency` support |
+| 13 | **Hybrid Core Topology** | **Refined** | `src/components/shared/HybridCoreInteractive.tsx` — Removed pointer-move 3D tilt parallax so SVG node clicks remain stable |

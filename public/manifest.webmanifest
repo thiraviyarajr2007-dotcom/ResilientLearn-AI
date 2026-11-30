@@ -4,7 +4,7 @@
   "description": "Intelligence without interruption — Offline-first hybrid AI learning platform.",
   "start_url": "/dashboard",
   "display": "standalone",
-  "background_color": "#0B1326",
+  "background_color": "#F6F8FC",
   "theme_color": "#635BFF",
   "icons": []
 }
