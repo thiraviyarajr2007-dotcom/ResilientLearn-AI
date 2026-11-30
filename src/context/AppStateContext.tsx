@@ -1,14 +1,18 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import type {
+  CloudModelSelection,
   ConnectivityStatus,
   ExecutionMode,
   FlashcardItem,
   LibrarySource,
   MathEngine,
+  NeonAvailabilityStatus,
+  NeonThinkingLevel,
   NotificationItem,
   SubjectRecord,
   TutorMessage,
 } from '../types/domain';
+import { probeNeonStatus } from '../services/neonClient';
 import {
   CURRENT_PERSISTENCE_SCHEMA_VERSION,
   loadPersistedState,
@@ -82,6 +86,13 @@ interface AppStateContextValue {
   setCommandPaletteOpen: (v: boolean) => void;
   executionMode: ExecutionMode;
   setExecutionMode: (mode: ExecutionMode) => void;
+  cloudModel: CloudModelSelection;
+  setCloudModel: (model: CloudModelSelection) => void;
+  neonThinkingLevel: NeonThinkingLevel;
+  setNeonThinkingLevel: (level: NeonThinkingLevel) => void;
+  neonStatus: NeonAvailabilityStatus;
+  neonStatusMessage: string;
+  refreshNeonStatus: () => Promise<void>;
   connectivity: ConnectivityStatus;
   setConnectivity: (status: ConnectivityStatus) => void;
   zeroEgressActive: boolean;
@@ -184,6 +195,16 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
   const [executionMode, setExecutionMode] = useState<ExecutionMode>(initial.executionMode ?? 'auto');
+  const [cloudModel, setCloudModel] = useState<CloudModelSelection>(
+    initial.cloudModel ?? 'gemini-3.5-flash-lite'
+  );
+  const [neonThinkingLevel, setNeonThinkingLevel] = useState<NeonThinkingLevel>(
+    initial.neonThinkingLevel ?? 'HIGH'
+  );
+  const [neonStatus, setNeonStatus] = useState<NeonAvailabilityStatus>('config_missing');
+  const [neonStatusMessage, setNeonStatusMessage] = useState<string>(
+    'Gemini 4 Neon server availability has not been probed yet.'
+  );
   const [connectivity, setConnectivity] = useState<ConnectivityStatus>(
     initial.connectivity ??
       (typeof navigator !== 'undefined' && navigator.onLine === false ? 'offline' : 'online')
@@ -293,6 +314,8 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         setActiveLibrarySourceId(nextPersisted.activeLibrarySourceId ?? '');
         setZeroEgressActive(nextZeroEgress);
         setExecutionMode(nextMode);
+        setCloudModel(nextPersisted.cloudModel ?? 'gemini-3.5-flash-lite');
+        setNeonThinkingLevel(nextPersisted.neonThinkingLevel ?? 'HIGH');
         setCloudConsentGranted(nextConsent);
         setUserSubjects(nextPersisted.userSubjects ?? []);
         setModulesBySubject(nextPersisted.modulesBySubject ?? {});
@@ -489,6 +512,8 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         selectedSourceIds,
         activeLibrarySourceId,
         executionMode,
+        cloudModel,
+        neonThinkingLevel,
         connectivity,
         zeroEgressActive,
         cloudConsentGranted,
@@ -526,6 +551,8 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     selectedSourceIds,
     activeLibrarySourceId,
     executionMode,
+    cloudModel,
+    neonThinkingLevel,
     connectivity,
     zeroEgressActive,
     cloudConsentGranted,
@@ -1082,6 +1109,18 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     activeAbortRef.current = null;
   }, []);
 
+  const refreshNeonStatus = useCallback(async () => {
+    const probed = await probeNeonStatus();
+    setNeonStatus(probed.status);
+    setNeonStatusMessage(probed.message);
+  }, []);
+
+  useEffect(() => {
+    if (cloudModel === 'gemini-4-neon') {
+      void refreshNeonStatus();
+    }
+  }, [cloudModel, refreshNeonStatus]);
+
   const runGroundedInference = useCallback(
     async (task: InferenceRequest['task'], prompt: string, sourceIds?: string[]) => {
       activeAbortRef.current?.abort();
@@ -1090,10 +1129,12 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
 
       try {
         domainEventBus.emit('InferenceStarted', { task, executionMode });
+        if (cloudModel === 'gemini-4-neon' && !zeroEgressActive && executionMode !== 'local-only') {
+          setNeonStatus('in_progress');
+        }
         const conversationHistory =
           task === 'tutor'
             ? tutorMessages
-                .filter((m) => !m.id.startsWith('msg-demo'))
                 .slice(-6)
                 .map((m) => ({
                   role: (m.role === 'student' ? 'user' : 'assistant') as 'user' | 'assistant',
@@ -1107,6 +1148,8 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
             task,
             prompt,
             sourceIds: sourceIds ?? selectedSourceIds,
+            cloudModel,
+            thinkingLevel: neonThinkingLevel,
             conversationHistory,
             policy: {
               executionMode,
@@ -1117,6 +1160,23 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
           connectivity,
           controller.signal
         );
+        if (cloudModel === 'gemini-4-neon' && result.modelId === 'gemini-4-neon') {
+          if (result.ok) {
+            setNeonStatus('ready');
+            setNeonStatusMessage('Gemini 4 Neon responded successfully.');
+          } else if (
+            result.status === 'access_not_enabled' ||
+            result.status === 'config_missing' ||
+            result.status === 'auth_required' ||
+            result.status === 'rate_limited'
+          ) {
+            setNeonStatus(result.status);
+            setNeonStatusMessage(result.errorMessage ?? 'Gemini 4 Neon is unavailable.');
+          } else if (result.status === 'error') {
+            setNeonStatus('error');
+            setNeonStatusMessage(result.errorMessage ?? 'Gemini 4 Neon API error.');
+          }
+        }
         setExecutionEvents(aiService.getExecutionLedger().list(currentUser.uid));
         domainEventBus.emit(result.ok ? 'InferenceCompleted' : 'InferenceFailed', {
           task,
@@ -1126,6 +1186,10 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         return result;
       } catch (err) {
         const message = err instanceof Error ? err.message : 'Inference failed unexpectedly.';
+        if (cloudModel === 'gemini-4-neon') {
+          setNeonStatus('error');
+          setNeonStatusMessage(message);
+        }
         domainEventBus.emit('InferenceFailed', {
           task,
           status: 'error',
@@ -1148,7 +1212,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         }
       }
     },
-    [aiService, currentUser.uid, selectedSourceIds, executionMode, cloudConsentGranted, zeroEgressActive, connectivity, tutorMessages]
+    [aiService, currentUser.uid, selectedSourceIds, executionMode, cloudModel, neonThinkingLevel, cloudConsentGranted, zeroEgressActive, connectivity, tutorMessages]
   );
 
   const regenerateSourceSummary = useCallback(
@@ -1297,6 +1361,13 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         setCommandPaletteOpen,
         executionMode,
         setExecutionMode,
+        cloudModel,
+        setCloudModel,
+        neonThinkingLevel,
+        setNeonThinkingLevel,
+        neonStatus,
+        neonStatusMessage,
+        refreshNeonStatus,
         connectivity,
         setConnectivity,
         zeroEgressActive,

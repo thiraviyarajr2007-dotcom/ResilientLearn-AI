@@ -310,6 +310,17 @@ export interface PrivacyPolicy {
   zeroEgressEnforced: boolean;
 }
 
+export type CloudModelSelection = 'gemini-3.5-flash-lite' | 'gemini-4-neon';
+export type NeonThinkingLevel = 'LOW' | 'MEDIUM' | 'HIGH' | 'XHIGH';
+export type NeonAvailabilityStatus =
+  | 'ready'
+  | 'access_not_enabled'
+  | 'config_missing'
+  | 'auth_required'
+  | 'rate_limited'
+  | 'in_progress'
+  | 'error';
+
 export interface InferenceRequest {
   requestId: string;
   userId: string;
@@ -317,9 +328,15 @@ export interface InferenceRequest {
   prompt: string;
   sourceIds: string[];
   policy: PrivacyPolicy;
+  cloudModel?: CloudModelSelection;
+  thinkingLevel?: NeonThinkingLevel;
   temperature?: number;
   conversationId?: string;
-  conversationHistory?: Array<{ role: 'user' | 'assistant'; content: string }>;
+  conversationHistory?: Array<{
+    role: 'user' | 'assistant';
+    content: string;
+    thoughtSignature?: string;
+  }>;
 }
 
 export interface InferenceResult {
@@ -330,8 +347,18 @@ export interface InferenceResult {
   modelId: string;
   durationMs: number;
   citations: Citation[];
-  status: 'success' | 'setup_required' | 'blocked_by_policy' | 'offline' | 'error';
+  status:
+    | 'success'
+    | 'setup_required'
+    | 'blocked_by_policy'
+    | 'offline'
+    | 'access_not_enabled'
+    | 'config_missing'
+    | 'auth_required'
+    | 'rate_limited'
+    | 'error';
   cached?: boolean;
+  thoughtSignature?: string;
   errorMessage?: string;
 }
 

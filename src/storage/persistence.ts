@@ -1,9 +1,11 @@
 import type {
+  CloudModelSelection,
   ConnectivityStatus,
   ExecutionMode,
   FlashcardItem,
   LibrarySource,
   MathEngine,
+  NeonThinkingLevel,
   QuizAttempt,
   QuizQuestion,
   SourceChunk,
@@ -57,6 +59,8 @@ export interface PersistedAppState {
   selectedSourceIds: string[];
   activeLibrarySourceId: string;
   executionMode: ExecutionMode;
+  cloudModel?: CloudModelSelection;
+  neonThinkingLevel?: NeonThinkingLevel;
   connectivity: ConnectivityStatus;
   zeroEgressActive: boolean;
   cloudConsentGranted?: boolean;

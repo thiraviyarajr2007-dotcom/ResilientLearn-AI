@@ -11,7 +11,12 @@ import {
   getFirebaseConfigStatus,
   mapServiceError,
 } from './firebaseClient';
-import { buildSafeGenerationConfig, DEFAULT_CLOUD_AI_MODEL } from './modelConfig';
+import {
+  buildSafeGenerationConfig,
+  DEFAULT_CLOUD_AI_MODEL,
+  GEMINI_4_NEON_MODEL_ID,
+} from './modelConfig';
+import { executeNeonInference } from './neonClient';
 import {
   buildExecutionEvent,
   evaluateArbiterPolicy,
@@ -171,15 +176,19 @@ export class HybridAIService {
     const promptDigest = hashCacheInput(
       `${req.task}::${req.temperature ?? 0.2}::${historyDigest}::${req.prompt.trim().toLowerCase()}`
     );
-    const { modelId: configuredCloudModel, supported: cloudModelSupported } =
+    const { modelId: defaultEnvCloudModel, supported: defaultCloudSupported } =
       getConfiguredAiModel();
+    const requestedCloudModel = req.cloudModel ?? defaultEnvCloudModel;
+    const isNeonSelected = requestedCloudModel === GEMINI_4_NEON_MODEL_ID;
+    const configuredCloudModel = isNeonSelected ? GEMINI_4_NEON_MODEL_ID : defaultEnvCloudModel;
+    const cloudModelSupported = isNeonSelected ? true : defaultCloudSupported;
     const activeModelId =
       decision.location === 'on-device' ? DEFAULT_LOCAL_MODEL : configuredCloudModel;
     const cacheKey = BoundedLRUCache.buildKey({
       userId: req.userId,
       sourceKey,
       modelId: activeModelId,
-      configKey: `${req.task}:${promptDigest}`,
+      configKey: `${req.task}:${req.thinkingLevel ?? 'HIGH'}:${promptDigest}`,
     });
 
     if (decision.allowed) {
@@ -290,6 +299,93 @@ export class HybridAIService {
           : InferenceMode.PREFER_ON_DEVICE;
 
     let actualSource: 'on-device' | 'cloud' = decision.location === 'none' ? 'on-device' : decision.location;
+
+    // Server-side Gemini 4 Neon routing (only when cloud egress is allowed; never falls back to another model)
+    if (isNeonSelected && inferenceMode !== InferenceMode.ONLY_ON_DEVICE) {
+      try {
+        const neonRes = await this.guard.run(cacheKey, () =>
+          executeNeonInference({
+            userId: req.userId,
+            task: req.task,
+            prompt: req.prompt,
+            thinkingLevel: req.thinkingLevel ?? 'HIGH',
+            maxOutputTokens: MAX_OUTPUT_TOKENS,
+            conversationHistory: recentHistory,
+            citations,
+            signal,
+          })
+        );
+        const durationMs = Math.round(performance.now() - start);
+        if (!neonRes.ok) {
+          const mappedStatus = neonRes.status === 'ready' || neonRes.status === 'in_progress'
+            ? 'error'
+            : neonRes.status;
+          this.ledger.record(
+            buildExecutionEvent(req, { ...decision, reason: neonRes.message }, caps, {
+              modelId: GEMINI_4_NEON_MODEL_ID,
+              durationMs,
+              success: false,
+            })
+          );
+          return {
+            requestId: req.requestId,
+            ok: false,
+            text: '',
+            executionLocation: 'none',
+            modelId: GEMINI_4_NEON_MODEL_ID,
+            durationMs,
+            citations,
+            status: mappedStatus,
+            errorMessage: neonRes.message,
+          };
+        }
+
+        const sanitizedNeon = neonRes.text.replace(/<\/?source_context>/gi, '').trim();
+        onToken?.(sanitizedNeon);
+        const out: InferenceResult = {
+          requestId: req.requestId,
+          ok: true,
+          text: sanitizedNeon,
+          executionLocation: 'cloud',
+          modelId: GEMINI_4_NEON_MODEL_ID,
+          durationMs,
+          citations,
+          status: 'success',
+          thoughtSignature: neonRes.thoughtSignature,
+          cached: false,
+        };
+        this.cache.set(cacheKey, out);
+        this.ledger.record(
+          buildExecutionEvent(req, { ...decision, location: 'cloud' }, caps, {
+            modelId: GEMINI_4_NEON_MODEL_ID,
+            durationMs,
+            success: true,
+          })
+        );
+        return out;
+      } catch (err) {
+        const durationMs = Math.round(performance.now() - start);
+        const message = mapServiceError(err);
+        this.ledger.record(
+          buildExecutionEvent(req, { ...decision, reason: message }, caps, {
+            modelId: GEMINI_4_NEON_MODEL_ID,
+            durationMs,
+            success: false,
+          })
+        );
+        return {
+          requestId: req.requestId,
+          ok: false,
+          text: '',
+          executionLocation: 'none',
+          modelId: GEMINI_4_NEON_MODEL_ID,
+          durationMs,
+          citations,
+          status: 'error',
+          errorMessage: message,
+        };
+      }
+    }
 
     try {
       const text = await this.guard.run(cacheKey, async () => {
